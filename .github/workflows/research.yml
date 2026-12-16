@@ -45,13 +45,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ inputs.mode || (github.event.schedule == '17 1 * * 1' && 'weekly' || 'daily') }}
           PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
-          USE_MODELS: ${{ steps.model.outcome == 'success' }}
-        run: python3 scripts/research.py "$MODE"
+          USE_MODELS: ${{ steps.model.outcome == 'success' && 'true' || 'false' }}
+        run: |
+          echo "Mode $MODE / Model $USE_MODELS"
+          python3 scripts/research.py "$MODE"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: research-${{ github.run_id }}-${{ github.run_attempt }}
           path: research-out/
           retention-days: 30
+
+
 
 

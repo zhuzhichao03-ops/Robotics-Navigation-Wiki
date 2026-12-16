@@ -23,3 +23,18 @@ class Research(unittest.TestCase):
 
     def test_untrusted(self):
         self.assertNotIn("@",r.clean("@everyone [link](bad)"))
+
+    def test_evidence_gate(self):
+        from unittest.mock import patch
+        import tempfile
+        x = dict(source="https://arxiv.org/abs/2401.12345",abstract="uses a visual navigation policy")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(r,"OUT",r.Path(tmp)), patch.object(r,"paper_text",return_value=None), patch.object(r,"model") as model, patch.object(r,"STATUS",[]):
+            model.return_value = '{"input":{"summary":"x","evidence":"not in the source"}}'
+            with self.assertRaises(ValueError):
+                r.draft(x)
+            model.side_effect = ['{"method":{"summary":"x","evidence":"visual navigation policy"}}',"review"]
+            r.draft(x)
+            result = r.json.loads((r.OUT/"2401.12345.json").read_text(encoding="utf8"))
+            self.assertEqual(result["status"], "unverified")
+            self.assertEqual(result["scope"], "仅摘要")
+            self.assertEqual(result["review"], "review")

@@ -195,7 +195,9 @@ def draft(x):
     material = material or x.get("abstract")
     if not material:
         raise ValueError("no material")
-    result = model("每项 summary 限制 40 个汉字，evidence 必须逐字复制原文 5 到 8 个连续英文单词。不作性能排名。",material,True)
+    segments = [v.strip() for v in re.split(r"(?<=[.!?])\s+|\n",material) if len(v.split())>=5][:50]
+    numbered = "\n".join(f"[{i}] {v}" for i,v in enumerate(segments,1))
+    result = model("提取论文的方法、输入、输出、局限。summary 用中文概述，最多40字。evidence 只填支持该项的英文句子编号（如 3），证据不足填 0。",numbered,True)
     fields = json.loads(result.removeprefix("```json").removesuffix("```").strip())
     accepted = {}
     for name in ("method","input","output","limits"):
@@ -203,6 +205,13 @@ def draft(x):
         if not isinstance(value,dict):
             continue
         quote = value.get("evidence","")
+        if isinstance(quote,str) and re.fullmatch(r"\[?\d{1,3}\]?",quote):
+            index = int(quote.strip("[]"))
+            if 1<=index<=len(segments) and numbered.find(f"[{index}] ")<8400:
+                sentence = segments[index-1]
+                quote = " ".join(sentence.split()[:9])
+                value["evidence"] = quote
+                value["position"] = material.find(sentence)
         if isinstance(quote,str) and 3<=len(quote.split())<=10 and quote in material and isinstance(value.get("summary"),str):
             accepted[name] = value
     if not accepted:
@@ -251,7 +260,7 @@ def report(rows,mode,old):
     for x in rows:
         uri = url.quote(x["source"],safe=":/._-")
         lines.append(f"- [{clean(x['title'])}]({uri}) · {clean(x['kind'])} · "+ " / ".join(x["topics"]))
-    if os.getenv("USE_MODELS")!="true":
+    if os.getenv("USE_MODELS","").lower()!="true":
         STATUS.append("本地模型未运行，请检查设置或启动日志")
     else:
         if mode=="daily":
@@ -271,7 +280,7 @@ def report(rows,mode,old):
     body = "\n\n".join(lines)+"\n<!-- navwiki "+meta+" -->"
     (OUT/"report.md").write_text(body,encoding="utf8")
     print(title,len(rows),STATUS)
-    if os.getenv("PUBLISH")=="true":
+    if os.getenv("PUBLISH","").lower()=="true":
         existing = next((issue for issue,_ in old if issue["title"]==title),None)
         if existing:
             print("已有同日报告，保留原记录",existing["html_url"])
@@ -303,6 +312,8 @@ def main(mode):
 
 if __name__=="__main__":
     main(sys.argv[1])
+
+
 
 
 

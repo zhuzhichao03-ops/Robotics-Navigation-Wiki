@@ -67,3 +67,9 @@ links:
 
 初始条目中存在未核实记录，概念以简明释义为主。别名字典只覆盖部分标签。全文检索是线性扫描，力导向大图可能拥挤，建议先选方向或限定节点类型。Mermaid 按需加载，部分压缩前包体超过 500 kB。源文件维护以本地编辑器和命令行为主。
 
+
+## 自动科研调研
+
+[研究报告与候选清单](https://github.com/zhuzhichao03-ops/Robotics-Navigation-Wiki/issues?q=is%3Aissue+author%3Aapp%2Fgithub-actions) · [手动运行与历史记录](https://github.com/zhuzhichao03-ops/Robotics-Navigation-Wiki/actions/workflows/research.yml) · [使用与维护指南](docs/research.md)
+
+定时发现候选、生成周报，审核通过后通过 PR 录入。配置见 data/research.json，六个技能位于 .agents/skills。
