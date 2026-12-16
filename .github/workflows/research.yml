@@ -45,7 +45,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ inputs.mode || (github.event.schedule == '17 1 * * 1' && 'weekly' || 'daily') }}
           PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
-          USE_MODELS: ${{ steps.model.outcome == 'success' && 'true' || 'false' }}
+          LOCAL_READY: ${{ steps.model.outcome == 'success' && 'true' || 'false' }}
+          USE_MODELS: ${{ vars.RESEARCH_MODELS != 'off' && 'true' || 'false' }}
+          API_KEY: ${{ vars.RESEARCH_MODELS != 'off' && secrets.API_KEY || '' }}
+          DEEPSEEK_API_KEY: ${{ vars.RESEARCH_MODELS != 'off' && secrets.DEEPSEEK_API_KEY || '' }}
+          MINIMAX_API_KEY: ${{ vars.RESEARCH_MODELS != 'off' && secrets.MINIMAX_API_KEY || '' }}
+          DASHSCOPE_API_KEY: ${{ vars.RESEARCH_MODELS != 'off' && secrets.DASHSCOPE_API_KEY || '' }}
         run: |
           echo "Mode $MODE / Model $USE_MODELS"
           if [ "$MODE" = verify ]; then
@@ -66,6 +71,8 @@ jobs:
           name: research-${{ github.run_id }}-${{ github.run_attempt }}
           path: research-out/
           retention-days: 30
+
+
 
 
 

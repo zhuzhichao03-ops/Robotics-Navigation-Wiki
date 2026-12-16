@@ -12,3 +12,6 @@ seed.*
 research-out/
 __pycache__/
 *.pyc
+
+.env
+.env.*

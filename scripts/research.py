@@ -20,6 +20,12 @@ REPO = os.getenv("GITHUB_REPOSITORY", "zhuzhichao03-ops/Robotics-Navigation-Wiki
 API = "https://api.github.com"
 ISSUES = API + "/repos/" + REPO + "/issues"
 TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()
+if __package__:
+    from .model_client import Router
+else:
+    from model_client import Router
+
+ROUTER = Router()
 STATUS = []
 TOKEN = os.getenv("GH_TOKEN")
 ARXIV = re.compile(r'arxiv\.org/(?:abs|pdf|html)/(\d{4}\.\d{4,5})', re.I)
@@ -171,7 +177,11 @@ def paper_text(aid):
         round(k*(len(blocks)-1)/19) for k in range(20))))[:11000]
 
 
-def model(task, material, structured=False):
+def model(task, material, structured=False, role="read"):
+    return ROUTER.run(role,task,material,structured,lambda:local_model(task,material,structured),STATUS)
+
+
+def local_model(task, material, structured=False):
     opts = {}
     if structured:
         indices = [int(n) for n in re.findall(r"(?m)^\[(\d+)\] ",material[:8500])]
@@ -227,7 +237,7 @@ def draft(x):
                                            position=material.find(passage))
         STATUS.append(aid+" 仅保留单句方法摘译，结构化字段待核")
     review = attempt(aid+" 复核",lambda:model(
-        "独立对照材料核查草稿各字段。列出不受证据支持的推论和必须人工检查的问题。",json.dumps(accepted,ensure_ascii=False)+"\n"+material[:8500]))
+        "独立对照材料核查草稿各字段。列出不受证据支持的推论和必须人工检查的问题。",json.dumps(accepted,ensure_ascii=False)+"\n"+material[:8500],role="review"))
     path = OUT/(aid+".json")
     path.write_text(json.dumps(dict(source=x["source"],status="unverified",scope=scope,
                                     fields=accepted,review=review),ensure_ascii=False,indent=2),encoding="utf8")
@@ -271,7 +281,7 @@ def report(rows,mode,old):
         uri = url.quote(x["source"],safe=":/._-")
         lines.append(f"- [{clean(x['title'])}]({uri}) · {clean(x['kind'])} · "+ " / ".join(x["topics"]))
     if os.getenv("USE_MODELS","").lower()!="true":
-        STATUS.append("本地模型未运行，请检查设置或启动日志")
+        STATUS.append("模型未运行，请检查设置或启动日志")
     else:
         if mode=="daily":
             for x in [x for x in rows if x["kind"]=="arXiv"][:CFG["modelLimit"]]:
@@ -279,7 +289,7 @@ def report(rows,mode,old):
                 time.sleep(3)
         elif rows:
             analysis = attempt("周报分析",lambda:model(
-                "仅从候选标题提炼方向差异、提出两个可证伪实验。不得推断具体结果或排名。",json.dumps(rows,ensure_ascii=False)))
+                "仅从候选标题提炼方向差异、提出两个可证伪实验。不得推断具体结果或排名。",json.dumps(rows,ensure_ascii=False),role="weekly"))
             if analysis:
                 lines.append("### 模型建议 · 待核实\n"+clean(analysis))
     lines.append("### 任务记录\n"+"\n".join("- "+s for s in STATUS))
@@ -322,6 +332,8 @@ def main(mode):
 
 if __name__=="__main__":
     main(sys.argv[1])
+
+
 
 
 
