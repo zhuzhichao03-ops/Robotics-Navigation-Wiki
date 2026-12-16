@@ -174,7 +174,8 @@ def paper_text(aid):
 def model(task, material, structured=False):
     opts = {}
     if structured:
-        field = {"type":"object","properties":{"summary":{"type":"string"},"evidence":{"type":"string"}},"required":["summary","evidence"]}
+        indices = [int(n) for n in re.findall(r"(?m)^\[(\d+)\] ",material[:8500])]
+        field = {"type":"object","properties":{"evidence":{"type":"integer","enum":[0]+indices},"summary":{"type":"string"}},"required":["evidence","summary"]}
         names = ["method","input","output","limits"]
         opts["format"] = {"type":"object","properties":{k:field for k in names},"required":names}
     result = request("http://127.0.0.1:11434/api/chat", {
@@ -204,7 +205,7 @@ def draft(x):
         value = fields.get(name)
         if not isinstance(value,dict):
             continue
-        quote = value.get("evidence","")
+        quote = str(value.get("evidence",""))
         if isinstance(quote,str) and re.fullmatch(r"\[?\d{1,3}\]?",quote):
             index = int(quote.strip("[]"))
             if 1<=index<=len(segments) and numbered.find(f"[{index}] ")<8400:
@@ -212,10 +213,19 @@ def draft(x):
                 quote = " ".join(sentence.split()[:9])
                 value["evidence"] = quote
                 value["position"] = material.find(sentence)
-        if isinstance(quote,str) and 3<=len(quote.split())<=10 and quote in material and isinstance(value.get("summary"),str):
+        if 3<=len(quote.split())<=10 and quote in material and isinstance(value.get("summary"),str) and value["summary"].strip().lower() not in ("unknown","未知",""):
             accepted[name] = value
     if not accepted:
-        raise ValueError("no grounded fields")
+        # Preserve the evidence gate. For long inputs try a much shorter, single passage.
+        if len(segments)<3:
+            raise ValueError("no grounded fields")
+        passage = next((v for v in segments if re.search(r"we (propose|introduce|present)|our (method|model|approach)",v,re.I)),None)
+        if not passage:
+            raise ValueError("no explicit method statement")
+        translation = model("仅翻译这一句方法陈述，禁止添加事实或推测。",passage)
+        accepted["method_excerpt"] = dict(summary=translation, evidence=" ".join(passage.split()[:9]),
+                                           position=material.find(passage))
+        STATUS.append(aid+" 仅保留单句方法摘译，结构化字段待核")
     review = attempt(aid+" 复核",lambda:model(
         "独立对照材料核查草稿各字段。列出不受证据支持的推论和必须人工检查的问题。",json.dumps(accepted,ensure_ascii=False)+"\n"+material[:8500]))
     path = OUT/(aid+".json")
@@ -312,6 +322,8 @@ def main(mode):
 
 if __name__=="__main__":
     main(sys.argv[1])
+
+
 
 
 

@@ -38,3 +38,14 @@ class Research(unittest.TestCase):
             self.assertEqual(result["status"], "unverified")
             self.assertEqual(result["scope"], "仅摘要")
             self.assertEqual(result["review"], "review")
+
+    def test_numeric_evidence(self):
+        from unittest.mock import patch
+        import tempfile
+        x = dict(source="https://arxiv.org/abs/2401.12345",abstract="We propose a visual navigation policy.")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(r,"OUT",r.Path(tmp)), patch.object(r,"paper_text",return_value=None), patch.object(r,"model") as model, patch.object(r,"STATUS",[]):
+            model.side_effect = ['{"method":{"summary":"方法","evidence":1},"input":{"summary":"无依据","evidence":0}}',"review"]
+            r.draft(x)
+            fields = r.json.loads((r.OUT/"2401.12345.json").read_text(encoding="utf8"))["fields"]
+            self.assertEqual(list(fields),["method"])
+            self.assertEqual(fields["method"]["position"],0)
