@@ -540,13 +540,18 @@ function graph() {
           ]),
         ])) +
     '<input id="lookup" placeholder="搜索节点，按 Enter">' +
-    select("depth", [
-      ["", "全部邻居"],
-      ["1", "一阶邻居"],
-      ["2", "二阶邻居"],
-    ]) +
-    link(page, "重置视图", { focus: null, depth: null, type: null }) +
-    '</div><div class="record"><section>' +
+    (page === 3
+      ? btn("toggle", p.has("force") ? "返回焦点图" : "力导向全图", "force")
+      : "") +
+    (page === 3 || p.get("layout") === "dag"
+      ? select("depth", [
+          ["", "默认 · 一阶"],
+          ["1", "一阶邻居"],
+          ["2", "二阶邻居"],
+        ])
+      : "") +
+    btn("resetGraph", "重置视图") +
+    '</div><div class="graphLegend">● 论文　<span>● 概念</span>　<b>● 标签</b>　·　滚轮缩放，拖动平移</div><div class="record explorer"><section>' +
     canvas() +
     '</section><section class="pad" id="info">点击节点查看详情。点击方向可折叠分支。滚轮缩放，拖动空白处平移。<p>方向表示主题归类，箭头表示技术关系。</p></section></div>'
   );
@@ -694,6 +699,11 @@ document.onclick = (ev) => {
   let { act: k, v } = b.dataset,
     flip = (a) => (a.includes(v) ? a.filter((t) => t !== v) : [...a, v]);
   if (k === "zoom") return;
+  if (k === "resetGraph") {
+    if (location.hash === "#p=" + page) render();
+    else location.hash = "p=" + page;
+    return;
+  }
   if (k === "tag")
     return go(
       { type: null, focus: null, tags: JSON.stringify(flip(tags)) },

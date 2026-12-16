@@ -20,6 +20,20 @@ try {
     await page.locator(".nav").nth(i).click();
     await page.waitForTimeout(200);
     console.log(i, (await page.locator(".wrap").innerText()).slice(0, 25));
+    if(i===2||i===3){
+      await page.locator('.explorer').screenshot({path:'graph'+i+'.png'})
+      const scale=async()=>parseInt(await page.locator('.scale').innerText())
+      const before=await scale()
+      await page.locator('#cy').hover()
+      await page.mouse.wheel(0,-100)
+      await page.waitForTimeout(200)
+      const after=await scale()
+      console.log('wheel',before,after)
+      assert.ok(after/before>1.42&&after/before<1.57)
+      await page.mouse.wheel(0,100)
+      await page.waitForTimeout(200)
+      assert.ok(Math.abs(await scale()-before)<=1)
+    }
     if(i===2){
       for(let view of ['dag','time','']){
         await page.selectOption('[data-key=layout]',view)
@@ -62,4 +76,5 @@ try {
   await browser.close();
   server.httpServer.close();
 }
+
 

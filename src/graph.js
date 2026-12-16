@@ -1,5 +1,27 @@
 import cytoscape from "cytoscape";
-let folded = new Set();
+
+const palette = {
+  Paper: "#087f72",
+  Concept: "#426ccc",
+  Algorithm: "#b77920",
+  Framework: "#bd5080",
+  Tag: "#8659bc",
+  Model: "#2987a3",
+  Robot: "#c66840",
+  Dataset: "#657789",
+  Benchmark: "#517738",
+  Institution: "#aa4853",
+  Hardware: "#885f4b",
+};
+const relations = {
+  uses: "#148575",
+  related_to: "#6481aa",
+  same_family: "#835ec7",
+  extends: "#c47926",
+  inspired_by: "#bc6486",
+  contrasts_with: "#be4f49",
+  prerequisite: "#397eb7",
+};
 export function draw({
   db,
   mode,
@@ -15,78 +37,82 @@ export function draw({
   key,
   url,
 }) {
-  let { items, edges, routes } = db,
+  const { items, edges, routes } = db,
     container = document.querySelector("#cy"),
     info = document.querySelector("#info"),
-    tree = mode === 2,
+    input = document.querySelector("#lookup");
+  const tree = mode === 2,
     layout = preview ? "" : p.get("layout"),
+    direction = tree && !layout,
     type = preview ? "" : p.get("type"),
-    focus = preview ? "" : p.get("focus"),
-    dark = document.body.classList.contains("dark"),
-    ink = dark ? "#e3ebf5" : "#25364c",
-    bg = dark ? "#202c3d" : "white";
-  let cy = cytoscape({
+    force = !tree && !preview && p.has("force");
+  const dark = document.body.classList.contains("dark"),
+    bg = dark ? "#213043" : "#fff",
+    ink = dark ? "#eef4ff" : "#22334a";
+  container.addEventListener("wheel", wheel, { capture: true, passive: false });
+  const cy = cytoscape({
     container,
-    wheelSensitivity: 0.24,
-    minZoom: 0.08,
-    maxZoom: 3,
+    minZoom: 0.06,
+    maxZoom: 4,
     style: [
       {
         selector: "node",
         style: {
-          label: "data(label)",
-          color: ink,
-          "background-color": "data(color)",
-          "border-color": "data(color)",
-          "border-width": 1.3,
-          width: 15,
-          height: 15,
-          "font-size": 11,
-          "text-margin-y": 4,
-          "font-family": "Segoe UI, Microsoft YaHei",
-          "text-outline-color": bg,
-          "text-outline-width": 2,
-        },
-      },
-      {
-        selector: "node[box]",
-        style: {
-          shape: "roundrectangle",
+          shape: "round-rectangle",
           width: "data(w)",
-          height: 29,
-          "background-color": bg,
+          height: 34,
+          label: "data(label)",
+          "font-size": 14,
+          "font-weight": 500,
+          "font-family": "Segoe UI, Microsoft YaHei",
           "text-valign": "center",
-          "text-margin-y": 0,
-          "font-size": 12,
-          "text-outline-width": 0,
+          color: ink,
+          "background-color": bg,
+          "border-color": "data(color)",
+          "border-width": 1.5,
         },
       },
       {
-        selector: "node[root]",
+        selector: ".hub",
         style: {
           "background-color": "data(color)",
-          color: "#fff",
-          "font-weight": "bold",
-          height: 35,
+          color: "white",
+          "font-weight": 700,
+          height: 40,
+        },
+      },
+      {
+        selector: ".quiet",
+        style: {
+          "border-color": dark ? "#526178" : "#cdd7e1",
+          color: dark ? "#adbed2" : "#65778d",
+        },
+      },
+      {
+        selector: ".selected",
+        style: {
+          "border-width": 3,
+          "underlay-color": "data(color)",
+          "underlay-opacity": 0.13,
+          "underlay-padding": 6,
         },
       },
       {
         selector: "edge",
         style: {
-          width: 1.4,
+          width: 1.6,
+          "curve-style": "straight",
           "line-color": "data(color)",
-          "curve-style": "bezier",
-          "control-point-step-size": 50,
-          opacity: 0.69,
+          opacity: 0.55,
         },
       },
       {
-        selector: "edge[branch]",
+        selector: ".branch",
         style: {
-          "curve-style": "unbundled-bezier",
-          "control-point-distances": [0, 0],
-          "control-point-weights": [0.25, 0.75],
-          "edge-distances": "node-position",
+          "curve-style": "taxi",
+          "taxi-direction": "horizontal",
+          "taxi-turn": "45%",
+          "taxi-turn-min-distance": 5,
         },
       },
       {
@@ -94,259 +120,392 @@ export function draw({
         style: {
           "target-arrow-shape": "triangle",
           "target-arrow-color": "data(color)",
-          "line-style": "dashed",
-          label: preview ? "" : "data(rel)",
-          "font-size": 9,
-          color: ink,
-          "text-background-color": bg,
-          "text-background-opacity": 1,
+          "arrow-scale": 1.05,
         },
       },
-      { selector: ".dim", style: { opacity: 0.12 } },
       {
-        selector: ".picked",
-        style: { "border-width": 4, "border-color": "#f5ad40" },
+        selector: 'edge[rel="related_to"],edge[rel="same_family"]',
+        style: { "line-style": "dashed" },
       },
+      { selector: ".muted", style: { opacity: 0.18 } },
+      { selector: ".emphasis", style: { opacity: 1, width: 2.5 } },
     ],
   });
-  let lookup = {},
-    types =
-      "Paper Concept Algorithm Model Framework Dataset Benchmark Robot Institution Hardware Tag".split(
-        " ",
-      );
-  function build() {
-    cy.elements().remove();
-    let nodes = [],
-      links = [],
-      ids = new Set(),
-      idx = 0;
-    function add(id, label, color, x, y, root = false, obj = {}) {
-      if (ids.has(id)) return;
-      ids.add(id);
-      lookup[id] = obj;
-      nodes.push({
-        data: {
-          id,
-          label,
-          color,
-          w: Math.max(
-            79,
-            [...label].reduce(
-              (n, c) => n + (c.charCodeAt(0) > 255 ? 13 : 7.3),
-              25,
-            ),
-          ),
-          ...(tree ? { box: 1 } : {}),
-          ...(root ? { root: 1 } : {}),
-        },
-        position: { x, y },
-      });
-    }
-    function line(source, target, color, rel) {
-      links.push({
-        data: { source, target, color, ...(rel ? { rel } : { branch: 1 }) },
-      });
-    }
-    let allowed = new Set(list.map((x) => x.id));
-    for (let a of edges)
-      if (allowed.has(a.source) && !list.some((x) => x.id === a.target))
-        if (items.find((x) => x.id === a.target)?.type !== "Paper")
-          allowed.add(a.target);
-    let active = items.filter((x) => !filtered || allowed.has(x.id));
-    if (tree && !layout) {
-      let y = 0;
-      Object.entries(
-        list.some((x) => !x.route) ? { ...routes, 未分类: [] } : routes,
-      ).forEach(([r, concepts], i) => {
-        let papers = list
-            .filter((x) => (x.route || "未分类") === r)
-            .sort((a, b) => (b.date || "").localeCompare(a.date || "")),
-          a = [
-            ...concepts
-              .filter((id) => !filtered || allowed.has(id))
-              .map((id) => items.find((x) => x.id === id)),
-            ...papers,
-          ];
-        if (filtered && !a.length) return;
-        if (preview && a.length)
-          a = [
-            papers[0]?.status === "abstract" ? papers[0] : a[0],
-            a.find((x) => x !== a[0] && x !== papers[0]),
-          ].filter(Boolean);
-        let c = colors[i % 6],
-          id = "@" + r,
-          closed = !preview && folded.has(r),
-          n = closed ? 1 : preview ? 1 : Math.ceil(a.length / 3),
-          mid = y + (n - 1) * 24;
-        add(id, (closed ? "＋ " : "") + r, c, 208, mid, true, { route: r });
-        line("@", "@" + r, c);
-        if (!closed)
-          a.forEach((x, j) => {
-            add(
-              x.id,
-              x.id,
-              c,
-              preview ? 415 + j * 207 : 475 + (j % 3) * 294,
-              y + (preview ? 0 : Math.floor(j / 3) * 48),
-              false,
-              x,
-            );
-            line(id, x.id, c);
-          });
-        y += n * (preview ? 56 : 48) + (preview ? 0 : 24);
-      });
-      if (y)
-        add("@", "自主导航", colors[0], 0, (y - (preview ? 56 : 72)) / 2, true);
-    } else if (layout === "time" && tree) {
-      let last = "",
-        col = 0;
-      for (let x of [...list].sort((a, b) =>
-        (a.date || "z").localeCompare(b.date || "z"),
-      )) {
-        let year = x.date?.slice(0, 4) || "待核实";
-        if (year !== last) {
-          last = year;
-          idx++;
-          col = 0;
-          add("@" + year, year, colors[0], 0, idx * 64, true);
+  const allowed = new Set(list.map((x) => x.id));
+  const byId = new Map(items.map((x) => [x.id, x]));
+  for (const a of edges)
+    for (const [i, j] of [
+      [a.source, a.target],
+      [a.target, a.source],
+    ])
+      if (allowed.has(i) && byId.get(j)?.type !== "Paper") allowed.add(j);
+  const active = items.filter((x) => !filtered || allowed.has(x.id));
+  const groups = Object.entries({
+    ...routes,
+    ...(list.some((x) => !x.route) ? { 未分类: [] } : {}),
+  })
+    .map(([name, ids], i) => ({
+      name,
+      color: colors[i % colors.length],
+      concepts: ids
+        .filter((id) => !filtered || allowed.has(id))
+        .map((id) => byId.get(id)),
+      papers: list
+        .filter((x) => (x.route || "未分类") === name)
+        .sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+    }))
+    .filter((g) => g.concepts.length + g.papers.length);
+  const records = new Map(active.map((x) => [x.id, x]));
+  const connections = edges.filter(
+    (a) => records.has(a.source) && records.has(a.target),
+  );
+  if (!tree)
+    for (const x of list)
+      for (const [k, tags] of Object.entries(x.tags || {}))
+        for (const v of tags) {
+          const tag = key(k, v),
+            id = "@" + tag;
+          records.set(id, { id, type: "Tag", name: v, tag, zh: k });
+          connections.push({ source: x.id, target: id });
         }
-        add(
-          x.id,
-          (x.date || "") + " " + x.id,
-          colors[1],
-          200 + col++ * 210,
-          idx * 64,
-          false,
-          x,
-        );
-        line("@" + year, x.id, colors[0]);
-      }
-    } else {
-      for (let x of active) {
-        if (preview && !edges.some((a) => [a.source, a.target].includes(x.id)))
-          continue;
-        if (!type || type === x.type)
-          add(
-            x.id,
-            x.id,
-            [
-              "#138878",
-              "#497ee6",
-              "#da8a35",
-              "#b267cc",
-              "#ed6379",
-              "#33a6c4",
-              "#bd935a",
-              "#996541",
-              "#647599",
-              "#a94956",
-              "#9084cf",
-            ][types.indexOf(x.type)],
-            0,
-            0,
-            false,
-            x,
-          );
-        if (!tree && !preview && (!type || type === "Tag"))
-          for (let [k, a] of Object.entries(x.tags || {}))
-            for (let v of a) {
-              let id = "@" + key(k, v);
-              add(id, v, "#9084cf", 0, 0, false, { tag: key(k, v) });
-              if (!type) line(x.id, id, "#a6a2cb");
-            }
-      }
+  const candidates = [...records.values()].filter(
+    (x) =>
+      (!type || tree || x.type === type) &&
+      (!tree || layout !== "time" || x.type === "Paper"),
+  );
+  const neighbors = (id) =>
+    new Set(
+      connections.flatMap((a) =>
+        a.source === id ? [a.target] : a.target === id ? [a.source] : [],
+      ),
+    );
+  const routeOf = (id) =>
+    groups.find((g) => [...g.concepts, ...g.papers].some((x) => x.id === id));
+  let focus = preview
+    ? null
+    : candidates.find((x) => x.id === p.get("focus"))?.id;
+  let open =
+    routeOf(focus) || groups.find((g) => g.name === p.get("r")) || groups[0];
+  const label = (x) => x.name || x.id;
+  const meter = document.createElement("output");
+  meter.className = "scale";
+  container.after(meter);
+  cy.on("zoom", () => (meter.textContent = Math.round(cy.zoom() * 100) + "%"));
+  const measure = document.createElement("canvas").getContext("2d");
+  measure.font = "600 14px Segoe UI, Microsoft YaHei";
+  function add(
+    x,
+    pos,
+    text = label(x),
+    classes = "",
+    color = palette[x.type],
+    min = 104,
+  ) {
+    if (cy.getElementById(x.id).length) return;
+    cy.add({
+      data: {
+        id: x.id,
+        label: text,
+        color,
+        w: Math.max(min, Math.ceil(measure.measureText(text).width) + 30),
+      },
+      position: pos,
+      classes,
+    });
+  }
+  function connect(source, target, color, rel, classes = "") {
+    if (cy.getElementById(source).length && cy.getElementById(target).length)
+      cy.add({
+        data: { source, target, color, ...(rel ? { rel } : {}) },
+        classes,
+      });
+  }
+  function column(arr, x, step, fn) {
+    arr.forEach((obj, i) =>
+      fn(obj, { x, y: (i - (arr.length - 1) / 2) * step }),
+    );
+  }
+  function fit() {
+    cy.fit(cy.elements(), preview ? 15 : 32);
+    if (cy.zoom() > (preview ? 1 : 1.2)) {
+      cy.zoom(preview ? 1 : 1.2);
+      cy.center();
     }
-    if (!preview)
-      for (let a of edges)
-        if (ids.has(a.source) && ids.has(a.target))
-          line(
-            a.source,
-            a.target,
-            [
-              "#bf6490",
-              "#158375",
-              "#9c6729",
-              "#5557ca",
-              "#d25f3b",
-              "#53819b",
-              "#9257b4",
-            ][
-              "prerequisite uses extends inspired_by same_family related_to contrasts_with"
-                .split(" ")
-                .indexOf(a.relation)
-            ],
-            a.relation,
-          );
-    cy.add([...nodes, ...links]);
-    if (!nodes.length) {
-      if (info) info.textContent = "没有匹配的节点";
+    meter.textContent = Math.round(cy.zoom() * 100) + "%";
+  }
+  function branches() {
+    if (preview) {
+      add({ id: "@" }, { x: 0, y: 0 }, "自主导航", "hub", colors[0]);
+      column(groups, 224, 56, (g, pos) => {
+        const id = "@" + g.name;
+        add({ id }, pos, g.name, "hub", g.color, 165);
+        connect("@", id, g.color, null, "branch");
+        const item = g.papers[0] || g.concepts[0];
+        add(item, { x: 480, y: pos.y }, item.id, "", g.color);
+        connect(id, item.id, g.color);
+      });
       return;
     }
-    if (tree && layout === "dag") rankLayout(cy, info);
-    if (!tree)
+    column(groups, 0, 61, (g, pos) => {
+      const expanded = g === open;
+      add(
+        { id: "@" + g.name },
+        pos,
+        (expanded ? "− " : "＋ ") +
+          g.name +
+          "  " +
+          (g.concepts.length + g.papers.length),
+        expanded ? "hub" : "quiet",
+        g.color,
+        212,
+      );
+    });
+    if (!open) return;
+    for (const [entries, x] of [
+      [open.concepts, -307],
+      [open.papers, 289],
+    ]) {
+      column(entries, x, 46, (item, pos) => {
+        add(item, pos, item.id, "", palette[item.type], x < 0 ? 174 : 142);
+        connect("@" + open.name, item.id, open.color, null, "branch");
+      });
+    }
+  }
+  function timeline() {
+    const years = new Map();
+    for (const x of [...list].sort((a, b) =>
+      (a.date || "z").localeCompare(b.date || "z"),
+    )) {
+      const y = x.date?.slice(0, 4) || "待核实";
+      if (!years.has(y)) years.set(y, []);
+      years.get(y).push(x);
+    }
+    let y = 0;
+    for (const [yr, papers] of years) {
+      add({ id: "@" + yr }, { x: 0, y }, yr, "hub", colors[0]);
+      papers.forEach((x, i) =>
+        add(
+          x,
+          { x: 238 + (i % 3) * 222, y: y + Math.floor(i / 3) * 47 },
+          (x.date?.slice(5) || "") + "  " + x.id,
+        ),
+      );
+      y += Math.ceil(papers.length / 3) * 47 + 18;
+    }
+  }
+  function network() {
+    if (!candidates.length) return;
+    if (!focus && !force)
+      focus = [...candidates].sort(
+        (a, b) => neighbors(b.id).size - neighbors(a.id).size,
+      )[0].id;
+    if (!force) {
+      const center = records.get(focus),
+        near = [...neighbors(focus)].map((id) => records.get(id));
+      const left = near.filter((x) => x.type !== "Tag"),
+        right = near.filter((x) => x.type === "Tag");
+      if (!right.length) right.push(...left.splice(Math.ceil(left.length / 2)));
+      add(
+        center,
+        { x: 0, y: 0 },
+        label(center),
+        "hub",
+        palette[center.type],
+        145,
+      );
+      for (const [group, x] of [
+        [left, -270],
+        [right, 270],
+      ])
+        column(group, x, 52, (n, pos) =>
+          add(n, pos, label(n), "", palette[n.type], 145),
+        );
+      if (p.get("depth") === "2" && !preview) {
+        const outer = new Set();
+        for (const x of near)
+          for (const id of neighbors(x.id))
+            if (!cy.getElementById(id).length) outer.add(id);
+        const arr = [...outer].map((id) => records.get(id));
+        for (const side of [0, 1])
+          column(
+            arr.filter((_, i) => i % 2 === side),
+            side ? 550 : -550,
+            46,
+            (n, pos) => add(n, pos),
+          );
+      }
+    } else {
+      const visible = new Set(candidates.map((x) => x.id));
+      if (type)
+        for (const x of candidates)
+          for (const id of neighbors(x.id)) visible.add(id);
+      let i = 0;
+      for (const id of visible) {
+        const a = records.get(id);
+        add(a, { x: (i % 9) * 220, y: Math.floor(i++ / 9) * 90 });
+      }
+    }
+    for (const a of connections) {
+      if (
+        !force &&
+        p.get("depth") !== "2" &&
+        a.source !== focus &&
+        a.target !== focus
+      )
+        continue;
+      connect(
+        a.source,
+        a.target,
+        relations[a.relation] || "#9c8acb",
+        a.relation,
+      );
+    }
+    if (force)
       cy.layout({
         name: "cose",
         animate: false,
-        randomize: true,
-        nodeRepulsion: () => 18000,
-        idealEdgeLength: () => 95,
-        componentSpacing: 75,
+        randomize: false,
+        nodeRepulsion: () => 60000,
+        idealEdgeLength: () => 150,
+        componentSpacing: 90,
+        nodeOverlap: 50,
       }).run();
+  }
+  function render() {
+    cy.elements().remove();
+    if (direction) branches();
+    else if (tree && layout === "time") timeline();
+    else if (tree) {
+      for (const x of active) add(x, { x: 0, y: 0 });
+      for (const a of connections)
+        connect(a.source, a.target, relations[a.relation], a.relation);
+      rankLayout(cy, info);
+    } else network();
+    if (!cy.nodes().length) {
+      if (info) info.textContent = "没有匹配的节点，请调整筛选条件。";
+      return;
+    }
     fit();
-    if (focus && ids.has(focus)) pick(cy.getElementById(focus));
+    if (preview) return;
+    if (focus && cy.getElementById(focus).length) highlight(focus);
+    else if (info)
+      info.innerHTML =
+        direction && open
+          ? "<h2>" +
+            e(open.name) +
+            "</h2><p>左侧为技术概念，右侧为论文。点击中间的方向切换或折叠。</p>" +
+            [
+              ["技术概念", open.concepts],
+              ["研究论文", open.papers],
+            ]
+              .map(
+                ([name, a]) =>
+                  "<h4>" +
+                  name +
+                  " · " +
+                  a.length +
+                  "</h4>" +
+                  a.map((x) => "<div>" + detail(x) + "</div>").join(""),
+              )
+              .join("")
+          : "<h2>浏览节点</h2>点击节点查看详情，或输入关键词定位。";
   }
-  function fit() {
-    cy.fit(cy.elements(), preview ? 18 : 32);
-  }
-  function pick(n) {
-    if (!n.length) return;
-    let id = n.id(),
-      x = lookup[id];
-    if (preview) {
-      location.hash = url(mode, x.id ? { focus: id } : {});
-      return;
-    }
-    if (x.route && !x.id) {
-      folded.has(x.route) ? folded.delete(x.route) : folded.add(x.route);
-      build();
-      return;
-    }
-    if (p.get("focus") !== id) {
-      p.set("focus", id);
-      history.replaceState(null, "", "#" + p);
-    }
-    let near = n.closedNeighborhood();
-    if (p.get("depth") === "2") near = near.closedNeighborhood();
-    cy.elements().removeClass("picked dim").difference(near).addClass("dim");
-    n.addClass("picked");
-    if (p.has("depth")) cy.fit(near, 50);
-    else {
-      if (cy.zoom() < 0.55) cy.zoom(0.85);
+  function highlight(id) {
+    const x = records.get(id),
+      n = cy.getElementById(id);
+    cy.elements().removeClass("selected muted emphasis");
+    n.addClass("selected");
+    if (force || (tree && layout === "dag")) {
+      let near = n.closedNeighborhood();
+      if (p.get("depth") === "2") near = near.closedNeighborhood();
+      cy.elements().difference(near).addClass("muted");
+      cy.fit(near, 45);
+      if (cy.zoom() > 1.2 || cy.zoom() < 0.7) {
+        cy.zoom(1);
+        cy.center(n);
+      }
+    } else if (tree && cy.zoom() < 0.73) {
+      cy.zoom(0.94);
       cy.center(n);
     }
+    n.connectedEdges().addClass("emphasis");
     info.innerHTML = x.tag
-      ? chip(x.tag)
-      : x.id
-        ? "<small>" +
-          e(x.type) +
-          "</small><h2>" +
-          detail(x) +
-          "</h2>" +
-          e(x.zh || x.innovation || "") +
-          '<p><a href="' +
-          e(url(tree ? 3 : 2, { focus: id, type: null, layout: null })) +
-          '">' +
-          (tree ? "进入图谱" : "查看方向树") +
-          "</a></p>" +
-          related(id)
-        : "自主导航";
+      ? "<h2>" +
+        e(x.name) +
+        "</h2><p>" +
+        e(x.zh) +
+        "</p>筛选论文 " +
+        chip(x.tag)
+      : "<small>" +
+        e(x.type) +
+        "</small><h2>" +
+        detail(x) +
+        "</h2><p>" +
+        e(x.zh || x.innovation || "") +
+        '</p><a href="' +
+        e(
+          url(tree ? 3 : 2, {
+            focus: id,
+            type: null,
+            layout: null,
+            force: null,
+          }),
+        ) +
+        '">' +
+        (tree ? "进入图谱 →" : "查看方向树 →") +
+        "</a>" +
+        related(id);
+    info.scrollTop = 0;
   }
-  cy.on("tap", "node", (ev) => pick(ev.target));
-  cy.on("tap", (ev) => {
-    if (ev.target === cy) cy.elements().removeClass("dim picked");
-  });
+  function select(id) {
+    const g = groups.find((g) => "@" + g.name === id);
+    if (preview) {
+      location.hash = url(
+        mode,
+        g ? { r: g.name } : records.has(id) ? { focus: id } : {},
+      );
+      return;
+    }
+    if (g) {
+      open = open === g ? null : g;
+      focus = null;
+    } else if (records.has(id)) {
+      focus = id;
+      if (direction) open = routeOf(id);
+    } else return;
+    if (focus) p.set("focus", focus);
+    else p.delete("focus");
+    if (type && focus && type !== records.get(focus).type) {
+      location.hash = url(mode, { type: null, focus });
+      return;
+    }
+    history.replaceState(null, "", "#" + p);
+    if (!g && cy.getElementById(id).length && (tree || force)) highlight(id);
+    else render();
+  }
+  cy.on("tap", "node", (ev) => select(ev.target.id()));
   cy.on("mouseover", "node", () => (container.style.cursor = "pointer"));
   cy.on("mouseout", "node", () => (container.style.cursor = ""));
+  function zoom(factor, x = cy.width() / 2, y = cy.height() / 2) {
+    cy.zoom({
+      level: Math.min(4, Math.max(0.06, cy.zoom() * factor)),
+      renderedPosition: { x, y },
+    });
+  }
+  function wheel(ev) {
+    if (!ev.deltaY) return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    const rect = container.getBoundingClientRect();
+    const delta =
+      ev.deltaY * (ev.deltaMode === 1 ? 32 : ev.deltaMode === 2 ? 100 : 1);
+    zoom(
+      Math.exp(-Math.sign(delta) * Math.min(Math.abs(delta) * 0.004, 0.48)),
+      ev.clientX - rect.left,
+      ev.clientY - rect.top,
+    );
+  }
+
   document
     .querySelectorAll("[data-act=zoom]")
     .forEach(
@@ -354,32 +513,32 @@ export function draw({
         (b.onclick = () =>
           b.dataset.v === "Maximize"
             ? fit()
-            : cy.zoom({
-                level: cy.zoom() * (b.dataset.v === "Plus" ? 1.3 : 1 / 1.3),
-                renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 },
-              })),
+            : zoom(b.dataset.v === "Plus" ? 1.4 : 1 / 1.4)),
     );
-  let input = document.querySelector("#lookup");
-  if (input)
+  if (input) {
+    const options = document.createElement("datalist");
+    options.id = "suggestions";
+    for (const x of candidates) options.append(new Option(label(x), label(x)));
+    input.after(options);
+    input.setAttribute("list", options.id);
     input.onkeydown = (ev) => {
-      if (ev.key === "Enter") {
-        let n = cy
-          .nodes()
-          .filter((n) =>
-            n
-              .data("label")
-              .toLowerCase()
-              .includes(input.value.trim().toLowerCase()),
-          )[0];
-        if (n) pick(n);
-        else info.textContent = "未找到节点";
-      }
+      if (ev.key !== "Enter") return;
+      const q = input.value.trim().toLowerCase();
+      const x =
+        candidates.find((x) => label(x).toLowerCase() === q) ||
+        candidates.find((x) =>
+          (label(x) + " " + (x.zh || "")).toLowerCase().includes(q),
+        );
+      if (x) select(x.id);
+      else info.textContent = "未找到节点，请检查当前筛选条件。";
     };
-  if (focus) folded.delete(items.find((x) => x.id === focus)?.route);
-  build();
-  return () => cy.destroy();
+  }
+  render();
+  return () => {
+    container.removeEventListener("wheel", wheel, true);
+    cy.destroy();
+  };
 }
-
 function rankLayout(cy, info) {
   let unresolved = cy.nodes().filter((n) => n.degree() > 0);
   let isolates = cy.nodes().difference(unresolved);
@@ -402,3 +561,4 @@ function rankLayout(cy, info) {
     y: Math.floor(i / 4) * 49,
   }));
 }
+

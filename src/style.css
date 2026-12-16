@@ -518,3 +518,39 @@ article img {
     gap: 4px;
   }
 }
+.scale {
+  position: absolute;
+  left: 15px;
+  bottom: 10px;
+  font: 12px monospace;
+  color: var(--sub);
+  pointer-events: none;
+  background: var(--card);
+  padding: 4px;
+}
+.graphLegend {
+  margin: 12px 0;
+  color: var(--accent);
+  font-size: 13px;
+}
+.graphLegend span {
+  color: #497ee6;
+}
+.graphLegend b {
+  color: #9464d8;
+  font-weight: 500;
+}
+.explorer .canvas {
+  height: clamp(490px, calc(100vh - 265px), 900px);
+}
+.explorer #info {
+  max-height: clamp(490px, calc(100vh - 265px), 900px);
+}
+.explorer #info a {
+  line-height: 1.95;
+}
+@media (min-width: 901px) {
+  .explorer {
+    grid-template-columns: minmax(0, 1fr) clamp(245px, 21vw, 325px);
+  }
+}
