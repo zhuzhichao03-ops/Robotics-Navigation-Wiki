@@ -62,6 +62,8 @@
     "RSS"
   ],
   "dailyLimit": 12,
-  "model": "openai/gpt-4.1-mini",
+  "model": "qwen2.5:1.5b",
   "modelLimit": 2
 }
+
+
