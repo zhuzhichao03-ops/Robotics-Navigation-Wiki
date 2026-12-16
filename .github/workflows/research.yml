@@ -7,7 +7,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [daily, weekly]
+        options: [daily, weekly, verify]
         default: daily
       publish:
         type: boolean
@@ -48,13 +48,26 @@ jobs:
           USE_MODELS: ${{ steps.model.outcome == 'success' && 'true' || 'false' }}
         run: |
           echo "Mode $MODE / Model $USE_MODELS"
-          python3 scripts/research.py "$MODE"
+          if [ "$MODE" = verify ]; then
+            export PUBLISH=false
+            test "$USE_MODELS" = true
+            python3 scripts/research.py daily
+            mv research-out daily-check
+            python3 scripts/research.py weekly
+            mv daily-check research-out/daily
+            grep -q '周报分析 ✓' research-out/report.md
+            grep -q '复核 ✓' research-out/daily/report.md
+          else
+            python3 scripts/research.py "$MODE"
+          fi
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: research-${{ github.run_id }}-${{ github.run_attempt }}
           path: research-out/
           retention-days: 30
+
+
 
 
 
