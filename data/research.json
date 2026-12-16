@@ -1,0 +1,67 @@
+{
+  "topics": {
+    "视觉语言导航": [
+      "vision language navigation",
+      "language guided navigation",
+      "VLN",
+      "VLM navigation",
+      "vision language action navigation",
+      "VLA navigation"
+    ],
+    "语义空间导航": [
+      "semantic costmap",
+      "semantic cost map",
+      "traversability",
+      "semantic navigation",
+      "terrain aware navigation"
+    ],
+    "Agentic Navigation": [
+      "agentic navigation",
+      "navigation harness",
+      "navigation agent",
+      "embodied navigation"
+    ],
+    "预测式导航": [
+      "predictive navigation",
+      "navigation world model",
+      "world model for navigation",
+      "world models for navigation"
+    ],
+    "四足导航": [
+      "quadruped navigation",
+      "legged navigation",
+      "quadrupedal navigation",
+      "legged robot navigation"
+    ],
+    "传统几何导航": [
+      "lidar inertial odometry",
+      "visual slam",
+      "robot path planning",
+      "mobile robot navigation"
+    ],
+    "学习式视觉导航": [
+      "visual navigation",
+      "navigation policy",
+      "object navigation",
+      "spatial memory for navigation"
+    ]
+  },
+  "categories": [
+    "cs.RO",
+    "cs.CV"
+  ],
+  "github": [
+    "robot-navigation",
+    "vision-language-navigation",
+    "quadruped-navigation"
+  ],
+  "venues": [
+    "ICRA",
+    "IROS",
+    "CoRL",
+    "RSS"
+  ],
+  "dailyLimit": 12,
+  "model": "openai/gpt-4.1-mini",
+  "modelLimit": 2
+}

@@ -8,3 +8,7 @@ src/db.json
 spec.txt
 seed.*
 
+
+research-out/
+__pycache__/
+*.pyc
