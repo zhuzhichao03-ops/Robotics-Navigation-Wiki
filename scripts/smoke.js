@@ -1,0 +1,65 @@
+import { preview } from "vite";
+let server = await preview({
+  preview: { host: "127.0.0.1", port: 4187, strictPort: true },
+});
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+let browser = await chromium.launch({ channel: "msedge", headless: true }),
+  page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+try {
+  page.setDefaultTimeout(4500);
+  let errors = [];
+  page.on("pageerror", (x) => {
+    console.log(x.message);
+    errors.push(x.message);
+  });
+  await page.goto("http://127.0.0.1:4187/");
+  await page.waitForSelector("#cy canvas");
+  await page.screenshot({ path: "home.png" });
+  for (let i of [1, 2, 3, 4, 5, 6, 7, 0]) {
+    await page.locator(".nav").nth(i).click();
+    await page.waitForTimeout(200);
+    console.log(i, (await page.locator(".wrap").innerText()).slice(0, 25));
+    if(i===2){
+      for(let view of ['dag','time','']){
+        await page.selectOption('[data-key=layout]',view)
+        await page.waitForSelector('#cy canvas')
+      }
+      await page.fill('#lookup','ABot-N1')
+      await page.press('#lookup','Enter')
+      await page.waitForSelector('#info h2 a')
+    }
+    if (i === 3) {
+      await page.fill("#lookup", "ABot-N1");
+      await page.press("#lookup", "Enter");
+      await page.locator("#info h2 a").click();
+      await page.waitForSelector("textarea");
+    }
+  }
+  await page.locator(".nav").nth(4).click();
+  for (let n of ["ABot-N1", "ABot-N0"])
+    await page.getByRole("button", { name: n, exact: true }).click();
+  assert.ok((await page.locator("table").innerText()).includes("Slow-Fast"));
+  for(let format of ['CSV','JSON','Markdown']){
+    const pending=page.waitForEvent('download')
+    await page.getByRole('button',{name:format,exact:true}).click()
+    assert.ok((await pending).suggestedFilename().startsWith('comparison'))
+  }
+  await page.locator('.nav').nth(1).click()
+  await page.locator('.cards button.chip').filter({hasText:'Pixel Goal'}).first().click()
+  await page.waitForURL(/tags=/)
+  await page.reload()
+  await page.waitForSelector('.cards h2')
+  assert.equal(await page.locator('.cards h2').count(),1)
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator(".nav").first().click();
+  await page.waitForSelector("#cy canvas");
+  assert.ok(
+    await page.evaluate(() => document.documentElement.scrollWidth <= 390),
+  );
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+  server.httpServer.close();
+}
+

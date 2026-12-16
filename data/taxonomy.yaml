@@ -1,0 +1,184 @@
+系统架构 Architecture:
+  - End-to-End
+  - Hierarchical
+  - Modular
+  - Slow-Fast
+  - Agentic
+  - Harness
+应用场景 Environment:
+  - Indoor
+  - Outdoor
+  - Structured
+  - Unstructured
+  - Static
+  - Dynamic
+  - Known Environment
+  - Unknown Environment
+  - Long-Horizon
+  - Short-Horizon
+导航任务 Navigation Task:
+  - PointNav
+  - ObjectNav
+  - ImageNav
+  - VLN
+  - POINav
+  - Person-Following
+  - Exploration
+  - Social Navigation
+  - Multi-Goal Navigation
+目标来源 Goal Source:
+  - External Map API
+  - Manual Map Goal
+  - Coordinate Goal
+  - Language Goal
+  - Image Goal
+  - Pixel Goal
+  - Semantic Subgoal
+  - Frontier Goal
+  - Memory Retrieval
+空间表达 Spatial Representation:
+  - Map-free
+  - Implicit Feature
+  - Occupancy Map
+  - Cost Map
+  - Semantic Cost Map
+  - Risk Map
+  - Affordance Map
+  - Value Map
+  - Semantic Map
+  - Elevation Map
+  - BEV
+  - Topological Map
+  - Scene Graph
+  - Point Cloud
+  - Voxel Map
+定位与建图 Localization and Mapping:
+  - LiDAR SLAM
+  - Visual SLAM
+  - LIO
+  - VIO
+  - GNSS / RTK
+  - Multi-sensor Fusion
+  - Learned BEV
+  - Odometry-only
+  - No Explicit Mapping
+VLM 职责 VLM Role:
+  - Scene Understanding
+  - Semantic Label Generation
+  - Risk Reasoning
+  - Traversability Reasoning
+  - Goal Grounding
+  - Pixel Goal Generation
+  - Action Prediction
+  - Trajectory Generation
+  - Trajectory Selection
+  - Spatial Reasoning
+  - Task Planning
+  - Tool Calling
+  - Execution Critic
+路径生成 Path Generation:
+  - Search-based
+  - Optimization-based
+  - Sampling-based
+  - Learning-based
+  - A*
+  - Dijkstra
+  - MPC
+  - NMPC
+  - MPPI
+  - RL
+  - MLP
+  - Transformer
+  - Diffusion
+  - Flow Matching
+  - Candidate Selection
+  - Path Smoothing
+感知输入 Sensor Modality:
+  - Monocular RGB
+  - Multi-view RGB
+  - RGB-D
+  - Stereo
+  - LiDAR
+  - IMU
+  - GNSS
+  - Proprioception
+  - Sensor Fusion
+训练方式 Training Paradigm:
+  - Pretraining
+  - Full Fine-tuning
+  - LoRA
+  - Frozen Backbone
+  - Trainable Head
+  - SFT
+  - BC
+  - RL
+  - GRPO
+  - Training-free Integration
+记忆机制 Memory:
+  - Memory-free
+  - Visual History
+  - Feature Memory
+  - Map Memory
+  - Semantic Memory
+  - Topological Memory
+  - Episodic Memory
+  - Persistent Memory
+  - Shared Memory
+执行机制 Execution:
+  - Synchronous
+  - Asynchronous
+  - Fixed-frequency
+  - Event-triggered
+  - Cached Reasoning
+  - Closed-loop
+  - Replanning
+  - Critic-guided
+部署方式 Deployment:
+  - On-device
+  - Cloud API
+  - Remote Server
+  - Edge-Cloud Collaboration
+导航约束 Navigation Constraints:
+  - Collision-aware
+  - Traversability-aware
+  - Embodiment-aware
+  - Social-aware
+  - Preference-aware
+  - Uncertainty-aware
+  - Energy-aware
+  - Dynamic-aware
+机器人本体 Embodiment:
+  - Wheeled
+  - Quadruped
+  - Humanoid
+  - Cross-embodiment
+实验验证 Evaluation:
+  - Offline Evaluation
+  - Simulation
+  - Real-world
+  - Unseen Environment
+  - Cross-embodiment
+任务适应 Adaptation:
+  - Zero-shot
+  - Few-shot
+  - Task-specific Training
+局部子目标:
+  - External Map API
+  - Manual Map Goal
+  - Coordinate Goal
+  - Language Goal
+  - Image Goal
+  - Pixel Goal
+  - Semantic Subgoal
+  - Frontier Goal
+  - Memory Retrieval
+整机传感器:
+  - Monocular RGB
+  - Multi-view RGB
+  - RGB-D
+  - Stereo
+  - LiDAR
+  - IMU
+  - GNSS
+  - Proprioception
+  - Sensor Fusion

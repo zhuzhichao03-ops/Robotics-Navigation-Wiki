@@ -1,0 +1,96 @@
+- source: ABot-N1
+  target: Pixel Goal
+  relation: uses
+  description: 慢速视觉语言推理器生成像素目标，快速动作专家结合语言和图像锚点执行任务。
+  reference: https://arxiv.org/abs/2607.10383
+  verification_status: abstract
+- source: ABot-N1
+  target: Slow-Fast VLA
+  relation: uses
+  description: 慢速视觉语言推理器生成像素目标，快速动作专家结合语言和图像锚点执行任务。
+  reference: https://arxiv.org/abs/2607.10383
+  verification_status: abstract
+- source: ABot-N0
+  target: Flow Matching
+  relation: uses
+  description: 语言模型负责高层语义推理，动作专家通过流匹配生成连续轨迹，统一五类目标。
+  reference: https://arxiv.org/abs/2602.11598
+  verification_status: abstract
+- source: ABot-N0
+  target: VLA
+  relation: uses
+  description: 语言模型负责高层语义推理，动作专家通过流匹配生成连续轨迹，统一五类目标。
+  reference: https://arxiv.org/abs/2602.11598
+  verification_status: abstract
+- source: CATNAV
+  target: Trajectory Selection
+  relation: uses
+  description: 根据本体能力评估风险，按场景新颖度复用判断，再从候选轨迹中选择路线。
+  reference: https://arxiv.org/abs/2603.22800
+  verification_status: abstract
+- source: CATNAV
+  target: Traversability Estimation
+  relation: uses
+  description: 根据本体能力评估风险，按场景新颖度复用判断，再从候选轨迹中选择路线。
+  reference: https://arxiv.org/abs/2603.22800
+  verification_status: abstract
+- source: RECAST
+  target: Semantic Cost Map
+  relation: uses
+  description: 从前视图和指令判断地面、风险物、朝向与间隙，将判断投影到统一代价图中引导轨迹解码。
+  reference: https://arxiv.org/abs/2609.32595
+  verification_status: abstract
+- source: NoMaD
+  target: Diffusion
+  relation: uses
+  description: 通过目标掩码让同一扩散策略兼顾无目标探索和有目标导航。
+  reference: https://arxiv.org/abs/2310.07896
+  verification_status: abstract
+- source: VLFM
+  target: Frontier
+  relation: uses
+  description: 深度观测用于找出已知空间边界，视觉语言模型为边界赋予语义价值以搜索物体。
+  reference: https://arxiv.org/abs/2312.03275
+  verification_status: abstract
+- source: VLFM
+  target: Occupancy Map
+  relation: uses
+  description: 深度观测用于找出已知空间边界，视觉语言模型为边界赋予语义价值以搜索物体。
+  reference: https://arxiv.org/abs/2312.03275
+  verification_status: abstract
+- source: NavHarness
+  target: Spatial Memory
+  relation: uses
+  description: 在连续任务中用观测核对地图和历史搜索记录，纠正过时记忆。
+  reference: https://arxiv.org/abs/2609.34276
+  verification_status: abstract
+- source: ABot-Claw
+  target: Execution Critic
+  relation: uses
+  description: 统一异构机器人接口，利用视觉记忆保存上下文，并用评价模型判断进度和触发重规划。
+  reference: https://arxiv.org/abs/2604.10096
+  verification_status: abstract
+- source: ABot-N1
+  target: ABot-N0
+  relation: same_family
+  description: 编辑归类，不表示继承
+  reference: https://arxiv.org/abs/2607.10383
+  verification_status: unverified
+- source: Cost Map
+  target: Semantic Cost Map
+  relation: related_to
+  description: 编辑归类，不表示继承
+  reference: unknown
+  verification_status: unverified
+- source: MPC
+  target: MPPI
+  relation: related_to
+  description: 编辑归类，不表示继承
+  reference: unknown
+  verification_status: unverified
+- source: SLAM
+  target: Spatial Memory
+  relation: related_to
+  description: 编辑归类，不表示继承
+  reference: unknown
+  verification_status: unverified

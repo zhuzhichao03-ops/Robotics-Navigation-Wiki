@@ -1,0 +1,36 @@
+传统几何导航:
+  - SLAM
+  - Occupancy Map
+  - Cost Map
+  - Nav2
+  - A*
+  - MPC
+  - MPPI
+  - LiDAR
+学习式视觉导航:
+  - Diffusion
+  - Flow Matching
+视觉语言导航:
+  - VLN
+  - VLM
+  - VLA
+  - Slow-Fast VLA
+语义空间导航:
+  - Semantic Mapping
+  - Pixel Goal
+  - Semantic Cost Map
+  - Traversability Estimation
+  - Trajectory Selection
+  - Uncertainty-aware Mapping
+  - BEV
+  - Frontier
+Agentic Navigation:
+  - Tool Calling
+  - Navigation Harness
+  - Spatial Memory
+  - Task Planning
+  - Execution Critic
+预测式导航:
+  - World Model
+  - Future Observation Prediction
+  - Predictive Planning

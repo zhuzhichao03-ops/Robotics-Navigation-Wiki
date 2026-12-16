@@ -1,0 +1,10 @@
+node_modules/
+dist/
+package/
+npm.tgz
+src/db.json
+*.log
+*.png
+spec.txt
+seed.*
+
