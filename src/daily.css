@@ -1,0 +1,217 @@
+.bulletin {
+  max-width: 1380px;
+  margin: auto;
+}
+.bulletin h1 {
+  font-size: 30px;
+}
+.dates,
+.dailyStats,
+.queues,
+.candidate > div,
+.aiTitle,
+.reviewActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dates span {
+  color: var(--sub);
+  opacity: 0.65;
+}
+.dailyStats {
+  flex-wrap: wrap;
+  color: var(--sub);
+  font-size: 13px;
+}
+.dailyStats span {
+  border-right: 1px solid var(--line);
+  padding-right: 12px;
+}
+.queues {
+  gap: 5px;
+  margin: 22px 0 14px;
+  overflow: auto;
+}
+.queues a {
+  color: var(--sub);
+  padding: 7px 12px;
+  white-space: nowrap;
+  font-weight: 600;
+  border-radius: 8px;
+}
+.dailyGrid {
+  display: grid;
+  grid-template-columns: minmax(260px, 34%) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.candidateList {
+  max-height: calc(100vh - 56px);
+  position: sticky;
+  top: 24px;
+}
+.candidate {
+  display: block;
+  padding: 17px 18px;
+  border-left: 4px solid transparent;
+  border-bottom: 1px solid var(--line);
+}
+.candidate:hover,
+.candidate.chosen {
+  background: var(--soft);
+  border-left-color: var(--accent);
+}
+.candidate > div {
+  font-size: 12px;
+  color: var(--sub);
+  gap: 4px;
+}
+.candidate b,
+.paperReview b,
+.aiTitle {
+  color: var(--accent);
+}
+.candidate strong {
+  font-weight: 600;
+  line-height: 1.5;
+  font-size: 14px;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+.paperReview {
+  padding: clamp(16px, 2.2vw, 34px);
+  overflow-wrap: anywhere;
+}
+.paperReview .bar {
+  margin: 0 0 14px;
+}
+.paperReview h2 {
+  font-size: 20px;
+  line-height: 1.45;
+}
+.topic {
+  display: inline-block;
+  background: var(--bg);
+  color: var(--sub);
+  padding: 4px 9px;
+  border-radius: 6px;
+  margin: 0 5px 5px 0;
+  font-size: 12px;
+}
+.aiTitle {
+  font-size: 17px;
+  font-weight: 650;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin: 17px 0 8px;
+}
+.aiTitle small {
+  font-weight: 400;
+  font-size: 12px;
+}
+.finding {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  line-height: 1.85;
+  padding: 10px 0;
+}
+.finding details {
+  font-size: 12px;
+  color: var(--sub);
+  border: none;
+  padding: 3px 0 0;
+}
+.reviewNote,
+.dailyLog {
+  background: var(--bg);
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin: 14px 0 24px;
+}
+.reviewNote div {
+  white-space: pre-wrap;
+  padding-top: 14px;
+}
+.reviewActions {
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0;
+}
+#entry {
+  padding: 12px 0;
+  margin: 8px 0 14px;
+}
+#entry label {
+  display: block;
+  margin: 12px 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+#entry [name] {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+#entry textarea {
+  height: 86px;
+}
+#entry .tick {
+  display: inline-block;
+  margin: 5px;
+}
+.entryFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.primary {
+  color: white;
+  background: #08796c;
+}
+#entryError {
+  color: #c45b37;
+}
+@media (max-width: 900px) {
+  .dailyGrid {
+    display: block;
+  }
+  .candidateList {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    margin-bottom: 14px;
+  }
+  .candidate {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+  .dailyStats {
+    gap: 5px;
+  }
+  .entryFields {
+    display: block;
+  }
+  .dates {
+    font-size: 13px;
+  }
+  .aiTitle {
+    gap: 6px;
+  }
+  .queues a {
+    padding: 6px 9px;
+  }
+}
+
+@media (min-width: 901px) {
+  aside {
+    overflow-y: auto;
+  }
+}
+@media (max-height: 760px) {
+  footer {
+    display: none;
+  }
+}

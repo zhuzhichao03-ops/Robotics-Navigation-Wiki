@@ -1,3 +1,4 @@
+import { daily } from "./daily";
 import "./style.css";
 import db from "./db.json";
 import { match } from "./filter";
@@ -6,6 +7,7 @@ import {
   Compass,
   LayoutDashboard,
   LibraryBig,
+  Newspaper,
   GitFork,
   Network,
   Columns3,
@@ -43,6 +45,7 @@ const icons = {
   Compass,
   LayoutDashboard,
   LibraryBig,
+  Newspaper,
   GitFork,
   Network,
   Columns3,
@@ -95,6 +98,7 @@ let pages = [
     "概念 Wiki",
     "我的收藏",
     "数据维护",
+    "科研日报",
   ],
   names = [
     "LayoutDashboard",
@@ -105,6 +109,7 @@ let pages = [
     "BookOpen",
     "Star",
     "Settings2",
+    "Newspaper",
   ],
   colors = ["#168675", "#4879da", "#8861ce", "#db8832", "#cd6082", "#3999b6"],
   symbols = [
@@ -620,14 +625,15 @@ function render() {
           '<section class="pad"><h2>本地内容管理</h2><p>修改 content 下的 Markdown 和 data 下的 YAML，运行 npm run check 校验。批量导入请运行 node scripts/build.js 文件路径 …</p><p>浏览器笔记、收藏与对比保存在当前设备，网页不会写入仓库。</p>' +
           btn("db", icon("Download") + " 导出完整 JSON") +
           "</section>",
+        () => daily({ db, p, e, detail, icon, join }),
       ][page]();
   $("main").innerHTML =
     '<aside><a class="brand" href="#p=0">' +
     icon("Compass") +
     "<div>Navigation <b>Wiki</b><small>ROBOTICS LAB</small></div></a>" +
     join(
-      pages,
-      (n, i) =>
+      [0, 8, 1, 2, 3, 4, 5, 6, 7],
+      (i) =>
         (i === 0
           ? "<label>工作空间</label>"
           : i === 6
@@ -636,10 +642,10 @@ function render() {
         '<a class="nav ' +
         (i === page ? "active" : "") +
         '" href="' +
-        (i === 0 ? "#p=0" : e(url(i, { focus: null }))) +
+        (i === 0 ? "#p=0" : i === 8 ? "#p=8" : e(url(i, { focus: null }))) +
         '">' +
         icon(names[i]) +
-        n +
+        pages[i] +
         (i === 1 || i === 4
           ? "<small>" +
             (i === 1 ? all.length : read("compare").length) +
@@ -759,6 +765,10 @@ document.oninput = (ev) => {
   if (ev.target.id === "note") ls["note:" + p.get("id")] = ev.target.value;
 };
 document.onchange = (ev) => {
+  if (ev.target.id === "issueDay") {
+    location.hash = "p=8&day=" + ev.target.value;
+    return;
+  }
   let k = ev.target.dataset.key;
   if (k) go({ [k]: ev.target.value, ...(k === "type" ? { focus: null } : {}) });
 };

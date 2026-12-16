@@ -73,3 +73,5 @@ links:
 [研究报告与候选清单](https://github.com/zhuzhichao03-ops/Robotics-Navigation-Wiki/issues?q=is%3Aissue+author%3Aapp%2Fgithub-actions) · [手动运行与历史记录](https://github.com/zhuzhichao03-ops/Robotics-Navigation-Wiki/actions/workflows/research.yml) · [使用与维护指南](docs/research.md)
 
 定时发现候选、生成周报，审核通过后通过 PR 录入。配置见 data/research.json，六个技能位于 .agents/skills。
+
+[科研日报与审核入口](https://zhuzhichao03-ops.github.io/Robotics-Navigation-Wiki/#p=8) 支持按日期浏览、核对模型依据、编辑标签和通过 GitHub 提交入库申请。审核状态保存在浏览器，合并到主分支后才会进入论文库。详见 [日报使用指南](docs/research.md#网站科研日报)。

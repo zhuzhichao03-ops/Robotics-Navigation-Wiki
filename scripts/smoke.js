@@ -17,31 +17,37 @@ try {
   await page.waitForSelector("#cy canvas");
   await page.screenshot({ path: "home.png" });
   for (let i of [1, 2, 3, 4, 5, 6, 7, 0]) {
-    await page.locator(".nav").nth(i).click();
+    await page
+      .locator(".nav")
+      .nth(i ? i + 1 : 0)
+      .click();
     await page.waitForTimeout(200);
     console.log(i, (await page.locator(".wrap").innerText()).slice(0, 25));
-    if(i===2||i===3){
-      await page.locator('.explorer').screenshot({path:'graph'+i+'.png'})
-      const scale=async()=>parseInt(await page.locator('.scale').innerText())
-      const before=await scale()
-      await page.locator('#cy').hover()
-      await page.mouse.wheel(0,-100)
-      await page.waitForTimeout(200)
-      const after=await scale()
-      console.log('wheel',before,after)
-      assert.ok(after/before>1.42&&after/before<1.57)
-      await page.mouse.wheel(0,100)
-      await page.waitForTimeout(200)
-      assert.ok(Math.abs(await scale()-before)<=1)
+    if (i === 2 || i === 3) {
+      await page
+        .locator(".explorer")
+        .screenshot({ path: "graph" + i + ".png" });
+      const scale = async () =>
+        parseInt(await page.locator(".scale").innerText());
+      const before = await scale();
+      await page.locator("#cy").hover();
+      await page.mouse.wheel(0, -100);
+      await page.waitForTimeout(200);
+      const after = await scale();
+      console.log("wheel", before, after);
+      assert.ok(after / before > 1.42 && after / before < 1.57);
+      await page.mouse.wheel(0, 100);
+      await page.waitForTimeout(200);
+      assert.ok(Math.abs((await scale()) - before) <= 1);
     }
-    if(i===2){
-      for(let view of ['dag','time','']){
-        await page.selectOption('[data-key=layout]',view)
-        await page.waitForSelector('#cy canvas')
+    if (i === 2) {
+      for (let view of ["dag", "time", ""]) {
+        await page.selectOption("[data-key=layout]", view);
+        await page.waitForSelector("#cy canvas");
       }
-      await page.fill('#lookup','ABot-N1')
-      await page.press('#lookup','Enter')
-      await page.waitForSelector('#info h2 a')
+      await page.fill("#lookup", "ABot-N1");
+      await page.press("#lookup", "Enter");
+      await page.waitForSelector("#info h2 a");
     }
     if (i === 3) {
       await page.fill("#lookup", "ABot-N1");
@@ -50,21 +56,58 @@ try {
       await page.waitForSelector("textarea");
     }
   }
-  await page.locator(".nav").nth(4).click();
+  await page.locator(".nav").nth(5).click();
   for (let n of ["ABot-N1", "ABot-N0"])
     await page.getByRole("button", { name: n, exact: true }).click();
   assert.ok((await page.locator("table").innerText()).includes("Slow-Fast"));
-  for(let format of ['CSV','JSON','Markdown']){
-    const pending=page.waitForEvent('download')
-    await page.getByRole('button',{name:format,exact:true}).click()
-    assert.ok((await pending).suggestedFilename().startsWith('comparison'))
+  for (let format of ["CSV", "JSON", "Markdown"]) {
+    const pending = page.waitForEvent("download");
+    await page.getByRole("button", { name: format, exact: true }).click();
+    assert.ok((await pending).suggestedFilename().startsWith("comparison"));
   }
-  await page.locator('.nav').nth(1).click()
-  await page.locator('.cards button.chip').filter({hasText:'Pixel Goal'}).first().click()
-  await page.waitForURL(/tags=/)
-  await page.reload()
-  await page.waitForSelector('.cards h2')
-  assert.equal(await page.locator('.cards h2').count(),1)
+  await page.locator(".nav").nth(2).click();
+  await page
+    .locator(".cards button.chip")
+    .filter({ hasText: "Pixel Goal" })
+    .first()
+    .click();
+  await page.waitForURL(/tags=/);
+  await page.reload();
+  await page.waitForSelector(".cards h2");
+  assert.equal(await page.locator(".cards h2").count(), 1);
+  await page.getByRole("link", { name: "科研日报" }).click();
+  await page.waitForSelector(".candidate");
+  await page.screenshot({ path: "daily.png" });
+  await page.goto("http://127.0.0.1:4187/#p=8&day=2026-12-16");
+  await page.locator(".candidate").filter({ hasText: "NavDATA" }).click();
+  await page.locator(".reviewNote summary").click();
+  if (await page.locator('[data-decision="approved"]').count()) {
+    await page.locator('[data-decision="approved"]').click();
+    await page.waitForSelector("#downloadPaper");
+    await page.reload();
+    await page.waitForSelector("#downloadPaper");
+    await page.evaluate(() => {
+      window.open = (href) => {
+        window.pending = href;
+      };
+    });
+    await page.locator("#submitPaper").click();
+    const target = await page.evaluate(() => window.pending);
+    assert.ok(
+      target.startsWith(
+        "https://github.com/zhuzhichao03-ops/Robotics-Navigation-Wiki/issues/new?",
+      ),
+    );
+    assert.match(new URL(target).searchParams.get("body"), /2612.24029/);
+    const paper = page.waitForEvent("download");
+    await page.locator("#downloadPaper").click();
+    assert.equal((await paper).suggestedFilename(), "NavDATA.md");
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok(
+    await page.evaluate(() => document.documentElement.scrollWidth <= 390),
+  );
+  await page.screenshot({ path: "daily-mobile.png" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator(".nav").first().click();
   await page.waitForSelector("#cy canvas");
@@ -76,5 +119,3 @@ try {
   await browser.close();
   server.httpServer.close();
 }
-
-

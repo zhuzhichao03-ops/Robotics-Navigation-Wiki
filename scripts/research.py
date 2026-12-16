@@ -312,6 +312,7 @@ def main(mode):
     if mode not in ("daily","weekly"):
         raise ValueError(mode)
     OUT.mkdir(exist_ok=True)
+    (OUT/"day.txt").write_text(str(TODAY),encoding="utf8")
     old = history() if TOKEN else []
     if mode=="daily":
         known = json.loads(Path("src/db.json").read_text(encoding="utf8"))["items"]
@@ -332,6 +333,8 @@ def main(mode):
 
 if __name__=="__main__":
     main(sys.argv[1])
+
+
 
 
 

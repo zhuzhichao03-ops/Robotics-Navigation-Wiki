@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-16",
+  "run": "49832255472",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 149 条",
+    "arXiv RSS cs.CV ✓ · 333 条",
+    "Crossref ICRA ✓ · 40 条",
+    "Crossref IROS ✓ · 39 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 2 条",
+    "GitHub robot-navigation ✓ · 28 条",
+    "GitHub vision-language-navigation ✓ · 7 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2612.23704 正文 ✓",
+    "read · deepseek-flash ✓ · 2439 tokens",
+    "review · deepseek-flash ✓ · 2795 tokens",
+    "2612.23704 复核 ✓",
+    "草稿 2612.23704 ✓",
+    "2612.24029 正文 ✓",
+    "read · deepseek-flash ✓ · 1825 tokens",
+    "review · deepseek-flash ✓ · 2928 tokens",
+    "2612.24029 复核 ✓",
+    "草稿 2612.24029 ✓"
+  ],
+  "items": [
+    {
+      "title": "Shawnjx/awesome-embodied-navigation",
+      "kind": "GitHub",
+      "topics": [
+        "视觉语言导航",
+        "Agentic Navigation"
+      ],
+      "source": "https://github.com/Shawnjx/awesome-embodied-navigation"
+    },
+    {
+      "title": "VAPOR: Legged Robot Navigation in Unstructured Outdoor Environments using Offline Reinforcement Learning",
+      "kind": "ICRA",
+      "topics": [
+        "四足导航"
+      ],
+      "source": "https://doi.org/10.1109/icra57147.2024.10610132"
+    },
+    {
+      "title": "Data-Driven Sampling Based Stochastic MPC for Skid-Steer Mobile Robot Navigation",
+      "kind": "ICRA",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.1109/icra55743.2025.11127456"
+    },
+    {
+      "title": "A Probabilistic Motion Model for Skid-Steer Wheeled Mobile Robot Navigation on Off-Road Terrains",
+      "kind": "ICRA",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.1109/icra57147.2024.10611343"
+    },
+    {
+      "title": "Deep Visual Navigation under Partial Observability",
+      "kind": "ICRA",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://doi.org/10.1109/icra46639.2022.9811598"
+    },
+    {
+      "title": "Towards Autonomous Visual Navigation in Arable Fields",
+      "kind": "IROS",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://doi.org/10.1109/iros47612.2022.9981299"
+    },
+    {
+      "title": "ReScope-H: Breakpoint-Driven Minimal-Disruption Plan Repair for Heterogeneous Multi-Robot Collaboration",
+      "kind": "arXiv",
+      "topics": [
+        "语义空间导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.23704",
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "断点驱动修复框架，分离确定性影响界定与有界LLM补丁生成",
+            "evidence": "We present ReScope-H, a breakpoint-driven plan repair framework that",
+            "position": 513
+          },
+          "input": {
+            "summary": "确认断点、剩余计划后缀、局部空间上下文与几何可行性约束",
+            "evidence": "Given the confirmed breakpoint, remaining suffix, local spatial context,",
+            "position": 4151
+          },
+          "output": {
+            "summary": "1至3个结构化恢复候选补丁，经确定性验证",
+            "evidence": "Given the confirmed breakpoint, remaining suffix, local spatial context,",
+            "position": 4151
+          },
+          "limits": {
+            "summary": "单一LLM、准确STRIPS模型，未做多随机种子与硬件实验",
+            "evidence": "Experiments use one LLM, an accurate STRIPS model, sticky_assisted",
+            "position": 7513
+          }
+        },
+        "review": "**草稿字段核查（对照材料）：**\n\n- **method**：证据支持“断点驱动的计划修复框架，分离确定性影响界定与有界LLM补丁生成”；但草稿称“分离…与有界LLM补丁生成”可用，原料中将“bounded LLM patch generation”与“deterministic impact bounding”并列，可支持。\n- **input**：证据支持“确认断点、剩余计划后缀、局部空间上下文”；但“几何可行性约束”原料此处仅提 `geometric feasibility constraints Φ`，同一句确实出现，可支持。\n- **output**：“1至3个结构化恢复候选补丁”有明确证据；“经确定性验证”在相邻段落有“deterministic verification guards soundness”及“Every committed patch passes line 24 against M”，可间接支持，但该证据位置不在所引断句内，建议补引。\n- **limits**：证据直接支持“单一LLM、准确STRIPS模型”；“未做多随机种子与硬件实验”在“multi-seed/LLM runs... and hardware remain future work”中可支持，但原文还列出 concurrency 与 VLM noise，草稿省略属简化，非错误。\n\n**不受证据支持的推论：**\n1. “经确定性验证”若被理解为所有候选补丁均逐一验证，原料只明确**已提交补丁**通过第24行检查；候选是否全验证未明说。\n2. “1至3个”是 LLM 提议数量，原料未说明最终输出就是这1–3个候选（可能经筛选、重试）。\n3. “局部空间上下文”的具体内容草稿概括为“几何可行性约束”，但原料中该上下文含门窗间隙、EDT瓶颈、队友占用、让行空间、交换边等，草稿提法过窄。\n\n**必须人工检查的问题：**\n1. 输出字段的“确定性验证”证据位置与措辞是否准确，是否应引用第24行 `M` 检查而非当前断句。\n2. 候选补丁数量与最终输出数量是否一致（提议 vs 验证后提交）。\n3. input 中 `geometric feasibility constraints Φ` 与“局部空间上下文”是并列输入，草稿合并表述是否造成歧义。\n4. limits 是否需要补全“并发/VLM噪声未测”以免遗漏重要限制。\n5. 证据位置 `position: 4151` 同时支撑 input 与 output，需确认该句是否确实覆盖两项。"
+      }
+    },
+    {
+      "title": "NavDATA: Dynamic-Aware Trajectory Augmentation from Action-Free RGB Videos for Navigation Learning",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.24029",
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "用几何规划器从大规模无动作RGB视频生成运动学可行轨迹，构建静态与动态占用地图，再以特权监督模仿学习训练视觉导航策略。",
+            "evidence": "We introduce NavDATA, a framework that learns a dynamic-aware",
+            "position": 419
+          },
+          "input": {
+            "summary": "大规模无动作RGB视频，含多样场景、天气与光照，共31.41小时。",
+            "evidence": "We conduct extensive experiments on trajectories generated from 31.41",
+            "position": 1342
+          },
+          "output": {
+            "summary": "目标的未来时间索引轨迹，以及基于因果RGB观测、导航目标和当前速度的导航策略。",
+            "evidence": "These targets define a dataset 𝒟={(ℋt,𝐠t,𝐯t,ξtsup)}\\mathcal{D}=\\{(\\mathcal{H}_{t},\\mathbf{g}_{t},\\mathbf{v}_{t},\\xi_{t}^{\\mathrm{sup}})\\} used to train",
+            "position": 2690
+          },
+          "limits": {
+            "summary": "相机自运动与场景流难分离、点级场景流不一致，导致静态背景误报及区域速度与不确定性估计困难。",
+            "evidence": "First, imperfect separation of camera ego-motion from scene flow",
+            "position": 3298
+          }
+        },
+        "review": "## 草稿逐项核查\n\n**method（方法）**\n- “几何规划器从大规模无动作RGB视频生成运动学可行轨迹”——材料支持：文中明确称由基于几何、考虑未来障碍物运动的规划器生成“diverse, kinematically feasible trajectories”。\n- “构建静态与动态占用地图”——材料支持：静态占用地图与时间变化的动态感知占用地图均被明确描述。\n- “以特权监督模仿学习训练视觉导航策略”——材料支持：使用生成轨迹作为 privileged supervision，通过 imitation learning 训练因果视觉策略。\n- **问题**：证据片段“We introduce NavDATA, a framework that learns a dynamic-aware”被截断，作为独立引文不完整；需补全或改用完整句作为证据。定位419处仅为片段，无法核查上下文。\n\n**input（输入）**\n- “大规模无动作RGB视频”——材料支持，原文称“action-free RGB videos”。\n- “含多样场景、天气与光照”——材料支持，原文提及“diverse environments, weather, lighting, and dynamics”。\n- “共31.41小时”——材料支持，但该数字出现在“trajectories generated from 31.41 hours of RGB video”，指的是实验所基于的视频时长；**需人工确认**这是否等于整个语料库的总时长，或仅实验所用子集时长。草稿将其直接表述为输入总量，存在口径不明的风险。\n- **问题**：证据片段“We conduct extensive experiments on trajectories generated from 31.41”被截断，不能独立支撑“输入”性质；需人工核对完整句。\n\n**output（输出）**\n- “目标的未来时间索引轨迹”——材料支持：ζ_t^sup 为目标监督轨迹，且被描述为预测相同时间索引的未来状态。\n- “基于因果RGB观测、导航目标和当前速度的导航策略”——材料支持：π_θ(H_t, g_t, v_t)，其中 H_t 为RGB观测序列、g_t 为目标、v_t 为当前速度。\n- **需人工检查**：\n  1. 草稿把“策略”与“目标未来轨迹”并列称为 output，但资料中 ζ_t^sup 是监督目标、π_θ 是学到的策略，两者的输出/标签角色不同，草稿表述可能造成混淆，建议改写为“监督目标（未来时间索引轨迹）+ 由策略输出的未来状态/轨迹”。\n  2. 证据片段“used to train”被截断，不能独立核对数据集完整定义；需查阅完整句。\n  3. “未来时间索引轨迹”是否为“time-indexed future states”而非“轨迹”的准确定义，需人工对照原文（资料称策略“predicts the same time-indexed future states”）。\n\n**limits（局限）**\n- “相机自运动与场景流难分离”——材料支持：“imperfect separation of camera ego-motion from scene flow”。\n- “点级场景流不一致”——材料支持：“inconsistent pointwise scene flow”。\n- “区域速度与不确定性估计困难”——材料支持：“complicates regional velocity and uncertainty estimation”。\n- “导致静态背景误报”——材料支持：“can result in nonzero velocities for static background points”，但严格说这是静态点被赋予非零速度（误判为运动），草稿“误报”属合理转述。\n- **需人工检查**：\n  1. 资料仅列出两项“挑战”，草稿将其合并为一句因果链“导致……”，因果措辞强于原文（原文为“can result in”，是可能性而非确定结论），建议弱化为“可能”。\n  2. 资料中另有对动态地图的缓解与处理机制（区域确认、瞬态观测保留短期风险、未知观测排除等），草稿只列局限未提限制范围（如“在重建与位姿估计环节”），可能使局限显得过于绝对；需人工确认是否补充适用条件。\n  3. 证据片段“First, imperfect separation of camera ego-motion from scene flow”被截断，文中“Second”一项未被该证据覆盖，需补充完整证据。\n\n## 不受证据支持的推论（草稿中）\n1. 将“31.41小时”直接等同于整个输入语料规模，资料仅指向实验所用视频轨迹来源。\n2. 将策略与监督轨迹并列为“输出”，未区分学习标签与推理输出，属概念性推断。\n3. 把局限描述为确定性因果链（“导致”），原文为可能性表述。\n\n## 必须人工检查的问题\n1. 核对 method、input、output、limits 四段证据是否为完整句；目前均有截断，无法独立验证。\n2. 确认“31.41小时”统计口径：全集 / 训练集 / 实验子集。\n3. 确认是否应补充“无离线地图或规划器即可部署”“静态地图排除动态点”等原文要点到草稿字段，或明确草稿字段的取舍标准。\n4. 核对 output 字段中“策略”与“轨迹”的层级关系是否符合资料定义。\n5. 核对 limits 是否遗漏原文“Unknown observations are excluded from both static and dynamic map construction”等伴随限制。\n6. 核对草稿是否需要标注所有资料仅为论文片段、非完整论文，以避免过度概括。"
+      }
+    },
+    {
+      "title": "RSSS: Real-to-Sim-to-Swarm for Scalable Vision-Only Elastic Formation Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "语义空间导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.24555"
+    },
+    {
+      "title": "FROG: A Field Report on Odometer & Gyroscope Odometry for Automotive Applications",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.24759"
+    },
+    {
+      "title": "Plann3r: Predicting Planning Costs Grounded in 3D",
+      "kind": "arXiv",
+      "topics": [
+        "语义空间导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.24826"
+    },
+    {
+      "title": "Linkesh-K-V/mpnet-vs-classical-planners-",
+      "kind": "GitHub",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://github.com/Linkesh-K-V/mpnet-vs-classical-planners-"
+    }
+  ]
+}
