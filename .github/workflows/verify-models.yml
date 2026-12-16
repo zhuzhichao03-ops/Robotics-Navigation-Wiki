@@ -1,0 +1,21 @@
+name: Verify model credentials
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test each provider without fallback
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          RESEARCH_MODELS: ${{ vars.RESEARCH_MODELS }}
+        run: python3 scripts/verify_models.py
