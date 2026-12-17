@@ -1,0 +1,14 @@
+{
+  "id": "UniSim",
+  "source": "https://arxiv.org/abs/2310.06114",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "使用生成式建模学习名为 UniSim 的通用真实世界交互模拟器。",
+      "We explore the possibility of learning a universal simulator (UniSim)"
+    ]
+  },
+  "run": "50026216073"
+}

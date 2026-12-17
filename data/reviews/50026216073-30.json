@@ -1,0 +1,30 @@
+{
+  "id": "NavGPT-2",
+  "source": "https://arxiv.org/abs/2407.12366",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "将大语言模型引入视觉语言导航（VLN）时，与专用下游模型相比存在明显性能差距，且语言在智能体交互中的解释与沟通能力未被充分利用。",
+      "However, a significant discrepancy in agent performance is observed when"
+    ],
+    "architecture": [
+      "通过将视觉内容对齐到冻结的LLM，使LLM具备视觉观察理解能力，并将LLM与导航策略网络结合以进行动作预测和导航推理。",
+      "By aligning visual content in a frozen LLM, we encompass"
+    ],
+    "training": [
+      "采用两阶段训练学习动作预测和导航推理生成：第一阶段从InstructBLIP初始化，在收集的导航推理数据上冻结LLM和视觉编码器、仅微调Q-former；第二阶段将预训练VLM与下游导航策略连接，冻结VLM、仅微调策略网络。",
+      "We follow the same training schema to only finetune the"
+    ],
+    "protocol": [
+      "在预定义无向图中沿指令导航，环境由可导航节点和连接边构成，每步观察连接候选节点的RGB视图。",
+      "In this work, we strive to bri Given an instruction"
+    ],
+    "results": [
+      "方法展示数据效率，并消除基于语言模型的智能体与最先进VLN专用模型之间的差距。",
+      "We demonstrate the data efficiency of the proposed methods and"
+    ]
+  },
+  "run": "50026216073"
+}

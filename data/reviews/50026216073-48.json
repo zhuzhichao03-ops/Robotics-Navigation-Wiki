@@ -1,0 +1,34 @@
+{
+  "id": "VINS-Mono",
+  "source": "https://arxiv.org/abs/1708.03852",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "VINS-Mono 是由单目相机和低成本 IMU 组成的最小传感器套件，采用紧耦合、基于非线性优化的单目视觉惯性里程计，融合预积分 IMU 测量与特征观测。",
+      "A tightly-coupled, nonlinear optimization-based method is used to obtain high"
+    ],
+    "training": [
+      "系统先进行估计器初始化与失败恢复，对 IMU 测量进行带偏置建模的预积分，并在滑动窗口中估计关键帧状态与特征逆深度；这是在线估计流程而非离线训练。",
+      "Our approach starts with a robust procedure for estimator initialization"
+    ],
+    "path": [
+      "系统使用特征跟踪和带偏置的 IMU 预积分构建视觉惯性里程计，并通过回环检测与紧耦合公式支持重定位，再用四自由度位姿图优化保证全局一致性；没有材料说明其作为路径生成器生成新路径。",
+      "A loop detection module, in combination with our tightly-coupled formulation,"
+    ],
+    "protocol": [
+      "在公开数据集和真实世界实验中评估性能并与其他先进算法比较，还进行了 MAV 平台机载闭环自主飞行和 iOS 平台移植演示。",
+      "We validate the performance of our system on public datasets"
+    ],
+    "results": [
+      "在约 264 米行程后返回起点，四自由度位姿图优化消除了总轨迹漂移；在开门导致的 Tango 偏航估计大幅跳变场景中，VINS-Mono 仍工作良好并返回起点。",
+      "The drift in total trajectory is eliminated due to the"
+    ],
+    "limits": [
+      "单目视觉惯性系统缺乏直接距离测量，给 IMU 处理、估计器初始化、外参标定和非线性优化带来显著挑战；所使用低成本 IMU 的测量受偏置和噪声影响。",
+      "However, the lack of direct distance measurement poses significant challenges"
+    ]
+  },
+  "run": "50026216073"
+}

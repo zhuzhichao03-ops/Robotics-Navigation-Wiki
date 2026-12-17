@@ -1,0 +1,14 @@
+{
+  "id": "AgentVLN",
+  "source": "https://arxiv.org/abs/2603.17670",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "limits": [
+      "当前VLN系统受限于空间感知能力有限、2D-3D表征不匹配以及单目尺度歧义",
+      "While Vision-Language Models (VLMs) offer strong 2D semantic understanding, current"
+    ]
+  },
+  "run": "50026216073"
+}

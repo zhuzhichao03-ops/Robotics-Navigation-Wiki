@@ -1,0 +1,14 @@
+{
+  "id": "ANCHOR",
+  "source": "https://arxiv.org/abs/2612.02981",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "training": [
+      "未进行域内导航训练（zero-shot），使用无状态可互换的视觉语言模型规划器，并通过几何适配器与执行结果驱动的程序化状态转移规则运行",
+      "Operating zero-shot without demonstrations, ANCHOR improves R2R-CE navigation success from"
+    ]
+  },
+  "run": "50026216073"
+}

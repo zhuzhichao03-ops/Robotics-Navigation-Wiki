@@ -1,0 +1,46 @@
+{
+  "id": "OmniNav",
+  "source": "https://arxiv.org/abs/2509.25687",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "现有模型难以统一解决多种导航范式，成功率低且泛化能力有限；需要理解视觉环境、自然语言指令并自主探索。",
+      "Existing models often fall short in offering a unified solution"
+    ],
+    "architecture": [
+      "OmniNav采用快慢系统设计：快模块基于短视距视觉上下文和子任务生成路点，慢模块利用长时观测和候选前沿进行审慎规划，选择后续子目标和子任务。",
+      "Architecturally, OmniNav employs a fast-slow system design: a fast module"
+    ],
+    "input": [
+      "快模块使用短视距视觉上下文和子任务，慢模块使用长时观测和候选前沿。",
+      "Architecturally, OmniNav employs a fast-slow system design: a fast module"
+    ],
+    "output": [
+      "策略预测连续空间路点，包含二维位置、朝向以及指示是否触发到达命令的二元完成标志。",
+      "where (x(i),y(i))(x^{(i)},y^{(i)}) denotes the 2D position, θ(i)\\theta^{(i)} is the orientation"
+    ],
+    "training": [
+      "将图像描述和视觉识别等大规模通用训练数据集纳入联合多任务训练，以提高泛化性。",
+      "To boost generalization, OmniNav integrates large-scale, general-purpose training datasets, including"
+    ],
+    "path": [
+      "快模块生成连续路点，慢模块选择后续子目标和子任务；在探索中慢模块优先选择与目标对象相关的位置，若目标已存在于记忆或当前视野则输出其现有位置。",
+      "During frontier selection, the model engages in comprehensive spatial and"
+    ],
+    "protocol": [
+      "在R2R-CE、RxR-CE和OVON基准上评估，并比较动作块自回归生成与基于流匹配策略的连续路点生成。",
+      "On R2R-CE, RxR-CE, and OVON benchmarks, the degradation is substantial"
+    ],
+    "results": [
+      "连续路点策略在精度上优于动作块方法，并支持最高5 Hz的真实世界部署。",
+      "This policy surpasses action-chunk methods in precision and supports real-world"
+    ],
+    "limits": [
+      "受计算限制，尚未系统开展数据质量、数据组成与模型规模如何共同影响性能的缩放规律及最优训练配置研究。",
+      "Due to computational limits we have not yet conducted such"
+    ]
+  },
+  "run": "50026216073"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "NoMaD",
+  "source": "https://arxiv.org/abs/2310.07896",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "在陌生环境中导航需要同时支持目标导向导航和任务无关探索，通常由分离模型处理",
+      "Abstract: Robotic learning for navigation in unfamiliar environments needs to"
+    ],
+    "path": [
+      "通过从高斯分布采样未来动作序列并迭代去噪生成动作序列",
+      "State- or observation-conditioned diffusion models of action [30, 31] are"
+    ],
+    "limits": [
+      "模型规模小于最先进方法",
+      "Our experiments, conducted on a real-world mobile robot platform, show"
+    ]
+  },
+  "run": "50026216073"
+}

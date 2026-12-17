@@ -1,0 +1,34 @@
+{
+  "id": "Speaker-Follower",
+  "source": "https://arxiv.org/abs/1806.02724",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "跟随者模型基于序列到序列模型，以LSTM编码指令词序列，并通过注意力机制逐序输出路径动作；说话者模型采用对称结构，以LSTM编码视觉观测与动作序列，再用带注意力的LSTM解码器逐词生成指令。",
+      "Here we describe an approach to vision-and-language navigation that addresses"
+    ],
+    "training": [
+      "使用说话者模型合成新指令进行数据增强，并实现语用推理以评估候选动作序列对指令的解释程度；候选路径最多生成40条，再用得分重排序。",
+      "Our speaker model is symmetric, producing a distribution PS​(d∣r)P_{S}(d\\mid r)"
+    ],
+    "path": [
+      "采用全景动作空间，反映人工生成指令的粒度；候选路径生成和重排序结合跟随者与说话者模型。",
+      "Both steps are supported by a panoramic action space that"
+    ],
+    "protocol": [
+      "先在验证集分析各组件贡献，再在未见测试集与已有工作比较；并在挑战服务器上评估不含语用推理的模型。",
+      "We first examine the contribution from each of our model’s"
+    ],
+    "results": [
+      "实验显示说话者驱动的数据增强、语用推理和全景动作空间均显著提升基线指令跟随者性能，标准基准上的成功率超过最佳已有方法两倍以上；不含语用推理的模型在挑战测试集上达到35.08%成功率、44.45% oracle成功率、6.62米导航误差和14.82米平均轨迹长度。",
+      "Experiments show that all three components of this approach---speaker-driven data"
+    ],
+    "limits": [
+      "自然语言指令通常只标识少数高层决策和地标而非完整低级运动行为，缺失信息需依据感知上下文推断；从头学习该推理过程难以收集足够标注数据，通用序列模型也难以实现。",
+      "Natural language instructions typically identify only a few high-level decisions"
+    ]
+  },
+  "run": "50026216073"
+}

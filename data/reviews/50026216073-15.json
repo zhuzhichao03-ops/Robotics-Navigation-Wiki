@@ -1,0 +1,18 @@
+{
+  "id": "GNM",
+  "source": "https://arxiv.org/abs/2210.03370",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "研究如何用来自多个结构相似但不同机器人的数据训练通用目标条件视觉导航模型，并实现跨环境和跨本体的泛化",
+      "In this paper, we study how a general goal-conditioned model"
+    ],
+    "protocol": [
+      "使用6种不同机器人的60小时导航轨迹训练，并在包括欠驱动四旋翼在内的新机器人上部署训练好的GNM",
+      "We curate 60 hours of navigation trajectories from 6 distinct"
+    ]
+  },
+  "run": "50026216073"
+}

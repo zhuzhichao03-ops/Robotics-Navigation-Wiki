@@ -1,0 +1,30 @@
+{
+  "id": "PONI",
+  "source": "https://arxiv.org/abs/2201.10029",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "模块化方法解耦‘去哪里找’和‘如何导航到(x,y)’两项技能，网络以语义地图为条件预测两个互补的势函数来决定去哪里寻找未见物体。",
+      "We propose Potential functions for ObjectGoal Navigation with Interaction-free learning"
+    ],
+    "training": [
+      "势函数网络使用俯视语义地图的被动数据集进行监督学习，学习过程无需环境交互。",
+      "We train the potential function network using supervised learning on"
+    ],
+    "protocol": [
+      "每个时间步智能体接收640×480 RGB-D传感器读数、(x,y,θ)里程计读数和目标类别，里程计读数累积得到相对初始位姿的智能体位姿，动作集包括前进、左转、右转和停止。",
+      "At each time-step tt, the agent receives 640×480640\\times 480 RGB-D"
+    ],
+    "results": [
+      "在Gibson和Matterport3D上的实验表明该方法达到ObjectGoal导航的最先进水平，同时训练计算成本降低最多1,600倍。",
+      "Experiments on Gibson and Matterport3D demonstrate that our method achieves"
+    ],
+    "limits": [
+      "方法依赖3D场景中人工标注的语义信息，自我监督方法可能更具可扩展性，但目前尚无纯自我监督方法达到ObjectNav最先进结果。",
+      "This indicate We also rely on access to human-annotated semantic"
+    ]
+  },
+  "run": "50026216073"
+}

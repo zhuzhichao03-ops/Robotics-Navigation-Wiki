@@ -1,0 +1,18 @@
+{
+  "id": "Qwen-RobotNav",
+  "source": "https://arxiv.org/abs/2606.18112",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "output": [
+      "Qwen-RobotNav 是基于 Qwen3-VL 的可扩展导航模型，通过参数化接口提供多种任务模式以及可控观测参数（如 token 预算、每相机权重），并在视觉 token 进入 LLM 前交织自然语言视角和时间步标签。",
+      "We present Qwen-RobotNav, a scalable navigation model built on Qwen3-VL"
+    ],
+    "training": [
+      "模型在 1560 万样本上训练，并通过对所有参数进行训练时随机化来增强对推理时配置的鲁棒性；与视觉语言数据联合训练可避免仅轨迹训练中出现的反应式动作序列映射器退化。",
+      "With training-time randomization over all parameters, Qwen-RobotNav is robust to"
+    ]
+  },
+  "run": "50026216073"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "Frontier-as-Token",
+  "source": "https://arxiv.org/abs/2611.40343",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "limits": [
+      "除成功案例外，作者报告了三种反复出现的失败模式。",
+      "Beyond successes, we observe three recurring failure modes."
+    ]
+  },
+  "run": "50026216073"
+}

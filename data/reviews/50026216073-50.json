@@ -1,0 +1,38 @@
+{
+  "id": "VLMaps",
+  "source": "https://arxiv.org/abs/2210.05714",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "视觉语言模型可匹配物体目标，但与环境建图分离，缺乏经典几何地图的空间精度；已有视觉语言导航智能体依赖拓扑图、缺乏低层规划能力且数据密集",
+      "While this is useful for matching images to natural language"
+    ],
+    "architecture": [
+      "VLMaps将预训练视觉语言特征与物理世界3D重建直接融合为空间地图表示；结合大型语言模型可把自然语言命令转为开放词汇导航目标并在地图中定位，且可跨不同本体机器人共享以在线生成障碍物地图",
+      "To address this problem, we propose VLMaps, a spatial map"
+    ],
+    "input": [
+      "VLMaps可由机器人视频流自主构建；地图创建使用RGB-D SLAM，推理时用RTAB-Map全局定位模块初始化机器人位姿",
+      "VLMaps can be autonomously built from video feed on robots"
+    ],
+    "output": [
+      "输出空间地图表示；结合LLM生成在地图中直接定位的开放词汇导航目标，并通过障碍物类别列表生成障碍物地图",
+      "Specifically, when combined with large language models (LLMs), VLMaps can"
+    ],
+    "training": [
+      "VLMaps无需额外标注数据即可对地图进行自然语言索引；使用LSeg视觉编码器生成像素级嵌入，按RGB-D配准投影至俯视网格地图并对投射到同一网格位置的多点取平均",
+      "VLMaps can be autonomously built from video feed on robots"
+    ],
+    "protocol": [
+      "在语义丰富的室内场景及20个语言空间目标上进行测试，测试运行中机器人从不同位置初始化；真实世界使用HSR移动机器人执行室内自然语言导航，地图创建记录374帧并用RTAB-Map估计相机位姿；LoCoBot以潜在障碍物列表进行开放词汇地标索引后选取掩码并集生成障碍物地图，无人机也进行潜在障碍物列表的地标索引",
+      "Extensive experiments carried out in simulated and real world environments"
+    ],
+    "results": [
+      "在模拟和真实环境中进行广泛实验，VLMaps能按比现有方法更复杂的语言指令导航；另报告可访问真值语义地图的导航系统结果作为系统级性能上界；支持空间性指令如“沙发和电视之间”或“椅子右侧三米”",
+      "Extensive experiments carried out in simulated and real world environments"
+    ]
+  },
+  "run": "50026216073"
+}

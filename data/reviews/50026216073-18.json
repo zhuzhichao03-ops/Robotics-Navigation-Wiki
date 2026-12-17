@@ -1,0 +1,26 @@
+{
+  "id": "Habitat-2.0",
+  "source": "https://arxiv.org/abs/2106.14405",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "智能体观察空间为Arm+Head深度相机，并包含目标物体目标位置与末端执行器之间的相对位置。",
+      "Agent observation space: Arm+Head depth camera with relative position between"
+    ],
+    "training": [
+      "该平台用于在交互式3D环境和复杂物理场景中训练虚拟机器人。",
+      "Abstract: We introduce Habitat 2.0 (H2.0), a simulation platform for"
+    ],
+    "path": [
+      "Home Assistant Benchmark（HAB）包含整理房屋、准备食品杂货、摆放餐桌等常见辅助机器人任务，用于测试移动操作能力。",
+      "cabinets and drawers that can open/close); (ii) H2.0: a high-performance"
+    ],
+    "limits": [
+      "Prepare Groceries任务不需要开门或关门，且没有物体被包含。",
+      "This task requires no opening or closing and no objects"
+    ]
+  },
+  "run": "50026216073"
+}

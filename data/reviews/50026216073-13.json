@@ -1,0 +1,22 @@
+{
+  "id": "FAST-LIO2",
+  "source": "https://arxiv.org/abs/2107.06829",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "input": [
+      "使用LiDAR原始点云与IMU数据，无需特征提取",
+      "The first one is directly registering raw points to the"
+    ],
+    "output": [
+      "输出LiDAR惯性里程计与建图结果，包括位姿估计",
+      "Building on a highly efficient tightly-coupled iterated Kalman filter, FAST-LIO2"
+    ],
+    "path": [
+      "通过增量式ikd-Tree维护地图，支持点插入、删除与动态重平衡",
+      "The elimination of a hand-engineered feature extraction module also makes"
+    ]
+  },
+  "run": "50026216073"
+}

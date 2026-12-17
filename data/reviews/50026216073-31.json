@@ -1,0 +1,22 @@
+{
+  "id": "NavGPT",
+  "source": "https://arxiv.org/abs/2305.16986",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "利用纯大语言模型进行视觉与语言导航（VLN）的零样本序列动作预测，以探索GPT模型在复杂具身场景中的推理能力",
+      "In this work, we introduce the NavGPT, a purely LLM-based"
+    ],
+    "input": [
+      "每一步输入视觉观察的文本描述、导航历史以及未来可探索方向",
+      "At each step, NavGPT takes the textual descriptions of visual"
+    ],
+    "path": [
+      "模型能够明确进行高层导航规划，包括分解指令为子目标、整合常识、识别地标、跟踪进度和异常调整",
+      "Through comprehensive experiments, we demonstrate NavGPT can explicitly perform high-level"
+    ]
+  },
+  "run": "50026216073"
+}

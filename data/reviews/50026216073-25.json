@@ -1,0 +1,14 @@
+{
+  "id": "LightNav-0.5",
+  "source": "https://huggingface.co/LightOriginsHQ/LightNav-0.5",
+  "scope": "项目说明",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "path": [
+      "模型输出经RVQ动作分词器解码为机器人局部坐标系下的路径点块，尺寸为(10,3)，字段为[forward_m, lateral_m (+left), yaw_rad (+ccw)]，并按机器人本体的速度限制缩放。",
+      "The model emits one `<act_l{level}_{code}>` token per level; the bundle"
+    ]
+  },
+  "run": "50026216073"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "Diffusion-Policy",
+  "source": "https://arxiv.org/abs/2303.04137",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "将机器人视觉运动策略表示为条件去噪扩散过程，学习动作分布 score 函数的梯度，并在推理阶段通过一系列随机 Langevin 动力学步骤对梯度场迭代优化。",
+      "Abstract: This paper introduces Diffusion Policy, a new way of"
+    ],
+    "training": [
+      "噪声预测网络参数 θ 通过学习优化，每次迭代加入高斯噪声 N(0,σ²I)。",
+      "We find that the diffusion formulation yields powerful adva where"
+    ],
+    "path": [
+      "在随机 Langevin 动力学中，每次采样从标准高斯初始化样本 A_t^K，并在大量迭代中加入高斯扰动进行随机优化，使动作样本收敛并可在不同多模态动作盆地间移动。",
+      "In Stochastic Langevin Dynamics, an initial sample 𝐀tK\\mathbf{A}^{K}_{t} is drawn"
+    ]
+  },
+  "run": "50026216073"
+}

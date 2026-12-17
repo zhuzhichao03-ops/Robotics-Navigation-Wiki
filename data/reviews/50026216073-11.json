@@ -1,0 +1,18 @@
+{
+  "id": "DreamerV3",
+  "source": "https://arxiv.org/abs/2301.04104",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "世界模型采用循环状态空间模型RSSM；编码器将感知输入映射为随机表示，序列模型基于循环状态预测这些表示，并通过预测未来表示和奖励支持规划。",
+      "We implement the world model as a Recurrent State-Space Model"
+    ],
+    "path": [
+      "在Minecraft中无需人类数据或课程即可从零开始收集钻石；所有训练的Dreamer智能体在1亿环境步内发现钻石。",
+      "All the Dreamer agents we trained on Minecraft discover diamonds"
+    ]
+  },
+  "run": "50026216073"
+}

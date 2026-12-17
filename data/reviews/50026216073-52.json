@@ -1,0 +1,26 @@
+{
+  "id": "ViPlanner",
+  "source": "https://arxiv.org/abs/2310.00982",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "ViPlanner是一种学习型局部路径规划方法，基于几何与语义信息生成局部规划；推理时由压缩策略从输入图像流估计路径。",
+      "To overcome these issues, we introduce ViPlanner, a learned local"
+    ],
+    "training": [
+      "系统采用Imperative Learning范式训练，基于规划任务目标端到端优化网络权重；训练使用语义代价图的可微形式，使规划器区分不同地形可通行性并识别障碍。",
+      "The system is trained using the Imperative Learning paradigm, for"
+    ],
+    "path": [
+      "在给定深度图像、语义图像和目标位置时，估计轨迹。",
+      "In our case, this means that given a depth image"
+    ],
+    "limits": [
+      "现有几何导航方法在解释不同地形语义及其可通行性方面存在局限，且无法识别如楼梯等可通行几何结构。",
+      "Established approaches have primarily focused on geometric navigation solutions, which"
+    ]
+  },
+  "run": "50026216073"
+}

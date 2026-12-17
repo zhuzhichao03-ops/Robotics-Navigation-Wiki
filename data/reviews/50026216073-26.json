@@ -1,0 +1,30 @@
+{
+  "id": "LightNav-0",
+  "source": "https://arxiv.org/abs/2608.30935",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "具身导航需要智能体在不同任务、环境和机器人本体之间，将异构目标与视觉观测转化为动作。",
+      "Abstract: Embodied navigation requires agents to translate heterogeneous goals and"
+    ],
+    "architecture": [
+      "LightNav-0是基于预训练VLM的紧凑通用具身导航模型，通过激发VLM空间智能并与导航对齐，不使用任务特定预测头；统一token接口包含双通道指向和残差向量量化动作分词器。",
+      "Here we present LightNav-0, a compact generalist embodied navigation model"
+    ],
+    "input": [
+      "模型输入包括异构目标与视觉观测，并采用时间感知的视觉历史压缩；历史帧按时间间隔指数衰减采样。",
+      "Abstract: Embodied navigation requires agents to translate heterogeneous goals and"
+    ],
+    "output": [
+      "双通道指向表达任务、场景和本体无关的空间意图，残差向量量化动作分词器将意图映射为精确且本体相关的轨迹。",
+      "LightNav-0 represents diverse navigation tasks through a unified token interface:"
+    ],
+    "training": [
+      "训练流程结合ER中期训练、监督微调和强化学习；导航训练语料覆盖2K+场景和4K+小时具身导航数据。",
+      "Together with temporally aware visual history compression, ER mid-training, supervised"
+    ]
+  },
+  "run": "50026216073"
+}

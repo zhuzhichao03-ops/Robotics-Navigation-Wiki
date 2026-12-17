@@ -1,0 +1,30 @@
+{
+  "id": "RECAST",
+  "source": "https://arxiv.org/abs/2609.32595",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "RECAST将VLM的推理与视觉基础模型的空间定位结合，构建可操作的代价地图，并用该地图条件化轨迹解码器、对其候选进行评分以选择执行。",
+      "To address these limitations, we present RECAST, a robot navigation"
+    ],
+    "training": [
+      "每个样本仅监督其锚点最接近真实轨迹的模式，损失包含L1轨迹项、L1加加速度项和交叉熵项。",
+      "The loss sums an L1L_{1} trajectory term, an L1L_{1} jerk"
+    ],
+    "path": [
+      "VLM将场景分解为可通行表面、风险物体、偏好航向和可通行间隙，视觉基础模型在图像中定位这些对象，四类判断被空间重铸为一张紧凑代价地图。",
+      "Vision foundation models then ground these surfaces and objects in"
+    ],
+    "protocol": [
+      "由于VLM的答案滞后于实时场景，两个步骤使用两个时刻的代价地图：VLM判断的枢轴帧携带全部四类判断，当前帧则从当前图像重建地形和碰撞代价。",
+      "As the VLM's answers trail the live scene, both steps"
+    ],
+    "results": [
+      "RECAST在仿真中比最强先前方法成功率提高13.3个点，在真实四足机器人上提高31.4个点，碰撞率分别降低9.6和14.3个点，并在所有方法中达到最低碰撞率。",
+      "RECAST improves success over the strongest prior method by 13.3"
+    ]
+  },
+  "run": "50026216073"
+}

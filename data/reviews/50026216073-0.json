@@ -1,0 +1,18 @@
+{
+  "id": "ABot-Claw",
+  "source": "https://arxiv.org/abs/2604.10096",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "protocol": [
+      "采用解耦架构，分为OpenClaw层、共享服务层和机器人实体层。",
+      "With a decoupled architecture spanning the OpenClaw layer, shared service"
+    ],
+    "limits": [
+      "现有VLA模型开环特性限制长时程性能；System 2智能体通常限于封闭沙盒和有限真实系统控制。",
+      "Although Vision-Language-Action (VLA) models provide strong perception and intuitive responses,"
+    ]
+  },
+  "run": "50026216073"
+}

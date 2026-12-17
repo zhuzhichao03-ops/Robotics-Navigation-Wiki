@@ -1,0 +1,34 @@
+{
+  "id": "L3MVN",
+  "source": "https://arxiv.org/abs/2304.05501",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "提出基于大语言模型（LLM）的视觉目标导航模块化框架L3MVN，利用语言从语义地图中选择相关前沿作为长期目标，并提供zero-shot与feed-forward两种范式。",
+      "To address this, we propose a new framework for visual"
+    ],
+    "training": [
+      "该方法避免大规模学习过程。",
+      "By implementing experiments in Gibson and HM3D datasets, we demonstrate"
+    ],
+    "path": [
+      "使用Fast Marching Method（FMM）从智能体当前位置规划到长期目标的路径，随后在当前区域范围内选择局部目标并执行最终动作，且每步依据新观测更新局部地图和局部目标。",
+      "This is reflected in their non-uniform conditional distributions p⁡(tj|oi)p(t_{j}|o_{i}), where"
+    ],
+    "protocol": [
+      "在Gibson和Habitat-Matterport 3D（HM3D）数据集上进行实验，并进行消融分析，最后提供真实机器人实验以验证框架在现实场景中的适用性。",
+      "Experiments on Gibson and Habitat-Matterport 3D (HM3D) demonstrate that the"
+    ],
+    "results": [
+      "所提框架在成功率和泛化能力方面显著优于现有基于地图的方法；语言模型提供的常识知识带来更高效的语义探索。",
+      "Experiments on Gibson and Habitat-Matterport 3D (HM3D) demonstrate that the"
+    ],
+    "limits": [
+      "现有最先进方法通常依赖训练学习先验，并需要大量昂贵的资源和时间；经典建图方法受环境地图精度影响较大，且难以应对未探索或变化的场景。",
+      "Prior state-of-the-art approaches to this task rely on learning the"
+    ]
+  },
+  "run": "50026216073"
+}

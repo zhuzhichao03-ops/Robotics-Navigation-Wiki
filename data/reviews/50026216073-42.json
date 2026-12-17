@@ -1,0 +1,26 @@
+{
+  "id": "SG-Nav",
+  "source": "https://arxiv.org/abs/2410.08189",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "提出零样本物体导航框架，现有方法仅向LLM提示空间邻近物体的文本，缺乏足够场景上下文用于深入推理",
+      "Existing zero-shot object navigation methods prompt LLM with the text"
+    ],
+    "input": [
+      "每一步向LLM提示所构建的3D场景图，并使用分层思维链和图基重感知进行决策",
+      "At each step, we prompt the LLM with our 3D"
+    ],
+    "training": [
+      "不进行训练，采用零样本方式并借助大语言模型处理开放词汇物体导航任务",
+      "Since performing open-vocabulary object navigation without training is very challenging,"
+    ],
+    "protocol": [
+      "在MP3D、HM3D和RoboTHOR环境中进行广泛实验评估",
+      "We conduct extensive experiments on MP3D, HM3D and RoboTHOR environments,"
+    ]
+  },
+  "run": "50026216073"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "StreamVLN",
+  "source": "https://arxiv.org/abs/2507.05240",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "真实场景中的视觉语言导航要求智能体处理连续视觉流，并以低延迟生成基于语言指令的动作。",
+      "Abstract: Vision-and-Language Navigation (VLN) in real-world settings requires agents to"
+    ],
+    "training": [
+      "模型可在短片段（如16帧）上训练，并在长视频流上有效工作，且不增加上下文长度或影响推理延迟。",
+      "Its slow-fast context modeling design enables the model trained on"
+    ],
+    "path": [
+      "采用快慢混合上下文建模策略：快速流式对话上下文通过多轮对话滑动窗口支持响应式动作生成，慢更新记忆上下文使用3D感知token剪枝压缩历史视觉状态。",
+      "The fast-streaming dialogue context facilitates responsive action generation through a"
+    ],
+    "protocol": [
+      "在VLN-CE的R2R和RxR基准的Val-Unseen设置下与现有VLN-CE方法比较。",
+      "Table I shows the performance of our method on the"
+    ],
+    "limits": [
+      "现有基于Video-LLM的VLN方法常在细粒度视觉理解、长期上下文建模和计算效率之间面临权衡。",
+      "While Video-based Large Language Models (Video-LLMs) have driven recent progress,"
+    ]
+  },
+  "run": "50026216073"
+}

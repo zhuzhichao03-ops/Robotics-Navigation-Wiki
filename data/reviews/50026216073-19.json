@@ -1,0 +1,34 @@
+{
+  "id": "Habitat",
+  "source": "https://arxiv.org/abs/1904.01201",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "Habitat包含Habitat-Sim和Habitat-API：Habitat-Sim负责加载3D场景、配置带多传感器的智能体、模拟运动并返回传感数据；Habitat-API是用于定义任务、配置、训练和基准测试的模块化高层库",
+      "Specifically, Habitat consists of: (i) Habitat-Sim: a flexible, high-performance 3D"
+    ],
+    "training": [
+      "Habitat支持在高效逼真的3D仿真中训练实体智能体（虚拟机器人）",
+      "Habitat enables training embodied agents (virtual robots) in highly efficient"
+    ],
+    "path": [
+      "点目标导航中，学习方法和SLAM方法被重新比较，证据表明扩展到比以往研究多一个数量级的经验时学习优于SLAM",
+      "Specifically, in the context of point-goal navigation: (1) we revisit"
+    ],
+    "protocol": [
+      "导航回合仅当智能体在距目标坐标0.2米内发出停止动作才成功，距离按最短测地路径测量",
+      "A navigation episode is considered successful if and only if"
+    ],
+    "results": [
+      "跨数据集泛化实验覆盖训练/测试×Matterport3D/Gibson及blind、RGB、RGBD、D传感器，只有带深度传感器的智能体可跨数据集泛化",
+      "Specifically, in the context of point-goal navigation: (1) we revisit"
+    ],
+    "limits": [
+      "若智能体执行500个动作仍未满足成功条件，回合结束并视为失败",
+      "If the agent takes 500500 actions without the above condition"
+    ]
+  },
+  "run": "50026216073"
+}

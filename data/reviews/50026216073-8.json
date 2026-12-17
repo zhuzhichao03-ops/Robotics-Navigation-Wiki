@@ -1,0 +1,30 @@
+{
+  "id": "CoW",
+  "source": "https://arxiv.org/abs/2203.10421",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "CoW 框架将开放词汇模型适配到导航任务，无需微调；一种简单的 CoW 使用基于 CLIP 的物体定位和经典探索方法。",
+      "Inspired by the recent success of open-vocabulary models for image"
+    ],
+    "path": [
+      "CoW 使用基于前沿的探索启发式：移动到自由空间与未知空间的边界以发现新区域，到达一个前沿后贪心地前往下一个最近的前沿；当没有路径通往任何前沿时重新初始化地图。",
+      "4.1, a CoW can navigate using a simple exploration heuristic:"
+    ],
+    "protocol": [
+      "研究者在 Habitat、RoboTHOR 和 Pasture 上直接部署了 21 个 CoW 基线，共评估超过 9 万个导航回合；Pasture 基准涵盖寻找不常见物体、由空间和外观属性描述的物体，以及相对于可见物体描述的隐藏物体。",
+      "We conduct an in-depth empirical study by directly deploying 21"
+    ],
+    "results": [
+      "一个简单、无额外训练的 CoW 在 Habitat MP3D 数据上达到与训练了 5 亿步的最先进 ZSON 方法相当的导航效率，并在 RoboTHOR 上比最先进的 ZSON 模型成功率高出 15.6 个百分点。",
+      "(2) A simple CoW, with CLIP-based object localization and classical"
+    ],
+    "limits": [
+      "CoW 基线通常难以利用语言描述；动作可能失败，基于地图的探索器可能因视野限制未能记录障碍物，可学习探索器的策略可能反复选择失败动作。",
+      "In total, we evaluate over 90k navigation episodes and find"
+    ]
+  },
+  "run": "50026216073"
+}

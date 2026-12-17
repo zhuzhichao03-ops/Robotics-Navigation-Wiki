@@ -1,0 +1,26 @@
+{
+  "id": "CATNAV",
+  "source": "https://arxiv.org/abs/2603.22800",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "input": [
+      "输入为RGB帧，经CLIP图像编码器投影为768维潜在空间向量，并与向量存储中的历史嵌入进行最近邻比较。",
+      "Each incoming RGB frame IiI_{i} is projected into a 768-dimensional"
+    ],
+    "training": [
+      "CATNAV利用多模态LLM实现零样本、具身感知的代价地图生成，无需任务特定训练。",
+      "We present CATNAV, a cost-aware traversability navigation framework that leverages"
+    ],
+    "protocol": [
+      "采用基于VLM的轨迹选择模块，对叠加在RGB图像上的多候选路径进行视觉推理，并在行为约束下选择最安全路径。",
+      "Furthermore, we introduce a VLM-based trajectory selection module that evaluates"
+    ],
+    "results": [
+      "在五项导航任务中，CATNAV平均目标到达率提高10个百分点，行为约束违规减少33%。",
+      "Across five navigation tasks, CATNAV achieves 10 percentage point higher"
+    ]
+  },
+  "run": "50026216073"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "NavHarness",
+  "source": "https://arxiv.org/abs/2609.34276",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "长期具身导航需持续利用可能不完整或与新观测冲突的演化地图和先前搜索记录，并支持跨任务复用经验。",
+      "Across successive tasks, however, an agent must also rely on"
+    ],
+    "input": [
+      "导航会话输入包括地图、任务记录、房屋知识和当前观测。",
+      "During navigation, its multi-round agentic session draws on maps, task"
+    ]
+  },
+  "run": "50026216073"
+}

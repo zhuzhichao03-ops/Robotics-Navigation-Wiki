@@ -1,0 +1,18 @@
+{
+  "id": "EchoNav",
+  "source": "https://arxiv.org/abs/2610.27616",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "output": [
+      "框架从短RGB序列预测带证据的鸟瞰图（BEV）占据表征，并结合时间聚合与占据补全",
+      "We present a framework that combines temporal aggregation and occupancy"
+    ],
+    "training": [
+      "BEV预测器在模拟RGB序列上训练，配对完整及可见性掩码的占据标注",
+      "We train the predictor on simulated RGB sequences paired with"
+    ]
+  },
+  "run": "50026216073"
+}

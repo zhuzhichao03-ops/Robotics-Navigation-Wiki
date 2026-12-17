@@ -1,0 +1,14 @@
+{
+  "id": "ABot-N0",
+  "source": "https://arxiv.org/abs/2602.11598",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "具身导航长期受任务专用架构碎片化困扰，需统一跨5类核心任务的VLA基础模型",
+      "Abstract: Embodied navigation has long been fragmented by task-specific architectures."
+    ]
+  },
+  "run": "50026216073"
+}

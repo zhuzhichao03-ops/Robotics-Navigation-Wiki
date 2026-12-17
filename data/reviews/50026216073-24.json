@@ -1,0 +1,14 @@
+{
+  "id": "LVI-SAM",
+  "source": "https://arxiv.org/abs/2104.10831",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "path": [
+      "系统基于因子图并包含视觉惯性（VIS）与激光雷达惯性（LIS）两个子系统，VIS利用LIS估计辅助初始化，LIS利用VIS估计作为扫描匹配初值；VIS识别回环后由LIS进一步优化。",
+      "LVI-SAM is built atop a factor graph and is composed"
+    ]
+  },
+  "run": "50026216073"
+}

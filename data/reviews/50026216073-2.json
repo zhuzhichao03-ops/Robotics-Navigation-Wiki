@@ -1,0 +1,26 @@
+{
+  "id": "ABot-N1",
+  "source": "https://arxiv.org/abs/2607.10383",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "input": [
+      "快系统以Qwen-3.5-2B为骨干，联合编码当前记忆与当前三角观测、慢系统的CoT轨迹与像素目标、慢系统参考三角观测以及任务说明四条输入流。",
+      "It jointly encodes four input streams: (i) the current memory"
+    ],
+    "training": [
+      "将MoGe-V2蒸馏到Qwen-3.5-4B标注器中，采用全LLM微调并冻结ViT和投影器；标注器输入POI名称和目标可供性距离桶，输出按顺序包含招牌框、入口框、目标像素和可供性像素的JSON记录；训练覆盖存在可行可供性像素的正样本、路径被阻断的正样本以及查询POI不存在的负样本等模式。",
+      "The MoGe-V2 pipeline is too slow to scale to tens"
+    ],
+    "path": [
+      "慢速视觉语言推理器进行显式Chain-of-Thought推理并输出像素目标，快动作专家结合文本线索和像素引导，以原生控制频率生成连续航点。",
+      "More specifically, a slow vision-language reasoner performs explicit Chain-of-Thought reasoning"
+    ],
+    "limits": [
+      "现有方法常受坐标漂移和长尾语义处理不佳困扰，黑箱映射缺乏可解释性，难以同时实现通用性、鲁棒性和透明性。",
+      "Furthermore, these black-box mappings lack interpretability, hindering the simultaneous achievement"
+    ]
+  },
+  "run": "50026216073"
+}

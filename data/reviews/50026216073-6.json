@@ -1,0 +1,30 @@
+{
+  "id": "C2Nav",
+  "source": "https://arxiv.org/abs/2609.15142",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "C2Nav是一个免训练框架，包含Seeing、Remembering、Arriving三个协同功能：Seeing对经物理筛选的候选视图执行序数Gaze Election，Remembering维护紧凑路线草图并比较相邻指令段假设，Arriving结合犹豫阶梯、回看比较和可撤销回走来实现可靠停止。",
+      "Seeing performs ordinal Gaze Election over physically vetted candidate views;"
+    ],
+    "training": [
+      "C2Nav是免训练框架。",
+      "We instantiate this idea in C2Nav, a training-free framework with"
+    ],
+    "path": [
+      "每个导航周期中，C2Nav形成并筛选候选视图，执行Gaze Election和有界运动，更新路线草图，在充分物理进展后测试当前与下一指令段的证据，并仅在最后一段激活Arriving阶梯；VLM比较控制器构造的备选方案，而几何、阈值、动作幅度和执行保留在物理侧。",
+      "At each navigation cycle, C2Nav (1) forms and vets candidate"
+    ],
+    "protocol": [
+      "在公开OpenNav R2R-CE 100协议上评测；所有模型变体共享相同的感知、路线表示、物理门控、候选构建和控制器，实验只改变冻结的VLM骨干或查询的答案类型。",
+      "All model variants share the same sensing, route representation, physical"
+    ],
+    "limits": [
+      "当地候选扇区模糊或重复局部运动未能提供有用证据时，Junction Glance从传感器环构造更宽的全景条带，对粗扇区进行同一序数查询，机器人执行纯重新定向后恢复正常局部Gaze Election。",
+      "When the local fan is ambiguous or repeated local motion"
+    ]
+  },
+  "run": "50026216073"
+}

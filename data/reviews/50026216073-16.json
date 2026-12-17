@@ -1,0 +1,22 @@
+{
+  "id": "GeoScaffold",
+  "source": "https://arxiv.org/abs/2610.02697",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "output": [
+      "ScaffoldNav是一种保留每帧八个几何监督查询状态作为几何记忆、用于动作解码的框架",
+      "We propose ScaffoldNav, a framework that retains eight geometry-supervised query"
+    ],
+    "training": [
+      "ScaffoldNav先离线学习紧凑深度分词器，再监督专用查询状态重建深度、可通行性和通道连通性三个目标",
+      "ScaffoldNav first learns a compact depth tokenizer offline, then supervises"
+    ],
+    "path": [
+      "策略在导航全程保留几何监督查询状态作为隐式几何记忆，后续动作可直接关注完整查询历史以获取早期空间线索",
+      "Each observation contributes its own query states, and subsequent actions"
+    ]
+  },
+  "run": "50026216073"
+}

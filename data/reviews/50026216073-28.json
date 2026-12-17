@@ -1,0 +1,18 @@
+{
+  "id": "NaVILA",
+  "source": "https://arxiv.org/abs/2412.04453",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "input": [
+      "处理视频输入作为观测，并采用基于图像的视觉语言模型",
+      "Instead of directly predicting low-level actions from VLA, NaVILA first"
+    ],
+    "training": [
+      "使用通用VQA数据集以保持模型通用能力，并确保泛化到新场景和真实环境",
+      "Specifically, we built our Finally, to maintain the model’s general"
+    ]
+  },
+  "run": "50026216073"
+}

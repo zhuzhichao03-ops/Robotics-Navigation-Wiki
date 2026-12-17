@@ -1,0 +1,26 @@
+{
+  "id": "PREVALENT",
+  "source": "https://arxiv.org/abs/2002.10638",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "Prevalent使用视觉-语言编码器 fθE，将视觉状态与语言指令联合映射为时间步的联合表示，并可作为现有VLN框架的即插即用模块。",
+      "It can be easily used as a drop-in for existing"
+    ],
+    "training": [
+      "采用预训练与微调范式，通过自监督方式在大量图像-文本-动作三元组上训练，预训练模型提供视觉环境和语言指令的通用表示。",
+      "By training on a large amount of image-text-action triplets in"
+    ],
+    "protocol": [
+      "在三个VLN任务上验证，包括Room-to-Room、vision-and-dialog navigation和“Help, Anna!”；CVDN微调架构与R2R相同，仅文本输入通常更长。",
+      "The fine-tuning model architecture for CVDN is the same as"
+    ],
+    "results": [
+      "在Room-to-Room基准上，按路径长度加权的成功率从47%提升到51%；在另两个任务上显著优于现有方法并达到新的最优。",
+      "On the Room-to-Room benchmark, our model improves the state-of-the-art from"
+    ]
+  },
+  "run": "50026216073"
+}

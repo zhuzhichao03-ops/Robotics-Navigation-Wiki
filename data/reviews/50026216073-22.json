@@ -1,0 +1,14 @@
+{
+  "id": "LIO-SAM",
+  "source": "https://arxiv.org/abs/2007.00258",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "training": [
+      "采用因子图构建激光雷达惯性里程计，融合包括回环闭合在内的相对与绝对量测因子",
+      "LIO-SAM formulates lidar-inertial odometry atop a factor graph, allowing a"
+    ]
+  },
+  "run": "50026216073"
+}

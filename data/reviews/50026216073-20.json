@@ -1,0 +1,46 @@
+{
+  "id": "InstructNav",
+  "source": "https://arxiv.org/abs/2406.04882",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "机器人在未探索环境中遵循多样化自然语言指令导航，不同任务需要不同策略，且指令导航数据稀缺、既往方法局限于单一指令类型。",
+      "Abstract: Enabling robots to navigate following diverse language instructions in"
+    ],
+    "architecture": [
+      "提出通用指令导航系统 InstructNav，使用动态导航链（DCoN）统一不同指令的规划过程，并用多源价值地图将语言规划转化为可执行轨迹。",
+      "To reach this goal, we introduce Dynamic Chain-of-Navigation (DCoN) to"
+    ],
+    "input": [
+      "机器人每一步可观察第一视角 RGB 图像和深度图像，并知道相机位姿。",
+      "At each step, the robot can observe egocentric RGB image"
+    ],
+    "output": [
+      "机器人需执行低级动作向目标移动；A*算法规划轨迹，仿真中用先旋转再前进跟踪路径，真实世界直接控制机器人速度。",
+      "In the simulator, as the action space follows a discrete"
+    ],
+    "training": [
+      "InstructNav 无需导航训练或预建地图即可处理多种指令导航任务。",
+      "InstructNav makes the first endeavor to handle various instruction navigation"
+    ],
+    "path": [
+      "通过将二维语义分割掩码用深度和相机位姿提升为三维场景语义点云，并计算可导航区域到 DCoN 地标的归一化最小距离来构建语义价值地图，最终基于决策价值地图用 A*规划轨迹。",
+      "In the navigation process, the 2D semantic segmentation mask [35]"
+    ],
+    "protocol": [
+      "导航在 DCoN 将“Flag”设为“True”或 GPT-4V 输出“Stop”判断时停止。",
+      "The navigation is stopped when DCoN sets \"Flag\" to \"True\""
+    ],
+    "results": [
+      "首次以零样本方式完成 R2R-CE 并优于许多任务训练方法；在零样本 Habitat ObjNav 上超过此前 SOTA 10.48%，在需求驱动导航 DDN 上超过 86.34%。",
+      "Besides, InstructNav also surpasses the previous SOTA method by 10.48%"
+    ],
+    "limits": [
+      "较小的 N 可能遗漏关键视觉信息，较大的 N 可能增加 MLM 的理解负担，因此实现中设置 N 为 6。",
+      "After analyzing failure cases, we found that smaller NN may"
+    ]
+  },
+  "run": "50026216073"
+}

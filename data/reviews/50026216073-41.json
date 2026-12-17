@@ -1,0 +1,34 @@
+{
+  "id": "RxR",
+  "source": "https://arxiv.org/abs/2010.07954",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "RxR 是面向视觉与语言导航（VLN）的多语言数据集，包含英语、印地语和泰卢固语，且路径和指令数量多于其他 VLN 数据集。",
+      "Abstract: We introduce Room-Across-Room (RxR), a new Vision-and-Language Navigation (VLN)"
+    ],
+    "training": [
+      "包含 Room-to-Room 标注时进行多任务学习，并建立单语和多语设置的基线分数。",
+      "We establish baseline scores for monolingual and multilingual settings and"
+    ],
+    "path": [
+      "Follower 任务以是否到达路径中最后一个全景图 3 米以内来客观验证 Guide 指令质量。",
+      "The Follower tasks objectively validate the quality of Guide instructions"
+    ],
+    "protocol": [
+      "若第一个 Follower 失败则配对第二个 Follower；若第二个成功则替换第一个标注；若第二个也失败则重新入队生成新的 Guide 和 Follower 标注。",
+      "If the Follower doesn’t succeed, the Guide instruction is paired"
+    ],
+    "results": [
+      "人类跟随者在 RxR 上仍达到 93.9% 的成功率。",
+      "It also makes RxR a more challenging VLN dataset—but one"
+    ],
+    "limits": [
+      "跨数据集迁移学习性能远弱于域内结果，且明确说明 RxR→R2R 和 R2R→RxR 的迁移限制。",
+      "However, transfer learning performance (RxR →\\rightarrow R2R and vice-versa) is"
+    ]
+  },
+  "run": "50026216073"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "DROID-SLAM-Wild",
+  "source": "https://arxiv.org/abs/2603.19076",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "系统为实时RGB SLAM，采用可微分不确定性感知BA，并基于多视角视觉特征不一致性估计逐像素不确定性。",
+      "In contrast, our method estimates per-pixel uncertainty by exploiting multi-view"
+    ],
+    "path": [
+      "逐像素动态不确定性参与优化，用于在优化过程中降低不一致对应的权重。",
+      "To address this, we introduce a per-pixel dynamic uncertainty 𝐮t∈ℛH8×W8\\mathbf{u}_{t}\\in\\mathcal{R}^{\\frac{H}{8}\\times\\frac{W}{8}}"
+    ],
+    "protocol": [
+      "在Bonn RGB-D Dynamic、TUM RGB-D和DyCheck数据集上评估，并构建使用Livox Mid-360 LiDAR与RGB相机采集的DROID-W数据集，同时比较YouTube序列的重建质量。",
+      "Thus, we define uncertainty-aware Mahalanobis distance term ∥⋅∥Σi​juncer\\|\\cdot\\|_{\\Sigma_{ij}^{\\text{uncer}}} as follows:"
+    ],
+    "results": [
+      "在杂乱动态场景中达到最先进的相机位姿与场景几何，实时运行约10 FPS。",
+      "The proposed system achieves state-of-the-art camera poses and scene geometry"
+    ]
+  },
+  "run": "50026216073"
+}

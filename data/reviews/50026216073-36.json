@@ -1,0 +1,14 @@
+{
+  "id": "OpenVLA",
+  "source": "https://arxiv.org/abs/2406.09246",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "7B参数的视觉-语言-动作模型，基于Llama 2语言模型，视觉编码器融合DINOv2和SigLIP的预训练特征。",
+      "OpenVLA builds on a Llama 2 language model combined with"
+    ]
+  },
+  "run": "50026216073"
+}

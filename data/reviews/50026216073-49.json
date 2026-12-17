@@ -1,0 +1,18 @@
+{
+  "id": "VLFM",
+  "source": "https://arxiv.org/abs/2312.03275",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "training": [
+      "VLFM 是零样本方法，使用在大量真实世界数据上预训练的视觉语言模型（BLIP-2），无需针对目标类别进行任务特定训练。",
+      "In contrast, our work proposes a zero-shot method that can"
+    ],
+    "path": [
+      "VLFM 从深度观测构建占据地图以识别前沿，并利用 RGB 观测和预训练视觉语言模型生成语言 grounding 的价值图，再据此选择最有希望的前沿进行探索以寻找目标物体类别的实例。",
+      "VLFM builds occupancy maps from depth observations to identify frontiers,"
+    ]
+  },
+  "run": "50026216073"
+}

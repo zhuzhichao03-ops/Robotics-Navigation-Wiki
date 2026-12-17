@@ -1,0 +1,14 @@
+{
+  "id": "NaVid",
+  "source": "https://arxiv.org/abs/2402.15852",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "视觉语言导航（VLN）旨在使智能体在未见环境中遵循语言指令导航，泛化到分布外场景或从仿真到真实是长期挑战。",
+      "Abstract: Vision-and-language navigation (VLN) stands as a key research problem"
+    ]
+  },
+  "run": "50026216073"
+}

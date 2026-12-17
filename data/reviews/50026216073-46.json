@@ -1,0 +1,22 @@
+{
+  "id": "UniAD",
+  "source": "https://arxiv.org/abs/2212.10156",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "UniAD将全栈驾驶任务整合在单个网络中，任务之间通过统一的查询接口通信以共同服务于规划。",
+      "We introduce Unified Autonomous Driving (UniAD), a comprehensive framework up-to-date"
+    ],
+    "training": [
+      "多模态轨迹建模为高斯混合，使用包含分类分数损失和负对数似然损失的多路径损失训练。",
+      "Like most of the prior methods, we model the multimodal"
+    ],
+    "path": [
+      "规划器通过智能体-目标点注意力优化初始规划预测，并从多条候选轨迹中选择使代价函数最小的轨迹；代价函数由占用地图计算，以降低碰撞率。",
+      "As it is also important to focus on the intended"
+    ]
+  },
+  "run": "50026216073"
+}

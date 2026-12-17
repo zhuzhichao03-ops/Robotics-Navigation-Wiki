@@ -1,0 +1,30 @@
+{
+  "id": "ViNT",
+  "source": "https://arxiv.org/abs/2306.14846",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "将通用预训练基础模型引入基于视觉的机器人导航，使模型可用任意导航数据集训练并适应多种下游导航任务",
+      "In this paper, we describe the Visual Navigation Transformer (ViNT),"
+    ],
+    "architecture": [
+      "采用灵活的 Transformer 架构学习导航可供性，并可用扩散模型生成子目标提议、结合拓扑图进行长程规划",
+      "ViNT is trained with a general goal-reaching objective that can"
+    ],
+    "input": [
+      "使用目标图像作为导航目标；也可将目标编码器替换为 GPS 路点或路由指令等其他任务模态的编码，并嵌入同一目标 token 空间",
+      "ViNT can also be adapted to novel task specifications with"
+    ],
+    "training": [
+      "在多个现有导航数据集上以通用目标到达目标进行训练，数据包含多种机器人平台的数百小时机器人导航",
+      "ViNT is trained on a number of existing navigation datasets,"
+    ],
+    "path": [
+      "结合由拓扑图构成的片段记忆提供短程子目标以到达远处位置；在未知环境中可进一步加入探索性子目标提议，驱动机器人探索并发现路径",
+      "We apply ViNT to several downstream applications by combining it"
+    ]
+  },
+  "run": "50026216073"
+}

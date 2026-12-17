@@ -1,0 +1,26 @@
+{
+  "id": "NeRF",
+  "source": "https://arxiv.org/abs/2003.08934",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "使用全连接（非卷积）深度网络表示场景，输入为单个连续5D坐标（空间位置(x,y,z)和观察方向(θ,φ)），输出该空间位置的体积密度和视角相关发射辐射率。",
+      "Our algorithm represents a scene using a fully-connected (non-convolutional) deep"
+    ],
+    "training": [
+      "沿相机射线查询5D坐标并用经典体渲染技术将输出颜色和密度投影成图像；由于体渲染天然可微，优化唯一需要的输入是一组已知相机位姿的图像。",
+      "We synthesize views by querying 5D coordinates along camera rays"
+    ],
+    "protocol": [
+      "实验使用4096条射线为一批，粗体积采样Nc=64个坐标，精细体积额外采样Nf=128个坐标。",
+      "In our experiments, we use a batch size of 4096"
+    ],
+    "results": [
+      "在复杂场景新视角合成上达到最先进结果，并优于先前的神经渲染和视角合成工作。",
+      "We present a method that achieves state-of-the-art results for synthesizing"
+    ]
+  },
+  "run": "50026216073"
+}

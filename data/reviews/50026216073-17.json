@@ -1,0 +1,26 @@
+{
+  "id": "HAMT",
+  "source": "https://arxiv.org/abs/2110.13309",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "HAMT采用分层视觉Transformer编码全部历史全景观察，先以ViT编码单张图像，再建模全景内图像间空间关系，最后建模历史中全景间时间关系。",
+      "HAMT efficiently encodes all the past panoramic observations via a"
+    ],
+    "training": [
+      "HAMT先端到端使用单步动作预测和空间关系预测等代理任务训练，再使用强化学习改进导航策略。",
+      "We first train HAMT end-to-end using several proxy tasks including"
+    ],
+    "path": [
+      "智能体根据文本、历史和当前观察联合预测下一动作。",
+      "It, then, jointly combines text, history and current observation to"
+    ],
+    "limits": [
+      "未来工作可扩展基于历史的代理任务训练。",
+      "Future work could extend our history-aware Training with proxy tasks."
+    ]
+  },
+  "run": "50026216073"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "LM-Nav",
+  "source": "https://arxiv.org/abs/2207.04429",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "机器人在视觉目标设定下需要图像作为目标接口不自然，而语言接口方法通常需要昂贵的带语言标注轨迹监督。",
+      "However, particularly in vision-based settings where specifying goals requires an"
+    ],
+    "architecture": [
+      "LM-Nav由预训练的ViNG导航模型、CLIP图像-语言关联模型和GPT-3语言模型构成，无需微调或语言标注机器人数据。",
+      "Instead of utilizing a labeled instruction following dataset, we show"
+    ],
+    "input": [
+      "端口接收自然语言指令，GPT-3将文本指令解析为地标序列。",
+      "LM-Nav uses the GPT-3 LLM [12], to parse textual instructions"
+    ],
+    "output": [
+      "系统输出由地标序列引导的导航路径，用于长时程户外导航。",
+      "We instantiate LM-Nav on a real-world mobile robot and demonstrate"
+    ],
+    "training": [
+      "系统完全由预训练模型构建，不需要微调或语言标注机器人数据；目标条件策略可在大型未标注轨迹数据集上训练。",
+      "Instead of utilizing a labeled instruction following dataset, we show"
+    ],
+    "protocol": [
+      "规划成功定义为图搜索产生的路径匹配用户意图路径，或搜索提取的地标图像确实包含所述地标；成功路径比例即规划成功。",
+      "A walk produced by the graph search is considered successful,"
+    ],
+    "results": [
+      "LM-Nav在真实移动机器人上实例化，并展示了从自然语言指令在复杂户外环境中进行长时程导航，视频显示其遵循自由形式文本指令并在细粒度命令间消歧。",
+      "We instantiate LM-Nav on a real-world mobile robot and demonstrate"
+    ],
+    "limits": [
+      "LM-Nav仅关注地标而忽略动词及其他命令，且所用VNM特定于Clearpath Jackal机器人的户外导航。",
+      "The most prominent limitation of LM-Nav is its reliance on"
+    ]
+  },
+  "run": "50026216073"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "Matterport3D",
+  "source": "https://arxiv.org/abs/1709.06158",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "采用ResNet-50卷积神经网络将每帧映射为特征，并用于视图重叠预测和区域分类任务。",
+      "The overall range of depths for all pixels has mean"
+    ],
+    "training": [
+      "视图重叠模型以三元组Siamese方式训练，使用距离比率损失，并在三元组损失之上增加回归损失，直接回归匹配图像对（重叠率大于0.1）的重叠度量。",
+      "Similar to keypoint matching, we train this model in a"
+    ],
+    "protocol": [
+      "区域分类任务选用数据集中最常见的12个类别，根据全景或单幅图像所在区域的标签为其分配类别标签，并训练ResNet-50进行输入图像分类。",
+      "We choose the 12 most common categories in the dataset"
+    ],
+    "results": [
+      "数据集中每个表面块平均被11台相机观测到。",
+      "Each surface patch is observed by 11 cameras on average"
+    ]
+  },
+  "run": "50026216073"
+}

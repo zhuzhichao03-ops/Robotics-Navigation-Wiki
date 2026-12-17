@@ -1,0 +1,30 @@
+{
+  "id": "TERN",
+  "source": "https://arxiv.org/abs/2612.18284",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "训练无关的智能体视觉语言导航需要模型与环境反复交互，将指令级决策转化为低层运动，导致显著的token开销。",
+      "Abstract: Training-free agentic vision-language navigation often requires repeated interactions between"
+    ],
+    "architecture": [
+      "系统将语义推理与几何执行解耦，仅使用单个通用视觉语言模型，不添加额外的学习组件。",
+      "To reduce this overhead, we introduce an agentic navigation system"
+    ],
+    "path": [
+      "通过结合多视角观察与图像空间目标选择，模型可在一次交互中获取周围上下文，并通过可见目的地表达导航意图，无需检测、分割或航点预测网络。",
+      "By combining multi-view observation with image-space target selection, the interface"
+    ],
+    "protocol": [
+      "模型可控制观察时机、目标选择、离散调整和停止；低层执行器利用几何信息将目标转化为可行导航运动。",
+      "A low-level executor grounds these targets into feasible navigable motion"
+    ],
+    "results": [
+      "TERN在完整R2R-CE和RxR-CE val-unseen划分上的成功率分别为87.8%和93.9%，比最强基线高6.3和3.5个百分点。",
+      "TERN achieves success rates of 87.8% and 93.9% on the"
+    ]
+  },
+  "run": "50026216073"
+}
