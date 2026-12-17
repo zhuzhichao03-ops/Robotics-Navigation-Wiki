@@ -1,0 +1,22 @@
+{
+  "id": "LVI-SAM",
+  "source": "https://arxiv.org/abs/2104.10831",
+  "scope": "摘要与正文抽样",
+  "reader": "MiniMax-M4",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "部署时输入激光雷达、视觉与惯性测量；因子图上的VIS和LIS紧耦合，VIS借LIS估计初始化并以激光测量提取特征深度，LIS用VIS估计提供扫描匹配初值。",
+      "LVI-SAM is built atop a factor graph"
+    ],
+    "protocol": [
+      "评测使用多个平台采集的数据集，覆盖不同尺度和环境，面向实时状态估计与地图构建；材料未给出具体数据集名称、轨迹规模或量化指标。",
+      "several platforms over a variety of scales and environments"
+    ],
+    "limits": [
+      "作者报告VIS在剧烈运动、光照变化及少纹理环境中可能失效；跟踪特征不足或IMU偏置超阈值时触发主动检测，LIS退化时不向因子图加入激光里程计约束。",
+      "aggressive motion, illumination change, and texture-less environments"
+    ]
+  },
+  "run": "49992774462"
+}

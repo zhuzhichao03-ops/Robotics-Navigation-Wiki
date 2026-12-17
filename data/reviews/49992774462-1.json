@@ -1,0 +1,18 @@
+{
+  "id": "LIO-SAM",
+  "source": "https://arxiv.org/abs/2007.00258",
+  "scope": "摘要与正文抽样",
+  "reader": "MiniMax-M4",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "path": [
+      "部署时，模型输入为激光雷达点云与IMU测量，传感器配置为激光雷达和IMU；采用因子图紧耦合融合相对、绝对及回环测量。",
+      "LIO-SAM formulates lidar-inertial odometry atop a factor graph"
+    ],
+    "limits": [
+      "部署测试中，GPS高程约束精度较差；不加入回环因子时，作者测得高度误差可接近100毫米。",
+      "100mm in our tests, in the absence of loop closures"
+    ]
+  },
+  "run": "49992774462"
+}
