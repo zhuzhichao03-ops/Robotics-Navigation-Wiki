@@ -35,11 +35,26 @@ for (const [group, tags] of Object.entries(db.tax))
     if (!db.glossary[group]?.[tag]?.trim())
       throw Error("缺少标签释义 " + group + " / " + tag);
 validate(db);
-for (const [id, a] of Object.entries(db.annotations)) {
+db.supplements = {};
+const notes = Object.entries(db.annotations);
+if (fs.existsSync("data/reviews")) {
+  for (const name of fs.readdirSync("data/reviews").filter(n => n.endsWith(".json")).sort()) {
+    const a = JSON.parse(read("data/reviews/" + name));
+    (db.supplements[a.id] ??= []).push(a);
+    notes.push([a.id,a]);
+  }
+}
+const covered = new Set();
+for (const [id, a] of notes) {
   const paper = items.find(x => x.id === id && x.type === "Paper");
   if (!paper || a.source !== paper.source || id !== a.id || !/^\d+$/.test(a.run)
       || !Object.keys(a.fields).length || a.fields.results && !a.fields.protocol)
     throw Error("无效的复核来源 " + id);
+  for (const key of Object.keys(a.fields)) {
+    const code = JSON.stringify([id,key]);
+    if (covered.has(code)) throw Error("重复研读字段 " + code);
+    covered.add(code);
+  }
   for (const [key, pair] of Object.entries(a.fields))
     if (!/^(problem|architecture|input|output|training|path|protocol|results|limits)$/.test(key)
         || !Array.isArray(pair) || pair.length !== 2

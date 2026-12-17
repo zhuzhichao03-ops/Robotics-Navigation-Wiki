@@ -478,9 +478,9 @@ function annotation(a) {
 }
 function maintenance() {
   return '<section class="pad"><h2>全站维护</h2><p>' + all.length + " 篇论文 · " +
-    Object.keys(db.annotations).length + " 篇附 AI 复核记录 · " + db.edges.length +
+    new Set([...Object.keys(db.annotations), ...Object.keys(db.supplements)]).size + " 篇附 AI 复核记录 · " + db.edges.length +
     ' 条关系</p><p>仓库所有者可在 GitHub 选择 Run workflow。指定文件和修改要求，检查分支差异后再合并。</p><div class="bar">' +
-    join([["site-agent","委派站点修改"],["enrich","批量研读"],["research","科研报告"],["pages","重新部署"]],
+    join([["steward","每日补全与每周巡检"],["site-agent","委派站点修改"],["enrich","批量研读"],["research","科研报告"],["pages","重新部署"]],
       ([name,label]) => '<a href="' + repository + '/actions/workflows/' + name + '.yml">' + label + ' ↗</a>') +
     '<a href="' + repository + '/pulls">审核变更 ↗</a><a href="' + repository + '/blob/main/docs/research.md">操作指南 ↗</a></div></section>';
 }
@@ -513,7 +513,7 @@ function record(x) {
         (x.ideas ? "<h3>建议实验 · 尚未验证</h3>" + e(x.ideas) : "") +
         "</div>"
       : "") +
-    annotation(db.annotations[x.id]) +
+    annotation(db.annotations[x.id]) + join(db.supplements[x.id] || [], annotation) +
     "<article>" +
     clean.sanitize(
       marked.parse(

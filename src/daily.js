@@ -33,7 +33,21 @@ function weekView(day, e, join) {
       if (!groups.has(topic)) groups.set(topic, []);
       groups.get(topic).push({ ...x, date: d.date, i });
     });
-  return `<div class="weekly"><h2>近七天 · 按方向对读</h2><p>截至 ${day.date}，已有 ${range.length} 期日报，共 ${seen.size} 条。点击题目查看原始日报和审核信息。</p>${join([...groups], ([topic, items]) => `<section><h3>${e(topic)} · ${items.length}</h3>${join(items, (r) => `<a href="#p=8&day=${r.date}&item=${r.i}"><div><small>${r.date} · ${e(r.kind)}</small><strong>${e(r.brief?.headline || r.title)}</strong></div><div>${e(r.brief?.gist || r.title)}<p>${e(r.brief?.method || "")}</p></div><div><small>阅读关注点</small><br>${e(r.brief?.focus || "待核对原文")}</div></a>`)}</section>`)}</div>`;
+  const previous = days.filter(d => {
+    const age = (Date.parse(day.date)-Date.parse(d.date))/86400000;
+    return age>=7 && age<14;
+  });
+  const prior = new Map();
+  for (const d of previous) for (const x of d.items)
+    prior.set(x.source,x.topics[0] || "其他");
+  const counts = [...new Set([...groups.keys(),...prior.values()])].map(topic =>
+    e(topic)+"　本期 "+(groups.get(topic)?.length || 0)+" / 上期 "+
+    (previous.length ? [...prior.values()].filter(t=>t===topic).length : "暂无记录"));
+  const io = r => ["input","output","limits"].map((k,i) => {
+    const v = r.ai?.fields?.[k]?.summary;
+    return v ? "<p><b>"+["输入","输出","局限"][i]+"</b>　"+e(v)+"</p>" : "";
+  }).join("");
+  return `<div class="weekly"><h2>近七天 · 按方向对读</h2><p>截至 ${day.date}，已有 ${range.length} 期日报，共 ${seen.size} 条。点击题目查看原始日报和审核信息。</p><details open><summary>主方向对照 · 上期有 ${previous.length} 天记录，缺失日期不计为零</summary><p>${counts.join("<br>")}</p><small>仅反映采集样本，不能据此推断领域增速或跨协议排名。</small></details>${join([...groups], ([topic, items]) => `<section><h3>${e(topic)} · ${items.length}</h3>${join(items, (r) => `<a href="#p=8&day=${r.date}&item=${r.i}"><div><small>${r.date} · ${e(r.kind)}</small><strong>${e(r.brief?.headline || r.title)}</strong></div><div>${e(r.brief?.gist || r.title)}<p>${e(r.brief?.method || "")}</p>${io(r)}</div><div><small>阅读关注点</small><br>${e(r.brief?.focus || "待核对原文")}</div></a>`)}</section>`)}</div>`;
 }
 const cache = (x) => "review:v1:" + x.source;
 const read = (x) => JSON.parse(localStorage.getItem(cache(x)) || "{}");

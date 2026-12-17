@@ -121,6 +121,28 @@ def collect():
         rows.extend(attempt("arXiv Atom", lambda: arxiv(request(
             "https://export.arxiv.org/api/query?" + query, raw=True)), []))
     since = str(TODAY - dt.timedelta(days=14))
+    def journals():
+        query = url.urlencode({"query.title":"robot visual navigation",
+            "filter":"type:journal-article,from-pub-date:"+since+",until-pub-date:"+str(TODAY),
+            "rows":50,"select":"DOI,title,abstract"})
+        return [dict(title=x["title"][0],source="https://doi.org/"+x["DOI"],doi=x["DOI"],
+                     kind="Crossref Journal",abstract=re.sub(r"<[^>]+>"," ",x.get("abstract") or "")[:3000])
+                for x in request("https://api.crossref.org/works?"+query)["message"]["items"]
+                if x.get("title") and re.fullmatch(r"10[.]\d+/\S+",x.get("DOI",""))]
+    rows.extend(attempt("Crossref 期刊",journals,[]))
+
+    def europe():
+        query = url.urlencode({"query":'TITLE_ABS:"robot navigation" AND FIRST_PDATE:['+since+' TO '+str(TODAY)+']',
+                               "format":"json","resultType":"core","pageSize":30})
+        results = request("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+query)["resultList"]["result"]
+        return [dict(title=x["title"],source="https://doi.org/"+x["doi"],doi=x["doi"],
+                     kind="Europe PMC",abstract=re.sub(r"<[^>]+>"," ",x.get("abstractText") or "")[:3000])
+                for x in results if x.get("title") and re.fullmatch(r"10[.]\d+/\S+",x.get("doi",""))]
+    european = attempt("Europe PMC",europe)
+    if european is None:
+        time.sleep(3)
+        european = attempt("Europe PMC 重试",europe,[])
+    rows.extend(european)
     for venue in CFG["venues"]:
         def conference():
             query = url.urlencode({"query.bibliographic":venue + " robot navigation",
@@ -341,6 +363,34 @@ def overview(rows, weekly_mode):
     return lines
 
 
+def comparison(rows, old):
+    prior = {}
+    dates = set()
+    for _, meta in old:
+        age = (TODAY-dt.date.fromisoformat(meta["date"])).days
+        if meta["mode"]=="daily" and 7 <= age < 14:
+            dates.add(meta["date"])
+            prior.update({x["source"]:x for x in meta["rows"]})
+    groups = Counter(x["topics"][0] for x in prior.values() if x["topics"])
+    lines = [f"### 主方向变化 · 上期有 {len(dates)} 天记录，缺失日期不计为零"]
+    current = Counter(x["topics"][0] for x in rows if x["topics"])
+    for topic in sorted(current.keys() | groups.keys()):
+        last = str(groups[topic]) if dates else "无样本"
+        lines.append(f"- {topic} · 上期 {last} / 本期 {current[topic]}")
+    lines += ["### 方法对照 · 待核实，缺失项以 — 表示",
+              "|论文|输入|方法|输出|局限|","|---|---|---|---|---|"]
+    for x in rows:
+        fields = x.get("ai",{}).get("fields",{})
+        if not fields:
+            continue
+        cells = [clean(fields.get(k,{}).get("summary",""))[:48] or "—"
+                 for k in ("input","method","output","limits")]
+        lines.append(f"|[{clean(x['title'])[:36]}]({x['source']})|"+"|".join(cells)+"|")
+    if lines[-1].startswith("|---"):
+        lines = lines[:-2]+["暂无结构化研读记录。"]
+    return lines
+
+
 def report(rows,mode,old):
     title = ("导航调研日报" if mode=="daily" else "导航研究周报")+" · "+str(TODAY)
     if mode=="daily":
@@ -349,7 +399,7 @@ def report(rows,mode,old):
                 aid = ARXIV.search(x["source"])[1]
                 attempt("草稿 "+aid,lambda:draft(x))
                 path = OUT/(aid+".json")
-                if path.exists() and aid+" 正文 ✓" in STATUS:
+                if path.exists():
                     x["ai"] = json.loads(path.read_text(encoding="utf8"))
                 time.sleep(3)
         enrich(rows)
@@ -359,10 +409,11 @@ def report(rows,mode,old):
     if mode=="weekly":
         lines.append("范围为近七天，按首个主题归类。样本数量不代表领域增长。")
         lines.extend(f"- {k} · {v}" for k,v in Counter(t for x in rows for t in x["topics"]).most_common())
+        lines.append("\n".join(comparison(rows,old)))
         if rows and ROUTER.enabled:
-            samples = [f"{i+1} {x['title'][:32]} {x.get('brief',{}).get('gist','')[:55]}" for i,x in enumerate(rows)]
+            samples = [f"{i+1} {x['title'][:32]} {x.get('brief',{}).get('method') or x.get('brief',{}).get('gist','')[:55]}" for i,x in enumerate(rows)]
             analysis = attempt("周报分析",lambda:model(
-                "用中文对照两到三组论文，点名论文，解释共同任务、技术差异和适用条件，再提出可检验实验。仅有标题时不推测结果，不做性能排名。",chr(10).join(samples),role="weekly"))
+                "按主方向分析本周候选的技术路线，明确缺失的训练和评测信息。用中文对照两到三组论文，点名论文，解释共同任务、技术差异和适用条件，再提出可检验实验。仅有标题时不推测结果，不做性能排名。",chr(10).join(samples),role="weekly"))
             if analysis:
                 lines.append("## 本周对读 · 模型建议，待核实"+chr(10)+chr(10).join(clean(v) for v in analysis.splitlines()[:18]))
     lines.extend(overview(rows,mode=="weekly"))
@@ -371,7 +422,10 @@ def report(rows,mode,old):
         lines.append(f"[运行日志和审核附件](https://github.com/{REPO}/actions/runs/{os.environ['GITHUB_RUN_ID']})")
     compact = [{k:x[k] for k in ("title","source","kind","topics")} for x in rows] if mode=="daily" else []
     meta = json.dumps(dict(mode=mode,date=str(TODAY),rows=compact),ensure_ascii=False).replace("<","\\u003c").replace(">","\\u003e")
-    body = "\n\n".join(lines)+"\n<!-- navwiki "+meta+" -->"
+    visible = "\n\n".join(lines)
+    if len(visible)+len(meta)>63000:
+        visible = visible[:62000-len(meta)]+"\n\n篇幅较长，完整内容请查阅本次 Actions 附件。"
+    body = visible+"\n<!-- navwiki "+meta+" -->"
     (OUT/"report.md").write_text(body,encoding="utf8")
     print(title,len(rows),STATUS)
     if os.getenv("PUBLISH","").lower()=="true":
@@ -407,14 +461,3 @@ def main(mode):
 
 if __name__=="__main__":
     main(sys.argv[1])
-
-
-
-
-
-
-
-
-
-
-

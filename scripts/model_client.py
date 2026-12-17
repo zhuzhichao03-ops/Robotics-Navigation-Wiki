@@ -1,4 +1,5 @@
 """Cloud routing for research tasks. Only send a credential to its fixed origin."""
+import time
 import json
 import os
 import re
@@ -14,7 +15,7 @@ ORDER = {
     "review": ("minimax", "deepseek", "qwen"),
     "weekly": ("qwen", "deepseek", "minimax"),
 }
-LIMIT = 8
+LIMIT = 16
 
 
 class NoRedirect(http.HTTPRedirectHandler):
@@ -85,10 +86,18 @@ class Router:
         for provider in order:
             if provider not in self.keys or provider in self.failed or self.calls>=LIMIT:
                 continue
-            self.calls += 1
             label = SERVICES[provider][2]
             try:
-                value, usage = chat(provider,self.keys[provider],task,text,structured)
+                for attempt in range(2):
+                    self.calls += 1
+                    try:
+                        value, usage = chat(provider,self.keys[provider],task,text,structured)
+                        break
+                    except OSError as exc:
+                        if attempt or self.calls >= LIMIT or getattr(exc,"code",500) not in (408,429,500,502,503,504):
+                            raise
+                        status.append(f"{label} 暂时不可用，重试一次")
+                        time.sleep(3)
                 total = usage.get("total_tokens")
                 status.append(f"{role} · {label} ✓" + (f" · {total} tokens" if type(total) is int else ""))
                 if role=="read":
@@ -104,4 +113,3 @@ class Router:
         if role=="read":
             self.reader = None
         return value
-

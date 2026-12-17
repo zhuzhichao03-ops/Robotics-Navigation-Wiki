@@ -22,13 +22,13 @@
 
 只更新这个值即可切换。无前缀的 API_KEY 不会被猜测或发往任何平台。想只填原始密钥，可以改用 DEEPSEEK_API_KEY、MINIMAX_API_KEY、DASHSCOPE_API_KEY 中对应的一个。带前缀的 API_KEY 优先于所有独立密钥。
 
-只配置一家时，论文阅读、复核与周报共用它。配置多个独立密钥时，阅读与周报按千问、DeepSeek、MiniMax 顺序选择，复核优先 MiniMax，其次 DeepSeek、千问，并尽量避开阅读模型。端点固定在 scripts/model_client.py。各家按实际使用计费，传输内容包括公开论文片段、公开候选元数据及模型草稿。每个 Python 进程最多 8 次云请求，verify 分两次运行。每日最多处理两篇论文。手动运行即便不发布 Issue 也可能产生费用。建议在服务商侧设置消费限额。
+只配置一家时，论文阅读、复核与周报共用它。配置多个独立密钥时，阅读与周报按千问、DeepSeek、MiniMax 顺序选择，复核优先 MiniMax，其次 DeepSeek、千问，并尽量避开阅读模型。端点固定在 scripts/model_client.py。各家按实际使用计费，传输内容包括公开论文片段、公开候选元数据及模型草稿。每个 Python 进程最多 16 次云请求，verify 分两次运行。日报最多深入处理五篇论文。手动运行即便不发布 Issue 也可能产生费用。建议在服务商侧设置消费限额。
 
 从下一次运行起生效。查看报告任务记录确认实际使用的模型和接口返回的 token 数量。远程失败则在本次运行中跳过该服务，尝试其他已配置服务，最终退回 Ollama。删除所有相关 Secret 恢复纯本地模式；将仓库 Actions 变量 RESEARCH_MODELS 设为 off 可停止所有推理。没有密钥时筛选、去重和报告仍能运行。
 
 ## 模型使用边界
 
-工作流在临时 Linux 运行器启动 Ollama 容器，只向回环地址提供接口，不挂载仓库，不向模型传入 GitHub 令牌。Qwen2.5 1.5B 作为备用，消耗 Actions 资源。设置仓库 Actions 变量 RESEARCH_MODELS 为 off 可关闭。仅对每天最靠前的两条 arXiv 候选抽样正文段落；无 HTML 时使用摘要。模型提取方法、输入、输出和局限，过滤无法逐字匹配的短证据，再按复核优先级二次检查。原文匹配不能证明解释正确，也不能替代阅读全文、核实代码许可和独立评审。周报模型只读候选元数据。模型启动失败时仍输出候选和统计，检查任务记录中的警告，不能仅凭工作流绿色状态认定精读成功。
+工作流在临时 Linux 运行器启动 Ollama 容器，只向回环地址提供接口，不挂载仓库，不向模型传入 GitHub 令牌。Qwen2.5 1.5B 作为备用，消耗 Actions 资源。设置仓库 Actions 变量 RESEARCH_MODELS 为 off 可关闭。仅对每天最靠前的五条 arXiv 候选抽样正文段落；无 HTML 时使用摘要。模型提取方法、输入、输出和局限，过滤无法逐字匹配的短证据，再按复核优先级二次检查。原文匹配不能证明解释正确，也不能替代阅读全文、核实代码许可和独立评审。周报模型读取候选标题和归档方法或摘要。模型启动失败时仍输出候选和统计，检查任务记录中的警告，不能仅凭工作流绿色状态认定精读成功。
 
 ## 从候选到合并
 
@@ -56,7 +56,7 @@
 
 ## 论文速读与七天对读
 
-每条候选尽量提供中文短标题、一句话说明、方法和阅读关注点。仅有标题时不生成方法。补充速读在正文解读后按每六条一批请求，最多十二条时增加两次批量推理，沿用每个进程八次云请求上限。推理不可用时保留标题或原始材料短摘。阅读关注点是建议，不代表论文结论。
+每条候选尽量提供中文短标题、一句话说明、方法和阅读关注点。仅有标题时不生成方法。补充速读在正文解读后按每六条一批请求，最多十二条时增加两次批量推理，沿用每个进程十六次云请求上限。推理不可用时保留标题或原始材料短摘。阅读关注点是建议，不代表论文结论。
 
 网站近七天对读以所选日报日期为截止日期，按首个主题分组，按来源去重，点击条目可回原日报审核。GitHub 周报优先采用同一时间范围内的归档速读，并补充历史 Issue 的候选。时间按收录日计算，不代表首次发表日期。
 
@@ -64,6 +64,17 @@
 
 从网站「数据维护」进入 GitHub Actions。仓库所有者在 main 选择 Run workflow。设置仓库变量 RESEARCH_MODELS 为 off 可停用下面两项模型任务。
 
-- Site maintenance 每次改一个已有文件的一段内容。target 支持 src 下的 JS、CSS，index.html、README.md、docs 下的 Markdown、data 下的 YAML 和 JSON、content 下的论文与概念 Markdown。大文件在 anchor 填入原文定位，例如 src/main.js 中的 function maintenance()。在 task 明确修改目标，provider 选择 deepseek、qwen 或 minimax。任务说明和目标附近约 8500 个字符会发送给所选服务，请勿输入私密信息。
+- Site maintenance 每次改 1 至 4 个已有文件，每文件一段，按同一任务联合生成，任何一项不匹配则整批停止。target 和 anchor 分别用英文逗号按顺序分隔，例如 src/main.js,src/style.css 和 function maintenance(),.reading。target 支持 src 下的 JS、CSS，index.html、README.md、docs 下的 Markdown、data 下的 YAML 和 JSON、content 下的论文与概念 Markdown。大文件在 anchor 填入原文定位，例如 src/main.js 中的 function maintenance()。在 task 明确修改目标，provider 选择 deepseek、qwen 或 minimax。任务说明和目标附近约 7400 个字符会发送给所选服务，请勿输入私密信息。
 - 模型只提出替换建议。独立任务检查数据、测试和构建，通过后另一个任务在 codex/site- 分支提交并尝试创建草稿 PR。仓库禁用自动建 PR 时从运行摘要打开比较链接。合并前检查来源、审核状态、代码行为和界面。禁止直接修改工作流、密钥、依赖和生成数据库。主分支合并后由 Pages 发布。
-- Library cross-review 按本次构建的论文顺序，从零基 offset 开始取 batch 篇（1 至 35）。每篇最多请求两次，DeepSeek 提取，Qwen 或 MiniMax 复核。需要三家独立密钥。下载 reviewed-library，逐条核对来源、片段、协议和单位，删去证据不足的字段。运行 npm run check，接着执行 python scripts/import_annotations.py research-out/review/7.json（换成已筛选的文件，可列多个），再次运行 npm run check、npm test 和 npm run build 后提交差异。已存在的记录需单独对照更新，工具拒绝覆盖。AI 研读保存在 data/annotations.json，不改变正式论文状态。模型复核无法替代人工核实。
+- Library cross-review 按本次构建的论文顺序，从零基 offset 开始取 batch 篇（1 至 35）。每篇通常请求两次，含重试最多四次，DeepSeek 提取，Qwen 或 MiniMax 复核。需要三家独立密钥。下载 reviewed-library，逐条核对来源、片段、协议和单位，删去证据不足的字段。运行 npm run check，接着执行 python scripts/import_annotations.py research-out/review/7.json（换成已筛选的文件，可列多个），再次运行 npm run check、npm test 和 npm run build 后提交差异。已存在的记录需单独对照更新，工具拒绝覆盖。AI 研读保存在 data/annotations.json，不改变正式论文状态。模型复核无法替代人工核实。
+
+
+## 自动维护
+
+[Library stewardship](https://github.com/zhuzhichao03-ops/Robotics-Navigation-Wiki/actions/workflows/steward.yml) 按北京时间每天 20:19 运行 daily，周日 07:41 运行 audit。手动默认 audit。Actions 实际时间可能延迟。巡检报告在任务摘要和 stewardship 附件中，列出字段、标签和路线缺口、由标题或标签产生的候选关联。建议没有写入正式图谱。检查包括数据校验、自动测试和生产构建。
+
+daily 从缺字段的可读来源中轮转选取最多 3 篇，并从近 7 天日报中选取最多 2 篇未入库且有匹配路线的 arXiv 论文。跳过开放维护 PR 中的 ID。三家密钥都需要配置，最多 20 次云请求，独立于日报 16 次上限。设置 RESEARCH_MODELS=off 保留巡检、暂停模型。临时网络错误和限流重试一次，研读复核格式错误重试一次，明确拒绝不重试。
+
+只有带原文证据且得到另一模型支持的字段可送审。新论文还必须保留架构说明。补充证据按运行分存 data/reviews，入库草稿为 unverified。检查通过后在 codex/library- 分支创建草稿 PR。审核时核对 ID、标签、评测协议和来源，避免一篇论文的不同版本重复入库。若建 PR 被禁止，从 submit 摘要进入分支比较，任务标为失败，不会自动合并。
+
+日报增加 cs.AI、Crossref 期刊和 Europe PMC，以标题、DOI 和来源去重。三家密钥齐备时日报优先分配独立服务。周报按主方向对照前后两个七天窗口，列出输入、方法、输出及局限。覆盖不足时不推算增速。

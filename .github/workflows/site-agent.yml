@@ -3,11 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: '目标文件路径'
+        description: '1–4 个目标文件，英文逗号分隔'
         default: src/main.js
         required: true
       anchor:
-        description: '定位原文（大文件可指定函数名）'
+        description: '按文件顺序填写定位词，以英文逗号分隔，允许空位'
       task:
         description: '本次修改要求'
         required: true
@@ -70,8 +70,8 @@ jobs:
       - run: python3 scripts/site_agent.py apply
       - run: |
           branch="codex/site-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          git add -- "$TARGET"
-          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Propose reviewed site edit for $TARGET"
+          git add -u -- src content data docs README.md index.html
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Propose site edits for $TARGET"
           git push origin "HEAD:refs/heads/$branch"
           echo "[查看差异并审核]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch)" >> "$GITHUB_STEP_SUMMARY"
           gh pr create --draft --head "$branch" --base main --title "站点维护 · $TARGET" --body "模型建议，已通过构建。合并前请人工核对事实、来源和代码行为。" || echo "::warning::请从摘要中的分支差异创建 PR"

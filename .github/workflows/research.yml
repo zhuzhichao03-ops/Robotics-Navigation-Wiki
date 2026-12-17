@@ -50,7 +50,7 @@ jobs:
     needs: gate
     if: github.ref == 'refs/heads/main' && needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,7 +74,7 @@ jobs:
           PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
           LOCAL_READY: ${{ steps.model.outcome == 'success' && 'true' || 'false' }}
           USE_MODELS: ${{ vars.RESEARCH_MODELS != 'off' && 'true' || 'false' }}
-          API_KEY: ${{ vars.RESEARCH_MODELS != 'off' && secrets.API_KEY || '' }}
+          API_KEY: ${{ vars.RESEARCH_MODELS != 'off' && !(secrets.DEEPSEEK_API_KEY && secrets.DASHSCOPE_API_KEY && secrets.MINIMAX_API_KEY) && secrets.API_KEY || '' }}
           DEEPSEEK_API_KEY: ${{ vars.RESEARCH_MODELS != 'off' && secrets.DEEPSEEK_API_KEY || '' }}
           MINIMAX_API_KEY: ${{ vars.RESEARCH_MODELS != 'off' && secrets.MINIMAX_API_KEY || '' }}
           DASHSCOPE_API_KEY: ${{ vars.RESEARCH_MODELS != 'off' && secrets.DASHSCOPE_API_KEY || '' }}
