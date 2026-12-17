@@ -1,0 +1,34 @@
+{
+  "id": "NaVILA",
+  "source": "https://arxiv.org/abs/2412.04453",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "解决足式机器人视觉语言导航，将人类语言指令转成低层腿关节动作困难，需应对复杂杂乱场景。",
+      "problem of Vision-and-Language Navigation with legged robots"
+    ],
+    "architecture": [
+      "NaVILA为两级框架，统一VLA与运动技能；VLA不直接预测低层动作，而生成带空间信息的中层语言动作，交由视觉运动RL策略执行。",
+      "NaVILA, a 2-level framework that unifies"
+    ],
+    "output": [
+      "VLA输出带空间信息的中层语言动作，由视觉运动RL策略执行；Go2视觉策略可依据LiDAR自主避障，而盲策略仅跟随命令。",
+      "vision-based policy, trained to handle obstacles"
+    ],
+    "path": [
+      "高层VLA未专门训练避障，遇障碍可能无法绕行；视觉运动策略经LiDAR训练可自主避障，形成高层命令到低层执行的路径。",
+      "trained to handle obstacles using LiDAR input"
+    ],
+    "protocol": [
+      "在VLN-CE的R2R与RxR验证未见划分评测，指标含NE、OS、SR、SPL和nDTW；另用IsaacLab新基准及真实机器人实验。",
+      "We focus on the val-unseen split"
+    ],
+    "limits": [
+      "真实实验中机器人起初遵循提示但最终未到卧室，原因是发生偏差时无法有效纠错；作者据此讨论进一步增强。",
+      "robot’s inability to perform effective error correction"
+    ]
+  },
+  "run": "49988770303"
+}

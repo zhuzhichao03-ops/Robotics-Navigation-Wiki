@@ -1,0 +1,18 @@
+{
+  "id": "MessyNav",
+  "source": "https://arxiv.org/abs/2611.07417",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "杂乱环境中障碍物阻断路径，机器人需交互式导航并操作障碍物清路；现有方法依赖大量仿真学习或逐场景指令，难泛化到新物体与语义情境。",
+      "Real-world environments are messy, with paths often blocked"
+    ],
+    "output": [
+      "MessyNav以视觉语言模型做显式可操作性推理，决定拨开、拾取或避让物体，再生成高层规划；部署含开放语言或世界坐标动作、3D定位与运动原语执行。",
+      "explicit VLM-based affordance reasoning before task planning"
+    ]
+  },
+  "run": "49988770303"
+}
