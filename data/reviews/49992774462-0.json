@@ -1,0 +1,22 @@
+{
+  "id": "FAST-LIO",
+  "source": "https://arxiv.org/abs/2010.08196",
+  "scope": "摘要与正文抽样",
+  "reader": "MiniMax-M4",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "模型输入是激光雷达特征点与IMU数据；采用紧耦合迭代扩展卡尔曼滤波，在状态切空间表示协方差，并以状态维数而非测量维数计算增益。",
+      "IMU data using a tightly-coupled iterated extended Kalman filter"
+    ],
+    "protocol": [
+      "部署测试覆盖多种室内与室外环境，并在四旋翼机载计算机上实时运行；该流程是在线状态估计，不是模型训练。",
+      "tested in various indoor and outdoor environments"
+    ],
+    "results": [
+      "实时运行中每帧融合超过1,200个有效特征点，且单个iEKF步骤的全部迭代均在25 ms内完成。",
+      "completes all iterations of an iEKF step within 25 ms"
+    ]
+  },
+  "run": "49992774462"
+}
