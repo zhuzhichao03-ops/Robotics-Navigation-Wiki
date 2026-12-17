@@ -1,0 +1,38 @@
+name: Library cross-review
+on:
+  workflow_dispatch:
+    inputs:
+      offset:
+        default: '0'
+        type: string
+      batch:
+        default: '5'
+        type: string
+permissions:
+  contents: read
+jobs:
+  read:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main' && vars.RESEARCH_MODELS != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && npm run check
+      - run: python3 scripts/enrich.py
+        env:
+          OFFSET: ${{ inputs.offset }}
+          BATCH: ${{ inputs.batch }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-library
+          path: research-out/enrichment
+          if-no-files-found: error
+          retention-days: 14
