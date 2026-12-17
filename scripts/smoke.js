@@ -23,7 +23,11 @@ try {
   await page.locator(".definition").first().waitFor();
   await page.getByText("收起释义",{exact:true}).click();
   await page.getByText("显示释义",{exact:true}).waitFor();
+  await page.goto("http://127.0.0.1:4187/#p=1&id=NaVILA");
+  await page.locator(".reading").waitFor();
+  assert.match(await page.getByText("▶ 演示视频 ↗").getAttribute("href"),/^https:\/\//);
   await page.goto("http://127.0.0.1:4187/#p=1&id=ANCHOR");
+  await page.getByRole("heading",{name:/ANCHOR/}).first().waitFor();
   await page.locator(".reading").waitFor();
   await page.locator(".annotation summary").first().click();
   await page.locator(".annotation blockquote").first().waitFor();

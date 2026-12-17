@@ -1,0 +1,54 @@
+name: Publish library records
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        type: string
+        required: true
+    outputs:
+      count:
+        value: ${{ jobs.publish.outputs.count }}
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: library-writer
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
+      count: ${{ steps.save.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          path: research-out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && npm run check
+      - id: save
+        env:
+          WIKI_TASK: reader
+        run: |
+          node scripts/stage-reviews.js
+          python3 scripts/demos.py
+          git add -- data/reviews content/papers data/demos.json
+          count=$(git diff --cached --name-only -- data/reviews | wc -l)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if git diff --cached --quiet; then exit 0; fi
+          npm test && python3 -m unittest discover -s tests && npm run build
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Import cross-reviewed library records from run $GITHUB_RUN_ID"
+          git push origin HEAD:main
+  refresh:
+    needs: publish
+    if: needs.publish.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

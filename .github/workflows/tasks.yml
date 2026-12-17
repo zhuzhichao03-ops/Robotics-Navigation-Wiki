@@ -66,7 +66,7 @@ jobs:
           retention-days: 30
   validate:
     needs: execute
-    if: needs.execute.outputs.kind == 'reader' || needs.execute.outputs.kind == 'site'
+    if: needs.execute.outputs.kind == 'site'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -80,8 +80,6 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts && npm run check
-      - if: needs.execute.outputs.kind == 'reader'
-        run: WIKI_TASK=reader node scripts/stage-reviews.js
       - if: needs.execute.outputs.kind == 'site'
         run: python3 scripts/tasks.py apply
       - run: npm run check && npm test && python3 -m unittest discover -s tests && npm run build
@@ -102,11 +100,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - if: needs.execute.outputs.kind == 'reader'
-        run: |
-          npm ci --ignore-scripts && npm run check
-          WIKI_TASK=reader node scripts/stage-reviews.js
-          git add -- data/reviews
       - if: needs.execute.outputs.kind == 'site'
         run: |
           python3 scripts/tasks.py apply
@@ -123,8 +116,18 @@ jobs:
           echo "Refs #$ISSUE" >> research-out/pr.md
           link=$(gh pr create --draft --head "$branch" --base main --title "智能体任务 #$ISSUE" --body-file research-out/pr.md)
           echo "link=$link" >> "$GITHUB_OUTPUT"
+  auto_import:
+    needs: execute
+    if: needs.execute.outputs.kind == 'reader'
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/import.yml
+    with:
+      artifact: task-output
   notify:
-    needs: [execute, validate, submit]
+    needs: [execute, validate, submit, auto_import]
     if: always() && needs.execute.result != 'skipped' && github.actor == github.repository_owner && (github.event.issue.user.login == github.repository_owner || (github.event_name == 'workflow_dispatch' && (needs.execute.outputs.kind == 'report' || needs.execute.outputs.kind == 'partial')))
     runs-on: ubuntu-latest
     permissions:
@@ -133,6 +136,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ inputs.issue || github.event.issue.number }}
+          IMPORTED: ${{ needs.auto_import.outputs.count }}
+          IMPORT_OK: ${{ needs.auto_import.result }}
           PR: ${{ needs.submit.outputs.link }}
           PARTIAL: ${{ needs.execute.outputs.kind == 'partial' }}
           REPORT: ${{ needs.execute.outputs.kind == 'report' && needs.execute.result == 'success' }}
@@ -141,4 +146,5 @@ jobs:
           if [[ "$REPORT" == true ]]; then message="报告已生成，请下载 task-output 附件。未提交修改。"; fi
           if [[ "$PARTIAL" == true ]]; then message="仅部分完成，请下载 task-output 查看逐篇结果。"; fi
           if [[ -n "$PR" ]]; then message="已通过检查，等待人工审核。$PR"; fi
+          if [[ "$IMPORT_OK" == success ]]; then message="已自动入库 $IMPORTED 条研读记录，请查看附件。"; fi
           gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "$message [运行日志与附件]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"

@@ -45,12 +45,12 @@ jobs:
           gh pr list --state open --limit 500 --json body,headRefName --jq '[.[] | select(.headRefName | test("^codex/(library|task)-")) | .body]' > research-out/pending.json
           unset GH_TOKEN
           python3 scripts/steward.py daily
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
           if jq -e 'length > 0' research-out/edits.json; then
             node scripts/stage-reviews.js
             npm run check
             npm test
             npm run build
-            echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
@@ -60,29 +60,13 @@ jobs:
             research-out/audit.md
             research-out/edits.json
           retention-days: 14
-  submit:
+  auto_import:
     needs: scan
     if: needs.scan.outputs.changed == 'true'
-    runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - uses: actions/download-artifact@v4
-        with:
-          name: stewardship
-          path: research-out
-      - run: npm ci --ignore-scripts && npm run check && node scripts/stage-reviews.js && npm run check
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          branch="codex/library-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          git add -- content/papers data/reviews
-          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Prepare evidence-backed library proposals"
-          git push origin "HEAD:refs/heads/$branch"
-          echo "[查看审核分支]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch)" >> "$GITHUB_STEP_SUMMARY"
-          gh pr create --draft --head "$branch" --base main --title "论文入库与研读补全 · $GITHUB_RUN_ID" --body-file research-out/pr.md >> "$GITHUB_STEP_SUMMARY"
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/import.yml
+    with:
+      artifact: stewardship

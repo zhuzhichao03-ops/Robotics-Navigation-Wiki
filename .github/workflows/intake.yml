@@ -23,13 +23,15 @@ jobs:
         run: |
           npm run check
           node scripts/intake.js
+          npm run check
+          python3 scripts/demos.py
           npm test
           npm run build
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- content/papers
+          git add -- content/papers data/demos.json
           git commit -m "Prepare reviewed paper for #$ISSUE"
-          git push origin "HEAD:refs/heads/intake/$ISSUE"
+          git push origin HEAD:main
       - name: Post review link
         if: always()
         env:
@@ -39,8 +41,16 @@ jobs:
         run: |
           base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           if [ "$RESULT" = success ]; then
-            message="已生成审核分支。[查看改动并创建 PR]($base/compare/main...intake/$ISSUE?expand=1)。合并到 main 后网站自动更新。"
+            message="论文已自动入库，等待网站部署。"
           else
             message="未完成入库。请检查简称、来源、标签和重复记录。[查看校验日志]($base/actions/runs/$GITHUB_RUN_ID)"
           fi
           gh issue comment "$ISSUE" --body "$message"
+
+  refresh:
+    needs: prepare
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

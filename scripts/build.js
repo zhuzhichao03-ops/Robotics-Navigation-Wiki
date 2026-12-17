@@ -18,6 +18,7 @@ let items = files.flatMap((p) => decode("content/" + p)),
 items.push(...extra);
 let db = {
   items,
+  demos: JSON.parse(read("data/demos.json")),
   annotations: JSON.parse(read("data/annotations.json")),
   tax: data("taxonomy"),
   routes: data("routes"),
@@ -46,6 +47,7 @@ if (fs.existsSync("data/reviews")) {
 }
 const covered = new Set();
 for (const [id, a] of notes) {
+  if (a.demo) db.demos[id] ??= a.demo;
   const paper = items.find(x => x.id === id && x.type === "Paper");
   if (!paper || a.source !== paper.source || id !== a.id || !/^\d+$/.test(a.run)
       || !Object.keys(a.fields).length || a.fields.results && !a.fields.protocol)
@@ -61,6 +63,11 @@ for (const [id, a] of notes) {
         || !pair.every(v => typeof v === "string" && v.trim() && v.length <= 220)
         || pair[1].split(/\s+/).length > 10)
       throw Error("无效的复核字段 " + id + " " + key);
+}
+for (const [id,d] of Object.entries(db.demos)) {
+  if (!items.some(x=>x.id===id && x.type==="Paper") ||
+      ![d.page,d.video].every(v=>typeof v==="string" && /^https:\/\//.test(v) && new URL(v).protocol==="https:"))
+    throw Error("Invalid demonstration link "+id);
 }
 for (let { body = "", ...x } of extra)
   fs.writeFileSync(

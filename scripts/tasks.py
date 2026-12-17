@@ -151,7 +151,7 @@ def run(task):
             group = queue[start:start+5]
             with ThreadPoolExecutor(max_workers=3) as pool:
                 for x,note in zip(group,pool.map(enrich.enrich,range(start,start+len(group)),group)):
-                    notes.append(x["id"]+" · "+(", ".join(note["fields"]) if note else "无可用证据或调用失败"))
+                    notes.append(x["id"]+" · "+(", ".join(note["fields"]) if note else x.get("failure","没有可用证据")))
                     if note:
                         edits.append({"note":note})
             print(f"Processed {start+len(group)}/{len(queue)}",flush=True)
@@ -159,6 +159,8 @@ def run(task):
             write("edits.json",json.dumps(edits,ensure_ascii=False))
         notes.append(f"共 {len(rows)} 篇，{len(edits)} 篇获得复核字段。")
         write("report.md","\n\n".join(notes))
+        if queue and not edits:
+            raise RuntimeError("未获得复核字段，请查看逐篇报告")
         return "reader" if edits else "report"
 
     guide = Path(".agents/skills",role,"SKILL.md").read_text(encoding="utf8")

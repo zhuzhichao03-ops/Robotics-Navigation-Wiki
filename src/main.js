@@ -396,7 +396,7 @@ function library() {
               "</div><h2>" +
               detail(x) +
               "</h2>" +
-              e(x.title || x.route) +
+              e(x.title || x.route) + demo(x) +
               "<p>" +
               (x.problem && x.problem !== "unknown" ? "<b>问题</b> " + e(x.problem) + "<br>" : "") +
               "<b>方法</b> " + e(x.innovation === "unknown" ? "待补充原始资料" : x.innovation) +
@@ -487,6 +487,17 @@ function maintenance() {
       ([name,label]) => '<a href="' + repository + '/actions/workflows/' + name + '.yml">' + label + ' ↗</a>') +
     '<a href="' + repository + '/pulls">审核变更 ↗</a><a href="' + repository + '/blob/main/docs/research.md">操作指南 ↗</a></div></section>';
 }
+function demo(x, full=false) {
+  const d=db.demos[x.id];
+  if (!d) return "";
+  return '<p><a class="chip on" target="_blank" rel="noopener noreferrer" href="'+e(d.video)+'">▶ 演示视频 ↗</a>'+
+    (full?'　<a target="_blank" rel="noopener noreferrer" href="'+e(d.page)+'">项目主页 ↗</a>':"")+"</p>";
+}
+function valueWithEvidence(x,k) {
+  if (x[k] && !["unknown","未知"].includes(x[k])) return x[k];
+  const note=[db.annotations[x.id],...(db.supplements[x.id] || [])].find(a=>a?.fields[k]);
+  return note ? "AI 复核 · "+note.fields[k][0] : "unknown";
+}
 function record(x) {
   if (!x) return empty;
   return (
@@ -512,6 +523,7 @@ function record(x) {
             x.source.replace("arxiv.org", "www.alphaxiv.org") +
             '">alphaXiv ↗</a>'
           : "") +
+        demo(x,true) +
         (x.notes ? "<h3>阅读评注</h3>" + e(x.notes) : "") +
         (x.ideas ? "<h3>建议实验 · 尚未验证</h3>" + e(x.ideas) : "") +
         "</div>"
@@ -551,7 +563,7 @@ function comparison() {
     ...[...Object.keys(tax), ...Object.keys(fields)].map((k) => [
       fields[k] || k,
       ...a.map(
-        (x) => x.tags?.[k]?.slice().sort().join(", ") || x[k] || "unknown",
+        (x) => x.tags?.[k]?.slice().sort().join(", ") || valueWithEvidence(x,k),
       ),
     ]),
   ];

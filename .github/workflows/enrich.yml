@@ -14,7 +14,7 @@ jobs:
   read:
     if: github.actor == github.repository_owner && github.ref == 'refs/heads/main' && vars.RESEARCH_MODELS != 'off'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,3 +36,13 @@ jobs:
           path: research-out/enrichment
           if-no-files-found: error
           retention-days: 14
+  auto_import:
+    needs: read
+    if: success()
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/import.yml
+    with:
+      artifact: reviewed-library

@@ -152,7 +152,7 @@ ${join(Object.entries(labels), ([k, v]) => "<label>" + v + '<textarea name="' + 
           "</button>",
       )}</div>
 <small>审核状态仅存于本机。项目可标记审核结果，仅论文支持入库。</small>
-${x.kind === "GitHub" ? "" : editBox + (state(x) === "approved" ? `<p>向 GitHub 提交公开入库申请。仓库所有者确认创建 Issue 后，工作流会生成审核分支。合并并发布后才显示已入库。</p><button id="submitPaper" class="primary">提交入库申请 ↗</button><button id="downloadPaper">下载 Markdown</button><p id="entryError" role="alert"></p>` : "")}`;
+${x.kind === "GitHub" ? "" : editBox + (state(x) === "approved" ? `<p>向 GitHub 提交公开入库申请。仓库所有者确认创建 Issue 后，校验通过后自动入库并发布。</p><button id="submitPaper" class="primary">提交入库申请 ↗</button><button id="downloadPaper">下载 Markdown</button><p id="entryError" role="alert"></p>` : "")}`;
   const content =
     header +
     switcher +

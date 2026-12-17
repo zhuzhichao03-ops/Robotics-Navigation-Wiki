@@ -1,0 +1,90 @@
+{
+  "ABot-N0": {
+    "page": "https://amap-cvlab.github.io/ABot-Navigation/ABot-N0/",
+    "video": "https://amap-cvlab.github.io/ABot-Navigation/ABot-N0/static/videos/intro.mp4"
+  },
+  "Code-as-Policies": {
+    "page": "https://code-as-policies.github.io/",
+    "video": "https://code-as-policies.github.io/videos/tasks.mp4"
+  },
+  "ConceptGraphs": {
+    "page": "https://concept-graphs.github.io/",
+    "video": "https://www.youtube.com/watch?v=ie9VdL7wieY"
+  },
+  "DROID-SLAM-Wild": {
+    "page": "https://moyangli00.github.io/droid-w/",
+    "video": "https://moyangli00.github.io/droid-w/static/videos/teaser.mp4"
+  },
+  "Diffusion-Policy": {
+    "page": "https://diffusion-policy.cs.columbia.edu/",
+    "video": "https://diffusion-policy.cs.columbia.edu/videos/highlight_pusht_process.mp4"
+  },
+  "HAMT": {
+    "page": "https://cshizhe.github.io/projects/vln_hamt.html",
+    "video": "https://www.youtube.com/watch?v=VDMoRNhFU0Y"
+  },
+  "LM-Nav": {
+    "page": "https://sites.google.com/view/lmnav",
+    "video": "https://www.youtube.com/watch?v=wkVbuZQb_5g"
+  },
+  "NaVILA": {
+    "page": "https://navila-bot.github.io/",
+    "video": "https://www.youtube.com/watch?v=QsF5x3m_p7U"
+  },
+  "NaVid": {
+    "page": "https://pku-epic.github.io/NaVid/",
+    "video": "https://www.youtube.com/watch?v=IHkDuJZV0I8"
+  },
+  "NoMaD": {
+    "page": "https://general-navigation-models.github.io/nomad/",
+    "video": "https://www.youtube.com/watch?v=zH8LaIapF6w"
+  },
+  "OpenScene": {
+    "page": "https://pengsongyou.github.io/openscene",
+    "video": "https://www.youtube.com/watch?v=jZxCLHyDJf8"
+  },
+  "OpenVLA": {
+    "page": "https://openvla.github.io/",
+    "video": "https://openvla.github.io/static/videos/openvla_teaser_video.mp4"
+  },
+  "OpenXNav": {
+    "page": "https://wuyi2121.github.io/UrbanAgent/",
+    "video": "https://wuyi2121.github.io/UrbanAgent/video/long/coffee.mp4"
+  },
+  "RoAM": {
+    "page": "https://roam-hiking.github.io/",
+    "video": "https://roam-hiking.github.io/static/video/zermatt-descent.mp4"
+  },
+  "SG-Nav": {
+    "page": "https://bagh2178.github.io/SG-Nav/",
+    "video": "https://www.youtube.com/watch?v=Br-yuB1Bxco"
+  },
+  "SemExp": {
+    "page": "https://devendrachaplot.github.io/projects/semantic-exploration.html",
+    "video": "https://www.youtube.com/watch?v=4pk_5_NEW_s"
+  },
+  "SocialNav": {
+    "page": "https://amap-eai.github.io/SocialNav/",
+    "video": "https://amap-eai.github.io/SocialNav/images/teaser.mp4"
+  },
+  "StreamVLN": {
+    "page": "https://streamvln.github.io/",
+    "video": "https://www.youtube.com/watch?v=gG3mpefOBjc"
+  },
+  "UniSim": {
+    "page": "https://universal-simulator.github.io/unisim/",
+    "video": "https://universal-simulator.github.io/unisim/materials/cut_carrot-final.mp4"
+  },
+  "VLMaps": {
+    "page": "https://vlmaps.github.io/",
+    "video": "https://vlmaps.github.io/static/images/back_and_forth_x4_hres_caption.mp4"
+  },
+  "ViNT": {
+    "page": "https://general-navigation-models.github.io/vint/",
+    "video": "https://www.youtube.com/watch?v=6kNex5dJ5sQ"
+  },
+  "VoxPoser": {
+    "page": "https://voxposer.github.io/",
+    "video": "https://www.youtube.com/watch?v=Yvn4eR05A3M"
+  }
+}

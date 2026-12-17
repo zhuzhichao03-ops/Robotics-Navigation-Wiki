@@ -4,7 +4,7 @@ const home = "https://github.com/" + repo;
 const roles = {
   "paper-reader": [
     "论文研读",
-    "补全缺失字段，交叉复核后提交草稿 PR",
+    "补全缺失字段，交叉复核通过后自动入库",
     "逐篇补全 unknown，优先核对输入、架构和训练方式。区分模型输入和传感器配置。",
   ],
   "paper-scout": [
@@ -58,7 +58,7 @@ export function tasks(db, e) {
   </section><section class="pad taskPanel"><div class="bar"><h2>最近任务</h2><em></em><button id="refreshTasks">刷新</button></div>
     <div id="runs" aria-live="polite"></div>
     <div class="bar"><a href="${home}/issues?q=is%3Aissue+%22%5BWiki+task%5D%22+in%3Atitle">任务记录 ↗</a><a href="${home}/actions/workflows/tasks.yml">运行日志 ↗</a><a href="${home}/pulls">审核 PR ↗</a></div>
-    <hr><h3>交付流程</h3><ol><li>确认预填内容，点击 Create issue。</li><li>在任务评论中查看运行链接和结果。</li><li>报告从运行附件下载。代码和论文修改经审核合并后上线。</li></ol>
+    <hr><h3>交付流程</h3><ol><li>确认预填内容，点击 Create issue。</li><li>在任务评论中查看运行链接和结果。</li><li>报告从运行附件下载。研读结果自动入库，网站代码修改仍需审核。</li></ol>
     <a href="${home}/blob/main/docs/research.md">任务说明与调用上限 ↗</a></section></div>`;
 }
 
