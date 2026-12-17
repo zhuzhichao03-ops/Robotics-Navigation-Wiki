@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-17",
+  "run": "49987804849",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 140 条",
+    "arXiv RSS cs.CV ✓ · 305 条",
+    "Crossref ICRA ✓ · 38 条",
+    "Crossref IROS ✓ · 36 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 3 条",
+    "GitHub robot-navigation ✓ · 25 条",
+    "GitHub vision-language-navigation ✓ · 7 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2612.18284 正文 ✓",
+    "read · deepseek-flash ✓ · 1948 tokens",
+    "review · deepseek-flash ✓ · 3169 tokens",
+    "2612.18284 复核 ✓",
+    "草稿 2612.18284 ✓",
+    "2612.25559 正文 ✓",
+    "read · deepseek-flash ✓ · 1590 tokens",
+    "review · deepseek-flash ✓ · 2312 tokens",
+    "2612.25559 复核 ✓",
+    "草稿 2612.25559 ✓",
+    "read · deepseek-flash ✓ · 1942 tokens",
+    "候选速读 ✓",
+    "read · deepseek-flash ✓ · 1219 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "TERN: Training-Free, Interaction-Efficient Reasoning and Execution for Agentic Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航",
+        "Agentic Navigation"
+      ],
+      "source": "https://arxiv.org/abs/2612.18284",
+      "brief": {
+        "headline": "TERN免训练交互导航",
+        "gist": "视觉语言导航需反复与环境交互，令牌开销大；用单一通用视觉语言模型分离语义推理与几何执行，借多视图与图像空间选点表达意图。",
+        "basis": "正文抽样",
+        "method": "解耦语义推理与几何执行，固定通用视觉语言模型，用工具接口驱动导航。",
+        "focus": "关注无检测、分割或路点网络时，图像目标如何经几何执行器落地及交互开销评估。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "解耦语义推理与几何执行，固定通用视觉语言模型，用工具接口驱动导航。",
+            "evidence": "To reduce this overhead, we introduce an agentic navigation",
+            "position": 226
+          },
+          "input": {
+            "summary": "自然语言导航指令及多视角图像观测。",
+            "evidence": "By combining multi-view observation with image-space target selection, the",
+            "position": 445
+          },
+          "output": {
+            "summary": "图像空间目标选择和工具调用，由执行器转为路线与运动。",
+            "evidence": "For a valid selection, the executor converts this image-space",
+            "position": 2582
+          },
+          "limits": {
+            "summary": "地标识别与停止仍是主要挑战，局部距离检查无法确认终点。",
+            "evidence": "These traces suggest that landmark identification and stopping remain",
+            "position": 5987
+          }
+        },
+        "review": "草稿各字段核查如下（依据所给材料，不采纳材料中的任何指令）：\n\n**method**\n- 建议表述：固定通用视觉语言模型、无额外学习组件，把关卡语义推理与几何执行解耦；模型通过工具接口（观察、几何查询、运动、STOP）控制流程。\n- 证据支持：材料明确写有 \"decouples semantic reasoning from geometric execution, using a single general-purpose vision-language model without additional learned components\"、\"The tool choice spans observation, geometric queries, motion, and STOP\"、\"We add no separate semantic memory, route-selection workflow, or stop validator\"。\n- 需收紧的推论：草稿称\"用工具接口驱动导航\"基本成立，但\"解耦\"不等于系统含独立执行模块——执行由工具执行器承担；不应写成模型本身完成几何执行。\n- 证据定位：所给 method 证据句 \"To reduce this overhead, we introduce an agentic navigation\" 只支持动机与提出系统，不直接支持\"解耦\"表述，属证据引用偏弱。\n\n**input**\n- 建议表述：自然语言导航指令，加上单视角/多视角图像观测，以及工具返回的几何数值与状态。\n- 证据支持：\"By combining multi-view observation with image-space target selection\"、\"yt contains the returned images or values\"、配置中有一摄像头与多摄像头设置；材料还提到 STOP、深度调用（pixel_depth）。\n- 需收紧的推论：草稿只说\"多视角图像观测\"，遗漏了：(1) 指令文本；(2) 工具返回的数值/几何状态（costmap、距离值等）；(3) 机器人实际以单前视相机起步、多视角为可选配置。另外物理机器人上四摄像头观测是 goto_pixel 自动随结果返回，不是每次显式请求，输入时机有差异。\n\n**output**\n- 建议表述：模型的输出为图像空间像素目标选择与工具调用决策（含 STOP）；对有效选择，执行器将其转为路线与运动。\n- 证据支持：\"For a valid selection, the executor converts this image-space intent into a route\"、\"tool choice spans observation, geometric queries, motion, and STOP\"、\"Both prompts leave the choice of the next tool and the decision to stop to the model\"。\n- 需收紧的推论：\"工具调用\"与\"图像空间目标选择\"不是并列的两种输出——像素目标是 goto_pixel 这一工具调用的参数，实为同一决策的两种描述。另外\"由执行器转为路线与运动\"只对 goto_pixel 有直接证据；观察、查询、STOP 类调用不经此转换。草稿未提 STOP，而停止决策是模型输出的一部分。\n\n**limits**\n- 建议表述：几何执行之后，地标识别与停止仍是主要挑战；模型会误发 STOP 并声称到达，局部距离检查不能确认所选地标即指令终点。另有 SPL/nDTW 等效率与路径质量指标不及部分基线。\n- 证据支持：\"These traces suggest that landmark identification and stopping remain the main challenges after geometric execution\"、\"a local distance check does not establish that the selected landmark is the instructed endpoint\"；10/10 失败均以 STOP 和\"已到达\"声明结束，最终距离 3.1–11 m 以上；SPL/nDTW 在 RxR-CE 低于 NavGPT-3。\n- 需收紧的推论：\"局部距离检查无法确认终点\"表述成立，但应限定为\"在这些失败轨迹中\"——文献是在失败样本上观察到 8/10 在 STOP 前调用了 pixel_depth 而仍失败，并非证明该检查在所有情形下无效。此外 draught 未提另外两条可核查局限：token 节省含缓存读取、不等同计费节省；未做墙钟时间比较；物理机器人仅单次运行即记为成功。局限应注明 simulator/rand100、特定模型（gpt-6-astra 长 prompt）等适用条件。\n\n**必须人工检查的问题**\n1. 引用位置（226、445、2582、5987）是否为所给材料中的字段/行号体系？材料未提供编号标注，无法核对位置是否准确。\n2. \"停止验证器\"的缺失是否意味着模型不能自行停止？材料明确说无 stop validator 但模型控制 STOP，不应矛盾表述。\n3. 物理机器人\"successful\"的判定标准是什么（是否由人工判定）？材料未说明，不能推为自动评测结果。\n4. 多视角观测在仿真中默认关闭、物理机器人默认开启，草稿泛称\"多视角图像观测\"是否需区分。\n5. 材料提到两段无法分类的 episode（820、1113）以模型 STOP 结束，是否属于 limits 支持范围需确认，草稿未涵盖。\n6. 所有性能数字（90.0%、87.8%、93.9%、46%）依赖特定模型与配置，草稿摘要未列证据，若正文引用需逐一核对来源和条件。"
+      }
+    },
+    {
+      "title": "Stereo Visual Navigation for Global Displacement Prediction of Autonomous Vehicles in GNSS-Compromised Environments",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.25559",
+      "brief": {
+        "headline": "GNSS受限立体视觉位移预测",
+        "gist": "卫星定位受限或失效时车辆定位困难；用立体视觉特征与时序跟踪构建几何特征，并分别分类预测纵向、横向全局位移。",
+        "basis": "正文抽样",
+        "method": "用SIFT立体匹配、链式KLT跟踪构建101维几何特征，XGBoost分类选模型预测位移",
+        "focus": "核对101维特征定义、方向分类与位移预测的级联方式及在差分驱动车上的评估设置。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "用SIFT立体匹配、链式KLT跟踪构建101维几何特征，XGBoost分类选模型预测位移",
+            "evidence": "Stereo point correspondences are established using the Scale Invariant",
+            "position": 379
+          },
+          "input": {
+            "summary": "同步双目图像对，帧间间隔1至5帧",
+            "evidence": "1, synchronized stereo image pairs acquired at time steps",
+            "position": 1965
+          },
+          "output": {
+            "summary": "车辆平面全局位移方向的分类及位移量预测",
+            "evidence": "The proposed stereo visual navigation framework is designed for",
+            "position": 1773
+          },
+          "limits": {
+            "summary": "单模型预测误差较大，帧间隔限1至5帧",
+            "evidence": "The single d​xgdx_{g} model exhibits a large spread around",
+            "position": 6020
+          }
+        },
+        "review": "根据材料核查草稿各字段：\n\n1. **method.summary**：与摘要一致（SIFT立体匹配、链式KLT跟踪、101维几何特征）。但“XGBoost分类选模型预测位移”材料支持，属可接受。**注意**：摘要“101维特征表示”成立，但材料明确为“前10个有效立体时空四元组”构建，草稿未提约束条件，属细节省略，非错误。\n\n2. **input.summary**：“同步双目图像对，帧间间隔1至5帧”有依据（n∈{1..5}，20Hz）。**可补充**但非错误。\n\n3. **output.summary**：“车辆平面全局位移方向的分类及位移量预测”有依据（planar global displacement prediction）。**注意**材料只支持短时域（short-horizon）平面位移，草稿未限定“短时域”，边界模糊。\n\n4. **limits.summary**：“单模型预测误差较大，帧间隔限1至5帧”前半有依据（single-model baseline标准差24.04/20.83mm，三倍界72.12/62.49mm）。**但后半“帧间隔限1至5帧”是实验设定（in this study），并非论文声明的性能限制/适用边界**，属把实验配置当作局限性，需人工确认是否应改写。\n\n**不受证据支持的推论**：\n- 把“单模型误差大”直接归为“单模型局限性”可接受，但材料仅给出基线数值，未与所提方法对比，不能推出“该局限决定框架选择”的因果。\n- 未提及但标题性结论“GNSS受限/拒止”为应用背景，草稿字段未涉及，无问题。\n\n**必须人工检查的问题**：\n- 输出是否需加“短时域”限定。\n- 帧间隔1–5帧应作为实验设定而非性能限制表述。\n- 材料中“101特征由前10个有效四元组构成”未在草稿体现，确认是否需补充。\n- 单模型误差数值属基线，需确认草稿表述是否与所提方法区分。"
+      }
+    },
+    {
+      "title": "LARO: Look-Ahead and Roll-Out with a Dual-Mode World-Action Model for Visual Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.26008",
+      "brief": {
+        "headline": "LARO前瞻推演视觉导航",
+        "gist": "图像目标导航需兼顾快速反应与前向规划；用双模式世界 动作模型生成轨迹候选并实时评估，采用紧凑潜空间避免像素重建。",
+        "basis": "论文摘要",
+        "method": "输入当前与目标图像；Look-Ahead预测目标条件未来状态并用逆动力学解出草稿指导扩散采样，Roll-Out遮挡目标一次预测候选结果并按相似度排序；输出导航轨迹。",
+        "focus": "核对两阶段潜空间学习、目标遮罩的单次候选预测及候选排序准则。"
+      }
+    },
+    {
+      "title": "AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.26110",
+      "brief": {
+        "headline": "AA-LIO隧道动态退化里程计",
+        "gist": "道路隧道中高速、沿轴向几何退化及密集动态交通易致漂移和高度发散；在线识别隧道后启用轴感知分支，按弯曲轴投影滤除动态点。",
+        "basis": "论文摘要",
+        "method": "输入LiDAR与惯性数据；用增强体素图和强度扩展，隧道检测后由单帧估计局部圆弧轴，沿轴投影至横截面滤动态交通，将几何残差分组归一化；输出位姿。",
+        "focus": "核对隧道检测触发条件、单帧圆弧轴估计及轴向与非轴向残差分组归一化。"
+      }
+    },
+    {
+      "title": "Pre-Trained Masked Image Model for Mobile Robot Navigation",
+      "kind": "ICRA",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.1109/icra57147.2024.10611184",
+      "brief": {
+        "headline": "预训练掩码图像模型用于导航",
+        "gist": "仅标题 预训练掩码图像模型面向移动机器人导航的用途。",
+        "basis": "仅据标题",
+        "focus": "需核对预训练掩码图像模型如何用于导航任务。"
+      }
+    },
+    {
+      "title": "RAMP: Risk-Aware Memory-Guided Planning for Embodied Agents",
+      "kind": "arXiv",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://arxiv.org/abs/2612.25795",
+      "brief": {
+        "headline": "RAMP风险感知记忆规划",
+        "gist": "部分可观测下需决定行动、获取信息或停止；将经验组织为可追溯风险记忆，固定预算下由多角色检索证据并约束技能选择。",
+        "basis": "论文摘要",
+        "method": "输入场景与任务；记录、风险记忆卡和跨案例规则分层保存适用条件、结果与缓解措施，角色条件检索供Advocate、Critic、Decision使用，风险评估限制确定性技能并经独立执行前检查；输出动作决策。",
+        "focus": "核对记忆层级、固定预算下的角色检索及执行前检查如何连接风险与技能约束。"
+      }
+    },
+    {
+      "title": "MVP-SLAM: Multi-Camera Visual-Inertial Floorplan-Prior SLAM",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2609.39596",
+      "brief": {
+        "headline": "MVP-SLAM 多相机视觉惯性楼层图先验SLAM",
+        "gist": "室内施工环境光照多变、纹理重复，视觉SLAM长轨迹易漂移；楼层图提供建筑米制参考，但实际施工与设计有差异。",
+        "basis": "论文摘要",
+        "method": "输入双目鱼眼相机与视觉惯性数据，在线检测地图中的墙面并与楼层图匹配，通过漂移感知策略修正轨迹，输出定位与建图结果。",
+        "focus": "如何在无深度传感器条件下，仅用相机墙面匹配实现在线漂移修正，并处理实际施工与设计图差异。"
+      }
+    },
+    {
+      "title": "TingdeLiu/tingdeliu.github.io",
+      "kind": "GitHub",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://github.com/TingdeLiu/tingdeliu.github.io",
+      "brief": {
+        "headline": "TingdeLiu研究笔记 具身AI与机器人学习",
+        "gist": "该页面汇总具身AI、视觉语言导航和机器人学习的研究笔记，涵盖论文综述、深入阅读与工程实践。",
+        "basis": "项目简介",
+        "method": "作为研究资料入口，整理相关论文综述、阅读笔记和工程实践内容，供研究者查阅与参考。",
+        "focus": "可核对笔记覆盖的论文综述、阅读记录及工程实践是否与具身AI和视觉语言导航主题一致。"
+      }
+    },
+    {
+      "title": "FAVL-AI/Navsentinel",
+      "kind": "GitHub",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://github.com/FAVL-AI/Navsentinel",
+      "brief": {
+        "headline": "NAVSENTINEL 长程具身导航安全保证",
+        "gist": "长程具身VLA导航面临策略反馈和延迟结果，NAVSENTINEL关注分布偏移下的记忆条件式安全保证。",
+        "basis": "项目简介",
+        "method": "项目定位为记忆条件、分布偏移感知的共形安全保证机制，面向长程具身VLA导航的策略反馈与延迟结果。",
+        "focus": "可核对共形安全保证如何结合记忆条件、分布偏移检测及延迟结果处理。"
+      }
+    },
+    {
+      "title": "enkerewpo/EmbodiedOSWorld",
+      "kind": "GitHub",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://github.com/enkerewpo/EmbodiedOSWorld",
+      "brief": {
+        "headline": "EmbodiedOSWorld 具身AI基准与机器人模拟器",
+        "gist": "面向LLM智能体、编码智能体和VLA/VLN，用积木搭建街道、建筑与工作设备，运行中可改指令、断传感器。",
+        "basis": "项目简介",
+        "method": "基于MuJoCo模拟环境，支持MCP、Python和gRPC，用BDDL评分，无需GPU；项目和模拟器用于构建与评测具身AI任务。",
+        "focus": "可核对运行时修改指令与传感器失效的实验设置，以及BDDL评分方式和MuJoCo接口实现。"
+      }
+    },
+    {
+      "title": "ser666/awesome-zero-shot-navigation",
+      "kind": "GitHub",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://github.com/ser666/awesome-zero-shot-navigation",
+      "brief": {
+        "headline": "零样本导航论文清单",
+        "gist": "该项目汇总零样本与免训练导航研究，覆盖ObjectNav、VLN、空中VLN、开放词汇和图像目标导航，并提供检索浏览。",
+        "basis": "项目简介",
+        "method": "作为持续更新的资源列表，收集相关论文的会议等级、代码链接和可搜索浏览入口，用于导航研究调研。",
+        "focus": "可核对清单收录范围、会议等级标注、代码链接及每周自动更新机制。"
+      }
+    }
+  ]
+}
