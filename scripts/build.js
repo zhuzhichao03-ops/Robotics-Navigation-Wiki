@@ -27,7 +27,12 @@ let db = {
     ),
   ],
   aliases: data("aliases"),
+  glossary: data("glossary"),
 };
+for (const [group, tags] of Object.entries(db.tax))
+  for (const tag of tags)
+    if (!db.glossary[group]?.[tag]?.trim())
+      throw Error("缺少标签释义 " + group + " / " + tag);
 validate(db);
 for (let { body = "", ...x } of extra)
   fs.writeFileSync(

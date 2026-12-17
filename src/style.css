@@ -554,3 +554,33 @@ article img {
     grid-template-columns: minmax(0, 1fr) clamp(245px, 21vw, 325px);
   }
 }
+.definition {
+  display: grid;
+  grid-template-columns: minmax(195px, 25%) 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.definition > span:last-child {
+  color: var(--sub);
+}
+.reading {
+  background: var(--bg);
+  margin: 16px 0;
+  padding: 18px;
+  border-radius: 12px;
+  line-height: 1.85;
+}
+.reading h3 {
+  padding: 14px 0 3px;
+  font-size: 14px;
+  color: var(--accent);
+}
+@media (max-width: 680px) {
+  .definition {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

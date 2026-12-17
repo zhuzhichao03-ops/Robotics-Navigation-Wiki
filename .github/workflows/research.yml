@@ -2,6 +2,9 @@ name: Navigation Research
 on:
   schedule:
     - cron: '17 0 * * *'
+    - cron: '37 1 * * *'
+    - cron: '23 4 * * *'
+    - cron: '43 10 * * *'
     - cron: '17 1 * * 1'
   workflow_dispatch:
     inputs:
@@ -20,8 +23,32 @@ concurrency:
   group: research
   cancel-in-progress: false
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+      daily: ${{ steps.check.outputs.daily }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: data/daily
+      - id: check
+        env:
+          DAILY: ${{ (github.event_name == 'schedule' && github.event.schedule != '17 1 * * 1') || (inputs.mode == 'daily' && inputs.publish) }}
+        run: |
+          echo "daily=$DAILY" >> "$GITHUB_OUTPUT"
+          day=$(TZ=Asia/Shanghai date +%F)
+          if [[ "$DAILY" == true && -s "data/daily/$day.json" ]]; then
+            echo "Already archived $day. Skipping retrieval and inference."
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+          fi
   survey:
-    if: github.ref == 'refs/heads/main'
+    needs: gate
+    if: github.ref == 'refs/heads/main' && needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 22
     steps:
@@ -72,8 +99,8 @@ jobs:
           path: research-out/
           retention-days: 30
   archive:
-    needs: survey
-    if: github.event.schedule == '17 0 * * *' || (inputs.mode == 'daily' && inputs.publish)
+    needs: [gate, survey]
+    if: needs.gate.outputs.daily == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write

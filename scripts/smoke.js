@@ -16,6 +16,18 @@ try {
   await page.goto("http://127.0.0.1:4187/");
   await page.waitForSelector("#cy canvas");
   await page.screenshot({ path: "home.png" });
+  await page.goto("http://127.0.0.1:4187/#p=1&filters=1");
+  await page.locator(".definition").first().waitFor({state:"attached"});
+  assert.ok(await page.locator(".definition").count()>=165);
+  await page.locator(".definition").first().locator("xpath=..").locator("summary").click();
+  await page.locator(".definition").first().waitFor();
+  await page.getByText("收起释义",{exact:true}).click();
+  await page.getByText("显示释义",{exact:true}).waitFor();
+  await page.goto("http://127.0.0.1:4187/#p=1&id=ANCHOR");
+  await page.locator(".reading").waitFor();
+  assert.match(await page.locator(".reading").innerText(),/阅读评注/);
+  assert.match(await page.locator('.reading a').last().getAttribute('href'),/alphaxiv.org\/abs\/2612.02981/);
+  await page.locator(".nav").first().click();
   for (let i of [1, 2, 3, 4, 5, 6, 7, 0]) {
     await page
       .locator(".nav")

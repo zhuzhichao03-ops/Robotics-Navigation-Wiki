@@ -75,3 +75,5 @@ links:
 定时发现候选、生成周报，审核通过后通过 PR 录入。配置见 data/research.json，六个技能位于 .agents/skills。
 
 [科研日报与审核入口](https://zhuzhichao03-ops.github.io/Robotics-Navigation-Wiki/#p=8) 支持按日期浏览、核对模型依据、编辑标签和通过 GitHub 提交入库申请。审核状态保存在浏览器，合并到主分支后才会进入论文库。详见 [日报使用指南](docs/research.md#网站科研日报)。
+
+多维标签在筛选区展开后显示中文释义，可切换紧凑模式。新增标签时同步 data/glossary.yaml 的维度与标签名称，缺失解释会阻止构建。论文 notes 为编辑评注，ideas 为建议实验，不代表作者报告的结果。arXiv 条目可直接跳转 alphaXiv 阅读。

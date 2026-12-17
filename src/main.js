@@ -154,7 +154,7 @@ function chip(s, num = false) {
   let [k, v] = JSON.parse(s);
   return (
     '<span title="' +
-    e(k + " · " + (aliases[v] || v)) +
+    e(k + " · " + db.glossary[k][v]) +
     '">' +
     btn(
       "tag",
@@ -302,7 +302,9 @@ function filters() {
     "</div>" +
     join(tags, (s) => chip(s)) +
     (p.has("filters")
-      ? '<section class="pad">' +
+      ? '<section class="pad"><div class="bar"><b>多维标签 · 点击标签筛选</b><em></em>' +
+        btn("toggle", p.has("compact") ? "显示释义" : "收起释义", "compact") +
+        "</div>" +
         join(
           Object.entries(tax),
           ([k, a]) =>
@@ -311,7 +313,15 @@ function filters() {
             "><summary>" +
             e(k) +
             "</summary>" +
-            join(a, (v) => chip(key(k, v), true)) +
+            join(a, (v) =>
+              p.has("compact")
+                ? chip(key(k, v), true)
+                : '<div class="definition">' +
+                  chip(key(k, v), true) +
+                  "<span>" +
+                  e(db.glossary[k][v]) +
+                  "</span></div>",
+            ) +
             "</details>",
         ) +
         "</section>"
@@ -469,6 +479,20 @@ function record(x) {
     e(x.zh) +
     "</h1>" +
     chips(x) +
+    (x.type === "Paper"
+      ? '<div class="reading"><h2>' +
+        e(x.title) +
+        "</h2>" +
+        show(x.source) +
+        (/^https:\/\/arxiv\.org\/abs\/\d{4}\.\d{4,5}$/.test(x.source)
+          ? ' · <a target="_blank" rel="noopener" href="' +
+            x.source.replace("arxiv.org", "www.alphaxiv.org") +
+            '">alphaXiv ↗</a>'
+          : "") +
+        (x.notes ? "<h3>阅读评注</h3>" + e(x.notes) : "") +
+        (x.ideas ? "<h3>建议实验 · 尚未验证</h3>" + e(x.ideas) : "") +
+        "</div>"
+      : "") +
     "<article>" +
     clean.sanitize(
       marked.parse(
@@ -481,7 +505,11 @@ function record(x) {
     ) +
     "</article><table>" +
     join(
-      Object.entries(fields).filter(([k]) => x.type === "Paper" || x[k]),
+      Object.entries(fields).filter(([k]) =>
+        x.type === "Paper"
+          ? !["notes", "ideas", "title", "source"].includes(k)
+          : x[k],
+      ),
       ([k, n]) => "<tr><th>" + n + "<td>" + show(x[k]),
     ) +
     '</table></section><section class="pad"><h2>关联知识</h2>' +

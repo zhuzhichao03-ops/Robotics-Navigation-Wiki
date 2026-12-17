@@ -317,6 +317,8 @@ def main(mode):
     if mode=="daily":
         known = json.loads(Path("src/db.json").read_text(encoding="utf8"))["items"]
         pool = collect()
+        if not pool and any("⚠" in s for s in STATUS):
+            raise RuntimeError("无可用来源数据，保留后续补跑机会")
         prior = next((m["rows"] for _,m in old if m["mode"]=="daily" and m["date"]==str(TODAY)),None)
         if prior:
             lookup = {x["source"]:x for x in pool}
@@ -327,8 +329,6 @@ def main(mode):
         rows = weekly(old)
     (OUT/"candidates.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf8")
     report(rows,mode,old)
-    if mode=="daily" and not pool and any("⚠" in s for s in STATUS):
-        raise RuntimeError("无可用来源数据，检查报告")
 
 
 if __name__=="__main__":

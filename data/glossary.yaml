@@ -1,0 +1,184 @@
+系统架构 Architecture:
+  End-to-End: 端到端：从观测和目标直接学习动作或轨迹映射
+  Hierarchical: 分层：高层决定子任务，低层负责运动执行
+  Modular: 模块化：感知、规划、控制等通过明确接口组合
+  Slow-Fast: 快慢双系统：低频语义推理与高频动作响应协作
+  Agentic: 智能体式：根据环境反馈自主选择下一步操作或工具
+  Harness: 运行框架：管理工具、状态、执行校验和失败恢复
+应用场景 Environment:
+  Indoor: 室内：房间、走廊等建筑内部空间
+  Outdoor: 室外：道路、园区或自然地形等露天空间
+  Structured: 结构化：存在规则通道、道路边界或明确布局
+  Unstructured: 非结构化：缺乏规则边界或地形变化明显
+  Static: 静态：导航期间环境布局基本不变
+  Dynamic: 动态：行人、车辆或障碍物随时间改变位置
+  Known Environment: 已知环境：开始前可使用已有地图或布局知识
+  Unknown Environment: 未知环境：开始时缺乏完整环境先验，需在线探索
+  Long-Horizon: 长时程：跨多个阶段持续追踪目标与历史状态
+  Short-Horizon: 短时程：关注近期动作或有限范围内的目标到达
+导航任务 Navigation Task:
+  PointNav: 点目标导航：到达给定空间坐标
+  ObjectNav: 物体目标导航：寻找指定类别或实例并靠近
+  ImageNav: 图像目标导航：到达参考图像对应的地点或视角
+  VLN: 视觉语言导航：结合视觉观测遵循自然语言指令
+  POINav: 兴趣点导航：到达指定名称或功能的地点
+  Person-Following: 人员跟随：持续跟踪指定人员并保持适当距离
+  Exploration: 探索：主动进入未知空间以获取信息
+  Social Navigation: 社会导航：在人群中遵守距离、让行等互动规范
+  Multi-Goal Navigation: 多目标导航：依序或自主排序访问多个目标
+目标来源 Goal Source:
+  External Map API: 最终任务 · 地图服务：从外部地图接口获得位置
+  Manual Map Goal: 最终任务 · 人工选点：操作者在地图上标记目的地
+  Coordinate Goal: 最终任务 · 坐标目标：用空间坐标表示目的地
+  Language Goal: 最终任务 · 语言目标：用文本描述目标或路线
+  Image Goal: 最终任务 · 图像目标：用参考图像指定位置或视角
+  Pixel Goal: 最终任务 · 像素目标：用图像平面上的点或区域指定目标
+  Semantic Subgoal: 最终任务 · 语义子目标：从任务语义推导出中间地标或区域
+  Frontier Goal: 最终任务 · 前沿目标：选取已知自由区与未知区的交界
+  Memory Retrieval: 最终任务 · 记忆检索：从历史记录找回对应目标位置
+空间表达 Spatial Representation:
+  Map-free: 无地图：导航时不依赖显式空间地图
+  Implicit Feature: 隐式特征：用网络内部向量编码空间信息
+  Occupancy Map: 占据图：记录位置被障碍占据的概率或状态
+  Cost Map: 代价图：为位置赋予通行代价供规划器优化
+  Semantic Cost Map: 语义代价图：根据地面类别、物体或任务偏好设置通行代价
+  Risk Map: 风险图：估计各区域的危险程度或潜在损失
+  Affordance Map: 可供性图：表示哪些区域支持某种动作或交互
+  Value Map: 价值图：衡量各位置对完成当前任务的预期收益
+  Semantic Map: 语义地图：把类别或语言特征绑定到空间位置
+  Elevation Map: 高程图：用平面栅格记录地表高度
+  BEV: 鸟瞰视图：将环境特征投影到俯视平面
+  Topological Map: 拓扑地图：用地点节点和可达边描述连通性
+  Scene Graph: 场景图：用实体节点与空间或语义关系表示场景
+  Point Cloud: 点云：用离散三维采样点表示表面
+  Voxel Map: 体素地图：将三维空间划分为小立方体存储属性
+定位与建图 Localization and Mapping:
+  LiDAR SLAM: 激光建图：利用激光扫描同时估计位姿与地图
+  Visual SLAM: 视觉建图：通过图像匹配估计位姿并构建地图
+  LIO: 激光惯性里程计：融合激光点云和惯性测量估计运动
+  VIO: 视觉惯性里程计：融合图像与惯性测量估计运动
+  GNSS / RTK: 卫星定位：利用卫星信号，可通过差分修正提高精度
+  Multi-sensor Fusion: 多传感器融合：联合多种测量估计位姿或地图
+  Learned BEV: 学习式鸟瞰：网络将观测转换为俯视空间表示
+  Odometry-only: 仅里程计：依赖相对运动累积估计位姿
+  No Explicit Mapping: 无显式建图：系统不单独构建可查询的环境地图
+VLM 职责 VLM Role:
+  Scene Understanding: 场景理解：识别环境内容与上下文
+  Semantic Label Generation: 语义标注：生成物体或区域的语义标签
+  Risk Reasoning: 风险推理：分析潜在危险与后果
+  Traversability Reasoning: 可通行推理：结合地形和机器人能力判断能否通过
+  Goal Grounding: 目标定位：把语言描述对应到可观测实体或位置
+  Pixel Goal Generation: 像素目标生成：输出图像中的目标点或区域
+  Action Prediction: 动作预测：直接给出下一步动作
+  Trajectory Generation: 轨迹生成：输出一系列未来位姿或航点
+  Trajectory Selection: 轨迹选择：评估已有候选并选出一条轨迹
+  Spatial Reasoning: 空间推理：判断方向、距离与相对位置关系
+  Task Planning: 任务规划：把高层目标拆成有序子任务
+  Tool Calling: 工具调用：选择外部模块并构造调用参数
+  Execution Critic: 执行评价：根据反馈判定进度与失败
+路径生成 Path Generation:
+  Search-based: 搜索式：在图或状态空间展开候选路径
+  Optimization-based: 优化式：最小化目标函数并满足运动约束
+  Sampling-based: 采样式：随机或按分布生成候选状态或控制序列
+  Learning-based: 学习式：由数据训练的策略产生路径
+  A*: 启发式搜索：按已走代价与预计剩余代价之和扩展节点
+  Dijkstra: 最短路算法：在非负边权图上优先扩展累计代价最小的节点
+  MPC: 模型预测控制：滚动求解有限时域控制并执行首步
+  NMPC: 非线性模型预测控制：在滚动优化中保留非线性动力学或约束
+  MPPI: 模型预测路径积分：按采样轨迹代价加权更新控制序列
+  RL: 强化学习规划：用奖励训练的策略选择动作或轨迹
+  MLP: 多层感知机：用全连接网络回归动作或航点
+  Transformer: 注意力序列模型：通过注意力整合观测并预测动作序列
+  Diffusion: 扩散生成：对噪声逐步去噪获得候选轨迹
+  Flow Matching: 流匹配：学习速度场将噪声传输为轨迹样本
+  Candidate Selection: 候选选择：给定多条路径后评分择优
+  Path Smoothing: 路径平滑：降低折线尖角或曲率突变以便执行
+感知输入 Sensor Modality:
+  Monocular RGB: 模型接收 · 单目彩色图像：来自一个视角的 RGB 画面
+  Multi-view RGB: 模型接收 · 多视角图像：多个朝向或机位的彩色观测
+  RGB-D: 模型接收 · 彩色深度图：同时提供颜色及对应深度
+  Stereo: 模型接收 · 双目视觉：利用两台相机的视差估计深度
+  LiDAR: 模型接收 · 激光雷达：通过激光测距获得距离或点云
+  IMU: 模型接收 · 惯性测量单元：测量角速度与加速度
+  GNSS: 模型接收 · 卫星导航：接收卫星信号获取位置或速度
+  Proprioception: 模型接收 · 本体感知：关节角、轮速、触地等内部状态
+  Sensor Fusion: 模型接收 · 融合观测：联合多种传感器的信息
+训练方式 Training Paradigm:
+  Pretraining: 预训练：先在较广的数据或任务上学习可迁移能力
+  Full Fine-tuning: 全量微调：适配时更新整个模型参数
+  LoRA: 低秩适配：冻结原权重并学习低秩增量
+  Frozen Backbone: 冻结骨干：保持主体网络参数不变
+  Trainable Head: 可训练输出头：训练负责特定预测的末端模块
+  SFT: 监督微调：用输入和目标输出对更新预训练模型
+  BC: 行为克隆：从专家示范拟合观测到动作的映射
+  RL: 强化学习训练：以累积奖励为优化目标更新策略
+  GRPO: 组相对策略优化：比较同组候选奖励构造相对优势
+  Training-free Integration: 免训练集成：组合已有模块时无需额外训练
+记忆机制 Memory:
+  Memory-free: 无记忆：决策不维护跨步历史状态
+  Visual History: 视觉历史：保留过去图像或视频片段
+  Feature Memory: 特征记忆：缓存编码后的观测特征
+  Map Memory: 地图记忆：在地图中积累可回访空间信息
+  Semantic Memory: 语义记忆：保存物体、地点及其含义
+  Topological Memory: 拓扑记忆：保存访问节点与连通关系
+  Episodic Memory: 情景记忆：按具体经历保存事件序列
+  Persistent Memory: 持久记忆：跨任务或会话保留信息
+  Shared Memory: 共享记忆：多个智能体共同读写历史信息
+执行机制 Execution:
+  Synchronous: 同步：当前步骤完成后再推进依赖步骤
+  Asynchronous: 异步：推理与控制等模块可并行独立更新
+  Fixed-frequency: 定频执行：按固定时间间隔触发计算
+  Event-triggered: 事件触发：环境变化或任务条件满足时更新
+  Cached Reasoning: 推理缓存：条件相似时复用历史推理结果
+  Closed-loop: 闭环：依据执行反馈修正后续动作
+  Replanning: 重规划：根据新信息重新求解路线
+  Critic-guided: 评价器引导：由评价模块反馈调整策略
+部署方式 Deployment:
+  On-device: 机载计算：推理在机器人本体计算设备运行
+  Cloud API: 云端接口：通过网络调用托管模型服务
+  Remote Server: 远程服务器：将计算卸载到独立服务器
+  Edge-Cloud Collaboration: 端云协同：机载与云端分担不同计算环节
+导航约束 Navigation Constraints:
+  Collision-aware: 避碰约束：显式考虑障碍物和安全间距
+  Traversability-aware: 通行约束：根据地形和运动能力限制路径
+  Embodiment-aware: 本体约束：考虑尺寸、形态或运动学差异
+  Social-aware: 社会约束：考虑个人空间和互动规范
+  Preference-aware: 偏好约束：根据用户偏好选择路线
+  Uncertainty-aware: 不确定性约束：依据估计置信度调整决策
+  Energy-aware: 能量约束：限制或优化行进能耗
+  Dynamic-aware: 动态约束：考虑移动障碍未来位置和时间冲突
+机器人本体 Embodiment:
+  Wheeled: 轮式：靠车轮驱动移动
+  Quadruped: 四足：使用四条腿支撑和行走
+  Humanoid: 人形：具有人形结构的移动平台
+  Cross-embodiment: 跨本体：方法面向多种结构不同的机器人
+实验验证 Evaluation:
+  Offline Evaluation: 离线评估：使用固定数据回放或指标测试
+  Simulation: 仿真验证：在虚拟环境中执行任务
+  Real-world: 真实世界：在物理环境中进行实机实验
+  Unseen Environment: 未见环境：测试场景未参与训练
+  Cross-embodiment: 跨本体验证：在不同机器人本体上实际测试泛化
+任务适应 Adaptation:
+  Zero-shot: 零样本：无需目标任务示例即可应用
+  Few-shot: 少样本：借助少量目标任务示例完成适配
+  Task-specific Training: 任务专项训练：针对目标任务数据或奖励进行训练
+局部子目标:
+  External Map API: 局部执行 · 地图服务：从外部地图接口获得位置
+  Manual Map Goal: 局部执行 · 人工选点：操作者在地图上标记目的地
+  Coordinate Goal: 局部执行 · 坐标目标：用空间坐标表示目的地
+  Language Goal: 局部执行 · 语言目标：用文本描述目标或路线
+  Image Goal: 局部执行 · 图像目标：用参考图像指定位置或视角
+  Pixel Goal: 局部执行 · 像素目标：用图像平面上的点或区域指定目标
+  Semantic Subgoal: 局部执行 · 语义子目标：从任务语义推导出中间地标或区域
+  Frontier Goal: 局部执行 · 前沿目标：选取已知自由区与未知区的交界
+  Memory Retrieval: 局部执行 · 记忆检索：从历史记录找回对应目标位置
+整机传感器:
+  Monocular RGB: 整机配置 · 单目彩色图像：来自一个视角的 RGB 画面
+  Multi-view RGB: 整机配置 · 多视角图像：多个朝向或机位的彩色观测
+  RGB-D: 整机配置 · 彩色深度图：同时提供颜色及对应深度
+  Stereo: 整机配置 · 双目视觉：利用两台相机的视差估计深度
+  LiDAR: 整机配置 · 激光雷达：通过激光测距获得距离或点云
+  IMU: 整机配置 · 惯性测量单元：测量角速度与加速度
+  GNSS: 整机配置 · 卫星导航：接收卫星信号获取位置或速度
+  Proprioception: 整机配置 · 本体感知：关节角、轮速、触地等内部状态
+  Sensor Fusion: 整机配置 · 融合观测：联合多种传感器的信息
