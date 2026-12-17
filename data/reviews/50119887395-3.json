@@ -1,0 +1,46 @@
+{
+  "id": "arXiv-2612.25559",
+  "source": "https://arxiv.org/abs/2612.25559",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "在GNSS受干扰或拒止环境中实现自动驾驶车辆的短时域平面全局位移预测",
+      "This paper presents a stereo visual navigation framework for short-horizon"
+    ],
+    "architecture": [
+      "使用SIFT建立双目点对应、链式KLT跟踪时序对应，形成101维紧凑几何特征；用XGBoost分类器分别判定全局纵向和横向位移方向，再用专门的XGBoost预测模型",
+      "A conditional framework classifies displacement direction independently for the global"
+    ],
+    "input": [
+      "同步双目图像对及双目与时序点对应，转换为紧凑几何特征表示",
+      "1, synchronized stereo image pairs acquired at time steps kk"
+    ],
+    "output": [
+      "全局纵向和横向位移分量dx_g和dy_g的方向分类及位移预测",
+      "A conditional framework classifies displacement direction independently for the global"
+    ],
+    "training": [
+      "使用XGBoost框架，训练两个分类器并监控二元对数损失和分类错误率；分别训练负向和正向dy_g样本的XGBoost预测器",
+      "During training, binary logloss and classification error rate are monitored."
+    ],
+    "path": [
+      "链式KLT跟踪器用于时序对应",
+      "Stereo point correspondences are established using the Scale Invariant Feature"
+    ],
+    "protocol": [
+      "在室内微型城市环境中用同步60毫米基线的全局快门双目相机采集，20 Hz，使用VICON动作捕捉作为真值",
+      "Evaluation uses a custom differential-drive vehicle equipped with a synchronized"
+    ],
+    "results": [
+      "dx_g和dy_g分类测试准确率分别为88.5%和88.0%；三倍标准差位移误差分别为19.54毫米和19.86毫米；重建视觉轨迹ATE RMSE为210.92毫米，平移RPE RMSE为7.12毫米",
+      "The proposed classifiers achieved test accuracies of 88.5\\% and 88.0\\%"
+    ],
+    "limits": [
+      "每次位移估计约需216.8毫秒，相当于每秒4.6次更新",
+      "The complete framework required approximately 216.8 ms per displacement estimate,"
+    ]
+  },
+  "run": "50119887395"
+}

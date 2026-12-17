@@ -1,0 +1,18 @@
+{
+  "id": "Habitat-2.0",
+  "source": "https://arxiv.org/abs/2106.14405",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "protocol": [
+      "Habitat 2.0是用于在交互式3D环境和复杂物理场景中训练虚拟机器人的仿真平台。",
+      "Abstract: We introduce Habitat 2.0 (H2.0), a simulation platform for"
+    ],
+    "results": [
+      "平坦强化学习策略在HAB任务上表现不如分层策略。",
+      "We find that (1) flat RL policies struggle on HAB"
+    ]
+  },
+  "run": "50119887395"
+}

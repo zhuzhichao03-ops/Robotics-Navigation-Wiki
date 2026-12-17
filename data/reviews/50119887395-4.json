@@ -1,0 +1,46 @@
+{
+  "id": "arXiv-2612.26008",
+  "source": "https://arxiv.org/abs/2612.26008",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "图像目标视觉导航需兼顾快速反应控制与前瞻规划，端到端策略缺乏动作验证，生成式世界模型扩散延迟高",
+      "Abstract: Image-goal visual navigation requires balancing fast reactive control with"
+    ],
+    "architecture": [
+      "LARO是双模式世界-动作模型，用同一潜空间世界模型引导轨迹生成并实时评估候选",
+      "We propose LARO (Look-Ahead and Roll-Out), a dual-mode world-action model"
+    ],
+    "output": [
+      "Roll-Out掩盖目标，一次前向预测所有候选视觉结果并按与目标图像相似度排序",
+      "Roll-Out masks the goal to predict all candidates' visual outcomes"
+    ],
+    "training": [
+      "按两阶段学习导航紧凑潜空间，第一阶段结合时空融合、导航监督和VGGT蒸馏编码自运动与3D几何，第二阶段冻结编码器副本提供稳定未来潜目标",
+      "Stage I combines spatiotemporal fusion, navigation supervision, and VGGT distillation"
+    ],
+    "path": [
+      "LA草稿生成及动作融合，推理时将LA动作草稿与采样动作序列融合",
+      "LA draft generation and fusion."
+    ],
+    "protocol": [
+      "在单个批处理Roll-Out前向中评估K个候选，掩盖目标条件下由世界模型预测各候选结果，并对终端状态投影后按与目标潜向量的空间余弦相似度排序",
+      "We evaluate all KK candidates in a single batched Roll-Out"
+    ],
+    "results": [
+      "在四个真实导航数据集达到1.13/0.33宏ATE/RPE，仿真成功率41.5%，零样本四足成功率86.7%，碰撞显著减少，机载部署10 Hz",
+      "LARO reaches 1.13/0.33 macro ATE/RPE across four real-world navigation datasets,"
+    ],
+    "limits": [
+      "当前与目标视图相差近180度且重叠极小时目标相似度可能给出方向歧义；单目相对路点高速越野存在尺度漂移；对最高分四条轨迹取平均是否保留不同运动模式仍待研究；未来将探索多视记忆和视觉里程计",
+      "When the current and goal views differ by nearly 180∘180^{\\circ}"
+    ]
+  },
+  "run": "50119887395",
+  "demo": {
+    "page": "https://laronav.github.io/",
+    "video": "https://laronav.github.io/static/videos/LARO_project_narrated.mp4?v=9"
+  }
+}

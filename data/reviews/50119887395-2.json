@@ -1,0 +1,14 @@
+{
+  "id": "LM-Nav",
+  "source": "https://arxiv.org/abs/2207.04429",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "path": [
+      "只需使用预训练模型构建LM-Nav，无需微调或语言标注机器人数据",
+      "Instead of utilizing a labeled instruction following dataset, we show"
+    ]
+  },
+  "run": "50119887395"
+}

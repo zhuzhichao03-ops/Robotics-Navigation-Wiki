@@ -1,0 +1,18 @@
+{
+  "id": "HAMT",
+  "source": "https://arxiv.org/abs/2110.13309",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "protocol": [
+      "使用分层视觉Transformer编码所有历史全景观测，先编码单张图像，再建模全景内图像间空间关系，最后建模历史中全景间时间关系",
+      "HAMT efficiently encodes all the past panoramic observations via a"
+    ],
+    "results": [
+      "HAMT在多种VLN任务上取得新的最先进性能，包括细粒度指令、高层指令、对话和长时程VLN",
+      "HAMT achieves new state of the art on a broad"
+    ]
+  },
+  "run": "50119887395"
+}
