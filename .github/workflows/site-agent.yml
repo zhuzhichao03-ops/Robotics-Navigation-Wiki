@@ -1,0 +1,79 @@
+name: Site maintenance
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: '目标文件路径'
+        default: src/main.js
+        required: true
+      anchor:
+        description: '定位原文（大文件可指定函数名）'
+      task:
+        description: '本次修改要求'
+        required: true
+      provider:
+        type: choice
+        options: [deepseek, qwen, minimax]
+permissions:
+  contents: read
+env:
+  TARGET: ${{ inputs.target }}
+jobs:
+  propose:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main' && vars.RESEARCH_MODELS != 'off'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/site_agent.py prepare
+        env:
+          TASK: ${{ inputs.task }}
+          ANCHOR: ${{ inputs.anchor }}
+          PROVIDER: ${{ inputs.provider }}
+          DEEPSEEK_API_KEY: ${{ inputs.provider == 'deepseek' && secrets.DEEPSEEK_API_KEY || '' }}
+          MINIMAX_API_KEY: ${{ inputs.provider == 'minimax' && secrets.MINIMAX_API_KEY || '' }}
+          DASHSCOPE_API_KEY: ${{ inputs.provider == 'qwen' && secrets.DASHSCOPE_API_KEY || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-edit
+          path: research-out/site.json
+          retention-days: 7
+  validate:
+    needs: propose
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-edit
+          path: research-out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: python3 scripts/site_agent.py apply
+      - run: npm ci --ignore-scripts && npm run check && npm test && npm run build
+  submit:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-edit
+          path: research-out
+      - run: python3 scripts/site_agent.py apply
+      - run: |
+          branch="codex/site-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git add -- "$TARGET"
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Propose reviewed site edit for $TARGET"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "[查看差异并审核]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch)" >> "$GITHUB_STEP_SUMMARY"
+          gh pr create --draft --head "$branch" --base main --title "站点维护 · $TARGET" --body "模型建议，已通过构建。合并前请人工核对事实、来源和代码行为。" || echo "::warning::请从摘要中的分支差异创建 PR"
+        env:
+          GH_TOKEN: ${{ github.token }}

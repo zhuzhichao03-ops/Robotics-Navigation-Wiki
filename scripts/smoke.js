@@ -25,6 +25,8 @@ try {
   await page.getByText("显示释义",{exact:true}).waitFor();
   await page.goto("http://127.0.0.1:4187/#p=1&id=ANCHOR");
   await page.locator(".reading").waitFor();
+  await page.locator(".annotation summary").first().click();
+  await page.locator(".annotation blockquote").first().waitFor();
   assert.match(await page.locator(".reading").innerText(),/阅读评注/);
   assert.match(await page.locator('.reading a').last().getAttribute('href'),/alphaxiv.org\/abs\/2612.02981/);
   await page.locator(".nav").first().click();

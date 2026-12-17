@@ -18,6 +18,7 @@ let items = files.flatMap((p) => decode("content/" + p)),
 items.push(...extra);
 let db = {
   items,
+  annotations: JSON.parse(read("data/annotations.json")),
   tax: data("taxonomy"),
   routes: data("routes"),
   edges: [
@@ -34,6 +35,18 @@ for (const [group, tags] of Object.entries(db.tax))
     if (!db.glossary[group]?.[tag]?.trim())
       throw Error("缺少标签释义 " + group + " / " + tag);
 validate(db);
+for (const [id, a] of Object.entries(db.annotations)) {
+  const paper = items.find(x => x.id === id && x.type === "Paper");
+  if (!paper || a.source !== paper.source || id !== a.id || !/^\d+$/.test(a.run)
+      || !Object.keys(a.fields).length || a.fields.results && !a.fields.protocol)
+    throw Error("无效的复核来源 " + id);
+  for (const [key, pair] of Object.entries(a.fields))
+    if (!/^(problem|architecture|input|output|training|path|protocol|results|limits)$/.test(key)
+        || !Array.isArray(pair) || pair.length !== 2
+        || !pair.every(v => typeof v === "string" && v.trim() && v.length <= 220)
+        || pair[1].split(/\s+/).length > 10)
+      throw Error("无效的复核字段 " + id + " " + key);
+}
 for (let { body = "", ...x } of extra)
   fs.writeFileSync(
     "content/" +

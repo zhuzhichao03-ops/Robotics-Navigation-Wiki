@@ -59,3 +59,11 @@
 每条候选尽量提供中文短标题、一句话说明、方法和阅读关注点。仅有标题时不生成方法。补充速读在正文解读后按每六条一批请求，最多十二条时增加两次批量推理，沿用每个进程八次云请求上限。推理不可用时保留标题或原始材料短摘。阅读关注点是建议，不代表论文结论。
 
 网站近七天对读以所选日报日期为截止日期，按首个主题分组，按来源去重，点击条目可回原日报审核。GitHub 周报优先采用同一时间范围内的归档速读，并补充历史 Issue 的候选。时间按收录日计算，不代表首次发表日期。
+
+## 全站维护与批量研读
+
+从网站「数据维护」进入 GitHub Actions。仓库所有者在 main 选择 Run workflow。设置仓库变量 RESEARCH_MODELS 为 off 可停用下面两项模型任务。
+
+- Site maintenance 每次改一个已有文件的一段内容。target 支持 src 下的 JS、CSS，index.html、README.md、docs 下的 Markdown、data 下的 YAML 和 JSON、content 下的论文与概念 Markdown。大文件在 anchor 填入原文定位，例如 src/main.js 中的 function maintenance()。在 task 明确修改目标，provider 选择 deepseek、qwen 或 minimax。任务说明和目标附近约 8500 个字符会发送给所选服务，请勿输入私密信息。
+- 模型只提出替换建议。独立任务检查数据、测试和构建，通过后另一个任务在 codex/site- 分支提交并尝试创建草稿 PR。仓库禁用自动建 PR 时从运行摘要打开比较链接。合并前检查来源、审核状态、代码行为和界面。禁止直接修改工作流、密钥、依赖和生成数据库。主分支合并后由 Pages 发布。
+- Library cross-review 按本次构建的论文顺序，从零基 offset 开始取 batch 篇（1 至 35）。每篇最多请求两次，DeepSeek 提取，Qwen 或 MiniMax 复核。需要三家独立密钥。下载 reviewed-library，逐条核对来源、片段、协议和单位，删去证据不足的字段。运行 npm run check，接着执行 python scripts/import_annotations.py research-out/review/7.json（换成已筛选的文件，可列多个），再次运行 npm run check、npm test 和 npm run build 后提交差异。已存在的记录需单独对照更新，工具拒绝覆盖。AI 研读保存在 data/annotations.json，不改变正式论文状态。模型复核无法替代人工核实。

@@ -566,6 +566,15 @@ article img {
 .definition > span:last-child {
   color: var(--sub);
 }
+.annotation summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.annotation blockquote {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.annotation,
 .reading {
   background: var(--bg);
   margin: 16px 0;

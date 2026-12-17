@@ -395,7 +395,8 @@ function library() {
               "</h2>" +
               e(x.title || x.route) +
               "<p>" +
-              e(x.innovation === "unknown" ? "待补充原始资料" : x.innovation) +
+              (x.problem && x.problem !== "unknown" ? "<b>问题</b> " + e(x.problem) + "<br>" : "") +
+              "<b>方法</b> " + e(x.innovation === "unknown" ? "待补充原始资料" : x.innovation) +
               "</p>" +
               chips(x) +
               "</section>",
@@ -464,6 +465,25 @@ function related(id) {
       "</p>",
   );
 }
+const repository = "https://github.com/zhuzhichao03-ops/Robotics-Navigation-Wiki";
+function annotation(a) {
+  if (!a) return "";
+  return '<section class="annotation"><h2>AI 研读 · 待人工核实</h2><p>' +
+    e(a.scope) + " · " + e(a.reader) + " 提取 · " + e(a.reviewer) +
+    ' 复核 · <a href="' + repository + '/actions/runs/' + e(a.run) + '">运行记录 ↗</a></p>' +
+    join(Object.entries(a.fields), ([key, [summary, quote]]) =>
+      "<p><b>" + fields[key] + "</b>　" + e(summary) +
+      "</p><details><summary>原文片段</summary><blockquote>" + e(quote) +
+      "</blockquote></details>") + "</section>";
+}
+function maintenance() {
+  return '<section class="pad"><h2>全站维护</h2><p>' + all.length + " 篇论文 · " +
+    Object.keys(db.annotations).length + " 篇附 AI 复核记录 · " + db.edges.length +
+    ' 条关系</p><p>仓库所有者可在 GitHub 选择 Run workflow。指定文件和修改要求，检查分支差异后再合并。</p><div class="bar">' +
+    join([["site-agent","委派站点修改"],["enrich","批量研读"],["research","科研报告"],["pages","重新部署"]],
+      ([name,label]) => '<a href="' + repository + '/actions/workflows/' + name + '.yml">' + label + ' ↗</a>') +
+    '<a href="' + repository + '/pulls">审核变更 ↗</a><a href="' + repository + '/blob/main/docs/research.md">操作指南 ↗</a></div></section>';
+}
 function record(x) {
   if (!x) return empty;
   return (
@@ -493,6 +513,7 @@ function record(x) {
         (x.ideas ? "<h3>建议实验 · 尚未验证</h3>" + e(x.ideas) : "") +
         "</div>"
       : "") +
+    annotation(db.annotations[x.id]) +
     "<article>" +
     clean.sanitize(
       marked.parse(
@@ -507,7 +528,7 @@ function record(x) {
     join(
       Object.entries(fields).filter(([k]) =>
         x.type === "Paper"
-          ? !["notes", "ideas", "title", "source"].includes(k)
+          ? x[k] && x[k] !== "unknown" && !["notes", "ideas", "title", "source"].includes(k)
           : x[k],
       ),
       ([k, n]) => "<tr><th>" + n + "<td>" + show(x[k]),
@@ -649,7 +670,7 @@ function render() {
           ) || empty) +
           "</div>",
         library,
-        () =>
+        () => maintenance() +
           '<section class="pad"><h2>本地内容管理</h2><p>修改 content 下的 Markdown 和 data 下的 YAML，运行 npm run check 校验。批量导入请运行 node scripts/build.js 文件路径 …</p><p>浏览器笔记、收藏与对比保存在当前设备，网页不会写入仓库。</p>' +
           btn("db", icon("Download") + " 导出完整 JSON") +
           "</section>",

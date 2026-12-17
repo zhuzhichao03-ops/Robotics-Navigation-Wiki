@@ -33,12 +33,11 @@ def material(x):
         raise ValueError("unsupported source")
     throttle()
     parser=Paragraphs()
-    parser.feed(request(src,raw=True).decode("utf8","replace"))
+    page=request(src,raw=True).decode("utf8","replace")
+    parser.feed(page)
     abstract=next((t for t in parser.blocks if t.startswith("Abstract")),None)
     if not abstract:
         import html
-        throttle()
-        page=request(src,raw=True).decode("utf8","replace")
         block=re.search(r'<blockquote[^>]*class="abstract[^"]*"[^>]*>(.*?)</blockquote>',page,re.S)
         if not block:
             raise ValueError("no abstract")
@@ -73,6 +72,8 @@ def enrich(index,x):
             raise ValueError("no evidence")
         reviewer=["qwen","minimax"][index%2]
         verdict=invoke(reviewer,"独立逐字段核对英文资料和候选。仅保留原文支持的整句，拒绝推测、错译、数值或实验协议不明、将相关工作误当本文、训练和部署混淆。只返回JSON对象，如 {\"accept\":[\"problem\",\"input\"]}，列出支持的键。",text+"\n候选："+json.dumps(verified,ensure_ascii=False))
+        if not isinstance(verdict.get("accept"), list):
+            raise ValueError("invalid review")
         keep={k:v for k,v in verified.items() if k in verdict["accept"]}
         if "protocol" not in keep:
             keep.pop("results",None)

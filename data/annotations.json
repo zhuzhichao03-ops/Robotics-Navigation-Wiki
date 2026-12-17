@@ -1,0 +1,592 @@
+{
+  "ABot-Claw": {
+    "id": "ABot-Claw",
+    "source": "https://arxiv.org/abs/2604.10096",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "problem": [
+        "现有具身系统高层推理与低层执行脱节，VLA开环、System 2代理受沙箱与真实机器人控制限制，OpenClaw缺具身架构。",
+        "a substantial gap between high-level reasoning and low-level physical execution"
+      ],
+      "architecture": [
+        "ABot-Claw是OpenClaw的具身扩展，采用OpenClaw层、共享服务层和机器人具身层三层解耦架构，支持异构机器人协调。",
+        "With a decoupled architecture spanning the OpenClaw layer"
+      ],
+      "input": [
+        "输入包括自然语言指令、视觉观测与机器人状态更新；记忆检索以文本查询和图像语义为输入。",
+        "natural language intent to physical action"
+      ],
+      "output": [
+        "输出为机器人动作、任务进度评估信号和局部纠正或重规划反馈，实现从意图到物理动作的闭环。",
+        "closes the loop from natural language intent to physical action"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "GeoScaffold": {
+    "id": "GeoScaffold",
+    "source": "https://arxiv.org/abs/2610.02697",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "problem": [
+        "视频大模型导航策略继承2D预训练弱3D几何先验，现有几何增强因深度传感器、3D编码器或逐步感知工具而持续付出成本。",
+        "inherit weak 3D geometric priors from 2D pretraining"
+      ],
+      "architecture": [
+        "每帧保留八个几何监督查询状态作为跨全导航历史的几何记忆；四查询预测深度码，两查询预测连通性，两查询预测可通行性。",
+        "retains eight geometry-supervised query states per frame"
+      ],
+      "input": [
+        "策略输入自然语言指令与视觉观察，每步观察贡献查询状态，后续动作可直接关注完整查询历史。",
+        "follow natural-language instructions and use visual observations"
+      ],
+      "protocol": [
+        "连续VLN基准评测，并比较当前轮、滑窗与全历史注意范围；另报告未见场景的零样本模拟与真实部署。",
+        "Extensive experiments show that ScaffoldNav consistently outperforms"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "LIO-SAM": {
+    "id": "LIO-SAM",
+    "source": "https://arxiv.org/abs/2007.00258",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "problem": [
+        "在复杂环境中实现高精度、实时的紧耦合激光雷达惯性轨迹估计与建图，并支持多源绝对与相对测量融合。",
+        "achieves highly accurate, real-time mobile robot trajectory estimation and map-building"
+      ],
+      "architecture": [
+        "以因子图统一激光惯性里程计，IMU预积分用于点云去畸变和初始位姿，激光解估计IMU偏置并加入闭环因子。",
+        "LIO-SAM formulates lidar-inertial odometry atop a factor graph"
+      ],
+      "input": [
+        "输入包括激光雷达点云和IMU测量，并可通过因子图引入GPS、罗盘、高度计及位置识别等外部测量。",
+        "Sensors that provide absolute measurements, such as a GPS"
+      ],
+      "output": [
+        "系统输出实时的机器人位姿轨迹与地图，并利用闭环因子修正长期漂移和高度误差。",
+        "real-time state estimation and mapping in complex environments"
+      ],
+      "protocol": [
+        "在三种平台采集的多尺度、多环境数据集上广泛评测；还进行UGV林间步道、多种路面及40分钟返回起点的实验。",
+        "datasets gathered from three platforms over various scales"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "LightNav-0.5": {
+    "id": "LightNav-0.5",
+    "source": "https://huggingface.co/LightOriginsHQ/LightNav-0.5",
+    "scope": "项目说明",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "problem": [
+        "LightNav-0.5致力于扩展Real2Sim2Real并实现野外通用导航，通过程序化场景生成扩大训练环境规模。",
+        "LightNav-0.5: Scaling Real2Sim2Real with Code as World"
+      ],
+      "architecture": [
+        "基于Qwen3.5权重并加入导航token嵌入，采用RVQ动作分词器输出机器人局部路径点动作块。",
+        "Qwen3.5 weights (bf16) with the navigation token embeddings"
+      ],
+      "input": [
+        "输入10Hz RGB视频帧、语言指令与机器人本体参数，并支持针孔、鱼眼、全景或多视角相机配置。",
+        "HWC uint8 RGB, 10 Hz"
+      ],
+      "output": [
+        "模型每级输出一个act token，解码为10×3机器人局部路径点，即前向、横向偏移与偏航。",
+        "a `(10, 3)` chunk of robot-local waypoints"
+      ],
+      "training": [
+        "训练环境由2000多个增至逾一万，后训练数据由4000多小时增至约2万小时，含数百万导航回合。",
+        "training environments grew from 2,000+ to more than ten thousand"
+      ],
+      "protocol": [
+        "同一套权重在多个基准上评测，不做逐基准微调；结果以成功率百分比报告。",
+        "Success rate (%), one set of weights, no per-benchmark fine-tuning"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "MessyNav": {
+    "id": "MessyNav",
+    "source": "https://arxiv.org/abs/2611.07417",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "architecture": [
+        "MessyNav是基于视觉语言模型（VLM）的零样本框架，先显式可操作性推理再任务规划，决定滑动、拾取或避开物体并生成高层计划。",
+        "MessyNav, a zero-shot framework based on vision-language models"
+      ],
+      "input": [
+        "输入为第一视角RGB观测和目标说明；每个场景两种方法接收相同观测与目标。",
+        "same egocentric RGB observation and goal specification"
+      ],
+      "training": [
+        "框架无需任务特定训练，属于零样本方法；现有方法依赖大规模仿真学习或逐场景指令。",
+        "without task-specific training"
+      ],
+      "path": [
+        "滑动动作由VLM分割得到物体3D点云，计算距物体的启发式接近位置，再由机械臂横向清除。",
+        "segmentation to obtain the object’s 3D point cloud"
+      ],
+      "limits": [
+        "局限包括操纵原语为开环执行；可操作性推理与任务规划受底层VLM限制，尤其在照明较差时。",
+        "manipulation primitives that are executed open-loop"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "NaVid": {
+    "id": "NaVid",
+    "source": "https://arxiv.org/abs/2402.15852",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "architecture": [
+        "基于LLaMA-VID通用视频VLM，并加入任务特定设计以迁移到VLN-CE。",
+        "We build NaVid on top of a general-purpose video-based VLM"
+      ],
+      "input": [
+        "输入为单目RGB实时视频流与人类语言指令，不使用地图、里程计或深度。",
+        "only requires an on-the-fly video stream"
+      ],
+      "output": [
+        "模型输出机器人下一步导航动作。",
+        "output the next-step action"
+      ],
+      "training": [
+        "训练用连续环境510k导航样本（含动作规划与指令推理）及763k网页数据，并收集非专家轨迹。",
+        "We train NaVid with 510k navigation samples"
+      ],
+      "protocol": [
+        "在VLN-CE R2R Val-Unseen评测跨划分泛化，并开展真实室内环境实验。",
+        "VLN-CE R2R Val-Unseen dataset"
+      ],
+      "limits": [
+        "作者指出10k指令推理样本对LLM充分掌握该技能而言仍相对较少。",
+        "the 10k samples are relatively low"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "ABot-N1": {
+    "id": "ABot-N1",
+    "source": "https://arxiv.org/abs/2607.10383",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "protocol": [
+        "在仿真中评测全部五类核心任务，并发布新的点目标与POI目标基准作为开源资源。",
+        "We evaluate ABot-N1 in simulation across all five core tasks"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "NavGPT": {
+    "id": "NavGPT",
+    "source": "https://arxiv.org/abs/2305.16986",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "architecture": [
+        "纯LLM驱动的指令导航代理，将视觉观察文本、导航历史与可探索方向提示拼接，由提示管理器组织输入并逐步决策。",
+        "NavGPT, a purely LLM-based instruction-following navigation agent"
+      ],
+      "output": [
+        "输出为面向目标的逐步顺序动作决策与显式高层导航规划，包括子目标分解、地标识别和进度跟踪。",
+        "zero-shot sequential action prediction"
+      ],
+      "protocol": [
+        "在R2R任务上进行零样本评测，通过VLN环境逐步交互并预测动作；实验同时展示指令生成和轨迹绘制能力。",
+        "performing zero-shot sequential action prediction for vision-and-language navigation"
+      ],
+      "limits": [
+        "高度依赖视觉基础模型生成描述；目标未见于描述时被迫探索；语言粒度造成信息损失，历史摘要器进一步丢失信息并限制能力。",
+        "NavGPT’s functionality is heavily reliant on the quality of captions"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "NoMaD": {
+    "id": "NoMaD",
+    "source": "https://arxiv.org/abs/2310.07896",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "architecture": [
+        "统一策略用Transformer训练，扩散解码器同时处理有目标与无目标导航。",
+        "with a diffusion model decoder to flexibly handle"
+      ],
+      "output": [
+        "从高斯分布采样未来动作序列，经K次去噪得到无噪声动作序列。",
+        "perform KK iterations of denoising to produce"
+      ],
+      "protocol": [
+        "在六个室内外环境及真实移动机器人上，与五种替代方法比较。",
+        "We evaluate NoMaD in 6 distinct indoor and outdoor environments"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "ORB-SLAM3": {
+    "id": "ORB-SLAM3",
+    "source": "https://arxiv.org/abs/2007.11898",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "MiniMax-M4",
+    "fields": {
+      "problem": [
+        "实现单目、双目和RGB-D相机的视觉、视觉惯性及多地图SLAM，支持针孔与鱼眼模型。",
+        "perform visual, visual-inertial and multi-map SLAM"
+      ],
+      "architecture": [
+        "基于特征且紧耦合的视觉惯性SLAM，全程依赖MAP估计，含IMU初始化；Atlas支持跟踪丢失后新建并合并地图。",
+        "feature-based tightly-integrated visual-inertial SLAM system"
+      ],
+      "input": [
+        "支持单目、双目、RGB-D相机及针孔、鱼眼镜头模型。",
+        "monocular, stereo and RGB-D cameras"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "Qwen-RobotNav": {
+    "id": "Qwen-RobotNav",
+    "source": "https://arxiv.org/abs/2606.18112",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "problem": [
+        "导航需推理时外部重配置观测策略，指令跟随、搜索、跟踪与驾驶共享骨干但视觉消费策略不同。",
+        "whose observation strategy can be externally reconfigured at inference time"
+      ],
+      "architecture": [
+        "基于Qwen3-VL的可扩展模型，以任务模式与token预算、相机权重等观测参数构成参数化接口，无需改骨干。",
+        "a parameterised interface with two complementary dimensions"
+      ],
+      "input": [
+        "将自然语言视角与时间步标签插入视觉token，按时间步组织相机名和图像token后输入LLM。",
+        "interleaving natural-language viewpoint and timestep tags with the visual tokens"
+      ],
+      "path": [
+        "上层规划器将长程目标分解为子任务，在回合中切换任务模式与上下文策略，通过重复调用同一模型组合复杂行为。",
+        "composing complex behaviours from repeated calls to the same model"
+      ],
+      "protocol": [
+        "在VLNVerse统一基准评测，使用物理引擎驱动全运动学具身移动，并分别测试细粒度与粗粒度指令设置。",
+        "full-kinematics embodied locomotion driven by a physics engine"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "RECAST": {
+    "id": "RECAST",
+    "source": "https://arxiv.org/abs/2609.32595",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "MiniMax-M4",
+    "fields": {
+      "problem": [
+        "学习导航模型超出训练分布即失效，视觉语言模型缺少场景落地与动作对齐，导致安全鲁棒性不足。",
+        "learning-based models break down outside their training distribution"
+      ],
+      "output": [
+        "输出为可行动代价图，既作为轨迹解码器条件，也用于给候选轨迹打分并选择执行轨迹。",
+        "scores their proposals to select the one to execute"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "RoAM": {
+    "id": "RoAM",
+    "source": "https://arxiv.org/abs/2611.25215",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "problem": [
+        "面向高山与城市场景，进行公里级自主导航，需要鲁棒的低层地形运动控制和理解环境线索的高层推理。",
+        "complex alpine and urban settings"
+      ],
+      "architecture": [
+        "系统由VLM、开放词汇分割、稠密实时风险地图及两个预训练RL策略组成；分割把语义标签转为风险图，分别条件化运动与局部导航策略。",
+        "converts these labels into a dense, real-time risk map"
+      ],
+      "training": [
+        "VLM使用互联网规模数据预训练；运动与局部导航策略在仿真环境中通过强化学习训练，未报告端到端联合训练。",
+        "learned in simulation via reinforcement learning"
+      ],
+      "protocol": [
+        "开展真实世界实验，系统完成大部分徒步任务且无需人工协助；时间自主率为96.7%，并展示解读路标和判断落脚安全区域。",
+        "The autonomy rate in time was 96.7%"
+      ],
+      "limits": [
+        "作者明确指出VLM可靠性和空间推理仍有挑战；草地被视为非优先而非高风险，因此机器人偶尔仍会穿越草地。",
+        "VLM reliability and spatial reasoning"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "ANCHOR": {
+    "id": "ANCHOR",
+    "source": "https://arxiv.org/abs/2612.02981",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "MiniMax-M4",
+    "fields": {
+      "architecture": [
+        "ANCHOR 将执行职责移入运行时 harness；无状态可替换 VLM 规划器只输出类型化语义原语，几何适配器负责三维目标，并由可见性约束全身逆运动学解析底盘与操作冲突。",
+        "a verify-before-commit executive harness in which stateless, interchangeable vision-language model"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "SocialNav": {
+    "id": "SocialNav",
+    "source": "https://arxiv.org/abs/2511.21135",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "problem": [
+        "具身导航中遵循社会规范仍是开放难题，需兼顾高层社会规范理解与低层合规轨迹生成。",
+        "adheres to social norms remains an open research challenge"
+      ],
+      "architecture": [
+        "提出SocialNav基础模型，采用分层“脑-动作”架构，以理解高层规范并生成低层社会合规轨迹。",
+        "hierarchical \"brain-action\" architecture"
+      ],
+      "training": [
+        "先以模仿学习注入通用导航技能与社会规范，再用SAFE-GRPO强化学习细化合规行为。",
+        "we first inject general navigation skills and social norms understanding"
+      ],
+      "protocol": [
+        "评测分三设定：CityWalker开环基准、SocNav闭环评测和真实机器人部署；合规率仅统计成功回合。",
+        "Both metrics are computed only for successful episodes"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "StreamVLN": {
+    "id": "StreamVLN",
+    "source": "https://arxiv.org/abs/2507.05240",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "MiniMax-M4",
+    "fields": {
+      "architecture": [
+        "采用快慢混合上下文：快流用滑动窗口多轮对话，慢流用3D感知token剪枝压缩历史视觉状态。",
+        "hybrid slow-fast context modeling strategy"
+      ],
+      "input": [
+        "输入为交替的视觉、语言和动作多模态流，支持连续交互与历史视觉状态。",
+        "interleaved vision, language and action inputs"
+      ],
+      "output": [
+        "输出语言指令接地的低延迟导航动作，支持多模态推理。",
+        "generate actions with low latency grounded in language instructions"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "VLFM": {
+    "id": "VLFM",
+    "source": "https://arxiv.org/abs/2312.03275",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "problem": [
+        "机器人需在陌生环境中基于语义线索寻找未见的指定类别目标，现有任务专用方法受限于封闭类别和仿真训练。",
+        "navigate towards unseen semantic objects in novel environments"
+      ],
+      "architecture": [
+        "VLFM依据深度观测构建占用地图以识别前沿，并用预训练BLIP-2视觉语言模型从RGB观测与文本提示生成语言 grounding 价值图。",
+        "builds occupancy maps from depth observations to identify frontiers"
+      ],
+      "input": [
+        "输入包括深度观测、当前RGB观测以及包含目标对象类别的文本提示。",
+        "robot’s current RGB observation and a text prompt"
+      ],
+      "output": [
+        "输出用于选择最有希望探索的前沿，以寻找目标对象实例。",
+        "identify the most promising frontier to explore"
+      ],
+      "protocol": [
+        "在Habitat模拟器中用Gibson、HM3D和MP3D照片级真实环境评测对象目标导航任务。",
+        "within the Habitat simulator"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "ViNT": {
+    "id": "ViNT",
+    "source": "https://arxiv.org/abs/2306.14846",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "output": [
+        "输出面向目标到达的导航动作建议；在长程任务中输出经扩散模型提出的子目标，再由ViNT执行短程导航。",
+        "diffusion-based subgoal proposals"
+      ],
+      "protocol": [
+        "位置引导导航评测中，机器人在未见环境到达二维目标位置，使用轮式里程计、GPS或被动卫星影像作为目标启发式。",
+        "reaching a 2D goal position in a previously unseen environment"
+      ],
+      "limits": [
+        "作者指出，ViNT学习的目标条件策略自身适用性有限：许多实际任务不由目标图像定义，或需要更长时间跨度。",
+        "limited applicability on its own"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "AgentVLN": {
+    "id": "AgentVLN",
+    "source": "https://arxiv.org/abs/2603.17670",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "problem": [
+        "现有VLN受空间感知有限、2D-3D表征不一致和单目尺度歧义限制，需将复杂指令落地到未见环境长程导航。",
+        "limited spatial perception, 2D-3D representation mismatch, and monocular scale ambiguity"
+      ],
+      "path": [
+        "将感知层3D拓扑航点投影到图像平面，形成像素对齐视觉提示；VLM在像素空间选路，再由规划层还原航点。",
+        "projects perception-layer 3D topological waypoints into the image plane"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "CATNAV": {
+    "id": "CATNAV",
+    "source": "https://arxiv.org/abs/2603.22800",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "MiniMax-M4",
+    "fields": {
+      "problem": [
+        "需根据机器人本体的物理能力评估非结构化环境的可通行风险，该挑战随形态而变。",
+        "requires assessing traversal risk relative to a robot's physical capabilities"
+      ],
+      "architecture": [
+        "CATNAV用多模态LLM零样本生成体现本体能力的代价地图，并用视觉语义缓存和VLM轨迹选择模块。",
+        "visuosemantic caching mechanism that detects scene novelty"
+      ],
+      "output": [
+        "输出体现本体能力的代价地图；轨迹推理在RGB图中叠加候选路径，按行为约束和机器人能力选最安全路径。",
+        "selecting the safest trajectory given behavioral constraints and robot capabilities"
+      ],
+      "limits": [
+        "作者明确局限为云端LLM推理依赖互联网连接，引入延迟，限制通信受限环境部署。",
+        "reliance on internet connectivity for cloud-based LLM inference"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "EchoNav": {
+    "id": "EchoNav",
+    "source": "https://arxiv.org/abs/2610.27616",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "problem": [
+        "杂物环境中需恢复历史结构并推断遮挡的障碍物与自由空间。",
+        "requires robots to recover previously observed structure and infer obstacles"
+      ],
+      "architecture": [
+        "冻结VGGT-Omega编码器，用BEV适配器、时间解码器和预测头输出证据地图。",
+        "freeze the pretrained VGGT-Omega encoder and optimize the BEV adapters"
+      ],
+      "input": [
+        "输入短RGB序列，无需深度、相机位姿或显式几何变换。",
+        "short RGB sequences. A decoder adapts frozen VGGT-Omega features"
+      ],
+      "path": [
+        "运动规划器接收占用与可靠性，规划时可调机器人足迹和通行代价。",
+        "system supplies occupancy and reliability to motion planners"
+      ],
+      "protocol": [
+        "仿真双目标序贯导航与20场景60次轮式机器人试验，与传感和RGB基线比较。",
+        "Across 60 wheeled-robot trials in 20 scenes"
+      ],
+      "limits": [
+        "四足和人形机器人仅提供定性演示，未报告量化导航结果。",
+        "These qualitative demonstrations extend the framework’s deployment"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "FAST-LIO2": {
+    "id": "FAST-LIO2",
+    "source": "https://arxiv.org/abs/2107.06829",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "MiniMax-M4",
+    "fields": {
+      "problem": [
+        "为激光惯导里程计同时实现快速、稳健和通用的实时位姿估计与建图。",
+        "fast, robust, and versatile LiDAR-inertial odometry framework"
+      ],
+      "architecture": [
+        "采用紧耦合迭代卡尔曼滤波，直接将原始点配准地图，并用ikd-Tree维护增量地图。",
+        "directly registering raw points to the map"
+      ],
+      "protocol": [
+        "在19个开放激光数据集序列上与LILI-OM、LIO-SAM和LINS比较，并开展消融和实机实验。",
+        "19 sequences from a variety of open LiDAR datasets"
+      ],
+      "limits": [
+        "系统仅作里程计，不含回环检测或回环校正。",
+        "FAST-LIO2 is an odometry without any loop detection or correction"
+      ]
+    },
+    "run": "49983570687"
+  },
+  "Frontier-as-Token": {
+    "id": "Frontier-as-Token",
+    "source": "https://arxiv.org/abs/2611.40343",
+    "scope": "摘要与正文抽样",
+    "reader": "deepseek-flash",
+    "reviewer": "qwen4-max",
+    "fields": {
+      "problem": [
+        "零样本物体导航需探索未知环境并可靠停下；现有方法受限于候选压缩、单帧判别和重复误检。",
+        "repeated false positives"
+      ],
+      "architecture": [
+        "FaT将前沿候选作为持久token，构建多模态结构表示供VLM比较；用贝叶斯证据累积和实例隔离抑制误停。",
+        "structured token-level reasoning with probabilistic commitment"
+      ],
+      "input": [
+        "输入包括更新地图中的前沿组件、空间语义先验、记忆信号、检测置信度、几何一致性与VLM验证。",
+        "geometric distance, semantic priors, memory signals, and selection history"
+      ],
+      "output": [
+        "输出为前沿token选择决策、目标存在信念及终止判断，并保留被token化前沿的身份。",
+        "Termination is formulated as sequential probabilistic commitment"
+      ],
+      "path": [
+        "导航通过维护前沿token及其空间最近邻匹配形成候选序列，并在目标证据累积后终止。",
+        "spatial nearest-neighbor matching"
+      ]
+    },
+    "run": "49983570687"
+  }
+}

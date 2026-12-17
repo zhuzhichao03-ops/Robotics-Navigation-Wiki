@@ -7,6 +7,7 @@
   - MPC
   - MPPI
   - LiDAR
+  - Visual SLAM
 学习式视觉导航:
   - Diffusion
   - Flow Matching
@@ -15,6 +16,7 @@
   - VLM
   - VLA
   - Slow-Fast VLA
+  - Topological Map
 语义空间导航:
   - Semantic Mapping
   - Pixel Goal
@@ -24,6 +26,7 @@
   - Uncertainty-aware Mapping
   - BEV
   - Frontier
+  - Value Map
 Agentic Navigation:
   - Tool Calling
   - Navigation Harness
