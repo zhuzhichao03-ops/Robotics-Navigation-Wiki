@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-18",
+  "run": "50107164182",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 140 条",
+    "arXiv RSS cs.CV ✓ · 305 条",
+    "arXiv RSS cs.AI ✓ · 359 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 2 条",
+    "Crossref ICRA ✓ · 38 条",
+    "Crossref IROS ✓ · 36 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 3 条",
+    "GitHub robot-navigation ✓ · 25 条",
+    "GitHub vision-language-navigation ✓ · 8 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "read · qwen4-max ✓ · 2987 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "A Review of Deep Reinforcement Learning and SLAM Fusion for Mobile Robot Navigation",
+      "kind": "Crossref Journal",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.54254/2755-2721/2026.ld39778",
+      "brief": {
+        "headline": "DRL与SLAM融合导航综述",
+        "gist": "未知环境中定位建图与决策控制需协同；综述按SLAM信息参与决策的程度，把方法分成模块分层融合与紧耦合融合两范式比较。",
+        "basis": "论文摘要",
+        "method": "输入为已有DRL-SLAM导航研究；在感知建图 决策 执行统一流水线下拆解观测、动作与奖励设计；输出两范式四方法族的对比及其适用环境划分。",
+        "focus": "核对中小规模、大规模、特征退化场景的方法归类，及任务奖励与建图开销权衡的论述依据。"
+      }
+    },
+    {
+      "title": "Vision-guided mobile robot navigation based on YOLO3D framework and deep reinforcement learning method",
+      "kind": "Crossref Journal",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.1007/s41315-026-00622-y",
+      "brief": {
+        "headline": "YOLO3D视觉引导强化学习导航",
+        "gist": "仅标题 以YOLO3D三维视觉检测框架提供视觉感知，配合深度强化学习方法实现移动机器人视觉引导导航。",
+        "basis": "仅据标题",
+        "focus": "需查原文确认YOLO3D输出如何进入DRL观测或奖励，以及实验平台与场景。"
+      }
+    },
+    {
+      "title": "Adaptive sensor fusion fuzzy PID system for robust real-time autonomous mobile robot navigation in dynamic environments",
+      "kind": "Crossref Journal",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.1007/s13198-026-03490-8",
+      "brief": {
+        "headline": "自适应融合模糊PID导航",
+        "gist": "仅标题 动态环境下移动机器人要实时稳健导航，思路是传感器自适应融合加模糊PID控制。",
+        "basis": "仅据标题",
+        "focus": "确认融合权重自适应规则、模糊规则表与PID整定方式，及实时性验证指标。"
+      }
+    },
+    {
+      "title": "Julia Fractal Process Applied to a New 3D Chaotic System with Rational Nonlinearity and Wheeled Mobile Robot Navigation",
+      "kind": "Crossref Journal",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.35377/saucis...1907593",
+      "brief": {
+        "headline": "Julia分形混沌系统轮式导航",
+        "gist": "为得到低复杂度又结构丰富的混沌信号，用光滑有理非线性改造Lorenz型系统，经Julia分形生成多翼吸引子用于轮式机器人导航。",
+        "basis": "论文摘要",
+        "method": "输入改造Lorenz型三维系统状态；以有理饱和非线性替代符号函数，再作Julia分形变换；输出多翼混沌信号，翼数由多项式阶数定，扩展与分布由缩放系数和复常数调节，供轮式导航。",
+        "focus": "核对正Lyapunov指数与分数Kaplan-Yorke维数、翼数调控规律，及导航实现（摘要截断未述）。"
+      }
+    },
+    {
+      "title": "Attention augmented soft actor critic with hindsight experience replay and adaptive curriculum learning for autonomous mobile robot navigation in dynamic cluttered environments",
+      "kind": "Crossref Journal",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.1007/s44163-026-02919-0",
+      "brief": {
+        "headline": "注意力SAC动态杂乱环境导航",
+        "gist": "仅标题 动态杂乱场景下导航训练困难，方案是注意力增强的SAC，配事后经验回放与自适应课程学习。",
+        "basis": "仅据标题",
+        "focus": "确认注意力接入位置、HER重标注方式、课程难度自适应依据与对比基线。"
+      }
+    },
+    {
+      "title": "Appendix41/as2-track-harness",
+      "kind": "GitHub",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://github.com/Appendix41/as2-track-harness",
+      "brief": {
+        "headline": "AS2四足异步VLA/VLM导航框架",
+        "gist": "四足导航中慢规划与快控制难兼顾 快VLA路点策略与每任务一次的慢VLM规划异步运行，由安全门控执行器融合。用途为研究原型。",
+        "basis": "项目简介",
+        "method": "输入任务指令与机器人状态；VLX-Go快速出路点，DeepSeek VLM每任务规划一次，安全门控执行器裁决融合，输出Unitree AS2导航执行指令；不含模型权重。",
+        "focus": "核对异步运行频率、安全门控触发条件与路点/规划冲突仲裁；权重需自备。"
+      }
+    }
+  ]
+}
