@@ -49,3 +49,14 @@ class Tasks(unittest.TestCase):
             self.assertEqual(t.run(t.parse(event(agent="research-analyst"))),"report")
             self.assertEqual(model.call_args.args[0],"qwen")
             self.assertIn("报告",(Path(tmp)/"report.md").read_text(encoding="utf8"))
+
+    def test_partial_review(self):
+        rows=[dict(id=k,source="test") for k in ["A","B"]]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(t,"OUT",Path(tmp)), \
+                patch.object(t.enrich,"material",return_value=("source","摘要")), \
+                patch.dict(os.environ,DASHSCOPE_API_KEY="test"), patch.object(t.time,"sleep"), \
+                patch.object(t,"chat",side_effect=[t.Incomplete("output limit"),t.Incomplete("empty response"),("完成",{})]):
+            self.assertEqual(t.review(rows,dict(annotations={},supplements={}),[],"qwen",""),"partial")
+            report=(Path(tmp)/"report.md").read_text(encoding="utf8")
+            self.assertIn("1/2",report)
+            self.assertIn("empty response",report)

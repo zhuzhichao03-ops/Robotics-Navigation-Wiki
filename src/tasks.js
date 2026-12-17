@@ -126,7 +126,7 @@ export function bindTasks(db) {
           (reader
             ? n * 4
             : role === "knowledge-reviewer"
-              ? n
+              ? n * 2
               : Math.ceil(n / 6)) +
           " 次模型调用";
     el("taskWarning").textContent = error;

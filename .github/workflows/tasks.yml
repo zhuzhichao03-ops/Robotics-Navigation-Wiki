@@ -1,19 +1,26 @@
 name: Agent tasks
-run-name: "Task #${{ github.event.issue.number }} · ${{ github.event.issue.title }}"
+run-name: "Task #${{ inputs.issue || github.event.issue.number }} · ${{ github.event.issue.title || '知识复核重试' }}"
 on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: '重试知识复核 Issue 编号'
+        type: string
+        required: true
   issues:
     types: [opened]
 permissions:
   contents: read
 concurrency:
-  group: wiki-task-${{ github.event.issue.number }}
+  group: wiki-task-${{ inputs.issue || github.event.issue.number }}
   cancel-in-progress: false
 jobs:
   execute:
     permissions:
       contents: read
       pull-requests: read
-    if: github.actor == github.repository_owner && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[Wiki task] ')
+      issues: read
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[Wiki task] ')))
     runs-on: ubuntu-latest
     timeout-minutes: 120
     outputs:
@@ -22,6 +29,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ inputs.issue }}
+        run: |
+          [[ "$NUMBER" =~ ^[1-9][0-9]*$ ]]
+          mkdir -p research-out
+          gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER" > research-out/issue.json
       - run: python3 scripts/tasks.py parse
         id: parse
       - uses: actions/setup-node@v4
@@ -100,7 +115,7 @@ jobs:
       - id: pr
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE: ${{ github.event.issue.number }}
+          ISSUE: ${{ inputs.issue || github.event.issue.number }}
         run: |
           branch="codex/task-$ISSUE-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Propose changes for task #$ISSUE"
@@ -110,18 +125,20 @@ jobs:
           echo "link=$link" >> "$GITHUB_OUTPUT"
   notify:
     needs: [execute, validate, submit]
-    if: always() && needs.execute.result != 'skipped' && github.actor == github.repository_owner && github.event.issue.user.login == github.repository_owner
+    if: always() && needs.execute.result != 'skipped' && github.actor == github.repository_owner && (github.event.issue.user.login == github.repository_owner || (github.event_name == 'workflow_dispatch' && (needs.execute.outputs.kind == 'report' || needs.execute.outputs.kind == 'partial')))
     runs-on: ubuntu-latest
     permissions:
       issues: write
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE: ${{ github.event.issue.number }}
+          ISSUE: ${{ inputs.issue || github.event.issue.number }}
           PR: ${{ needs.submit.outputs.link }}
+          PARTIAL: ${{ needs.execute.outputs.kind == 'partial' }}
           REPORT: ${{ needs.execute.outputs.kind == 'report' && needs.execute.result == 'success' }}
         run: |
           message="任务未完成，请检查执行日志。"
           if [[ "$REPORT" == true ]]; then message="报告已生成，请下载 task-output 附件。未提交修改。"; fi
+          if [[ "$PARTIAL" == true ]]; then message="仅部分完成，请下载 task-output 查看逐篇结果。"; fi
           if [[ -n "$PR" ]]; then message="已通过检查，等待人工审核。$PR"; fi
           gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "$message [运行日志与附件]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
