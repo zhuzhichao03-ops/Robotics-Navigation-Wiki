@@ -4,7 +4,7 @@ const read = p => JSON.parse(fs.readFileSync(p,"utf8"));
 const db = read("src/db.json");
 const run = process.env.GITHUB_RUN_ID;
 const edits = read("research-out/edits.json");
-if (!/^\d+$/.test(run) || !Array.isArray(edits) || edits.length > 5)
+if (!/^\d+$/.test(run) || !Array.isArray(edits) || edits.length > (process.env.WIKI_TASK === "reader" ? 100 : 5))
   throw Error("Unexpected review batch");
 const summary = ["请逐条对照原文核查方法、标签与协议。AI 复核未改变正式条目状态。", ""];
 for (const [i,{note,day,route}] of edits.entries()) {

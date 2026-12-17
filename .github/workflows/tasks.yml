@@ -1,0 +1,127 @@
+name: Agent tasks
+run-name: "Task #${{ github.event.issue.number }} · ${{ github.event.issue.title }}"
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+concurrency:
+  group: wiki-task-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  execute:
+    permissions:
+      contents: read
+      pull-requests: read
+    if: github.actor == github.repository_owner && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[Wiki task] ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      kind: ${{ steps.run.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/tasks.py parse
+        id: parse
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && npm run check
+      - if: steps.parse.outputs.role == 'paper-reader'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr list --state open --limit 500 --json body,headRefName --jq '[.[] | select(.headRefName | test("^codex/(library|task)-")) | .body]' > research-out/pending.json
+      - run: python3 scripts/tasks.py run
+        id: run
+        env:
+          RESEARCH_MODELS: ${{ vars.RESEARCH_MODELS }}
+          DEEPSEEK_API_KEY: ${{ vars.RESEARCH_MODELS != 'off' && (steps.parse.outputs.role == 'paper-reader' || steps.parse.outputs.provider == 'deepseek') && secrets.DEEPSEEK_API_KEY || '' }}
+          DASHSCOPE_API_KEY: ${{ vars.RESEARCH_MODELS != 'off' && (steps.parse.outputs.role == 'paper-reader' || steps.parse.outputs.provider == 'qwen') && secrets.DASHSCOPE_API_KEY || '' }}
+          MINIMAX_API_KEY: ${{ vars.RESEARCH_MODELS != 'off' && (steps.parse.outputs.role == 'paper-reader' || steps.parse.outputs.provider == 'minimax') && secrets.MINIMAX_API_KEY || '' }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: task-output
+          path: |
+            research-out/report.md
+            research-out/site.json
+            research-out/edits.json
+          retention-days: 30
+  validate:
+    needs: execute
+    if: needs.execute.outputs.kind == 'reader' || needs.execute.outputs.kind == 'site'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: task-output
+          path: research-out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && npm run check
+      - if: needs.execute.outputs.kind == 'reader'
+        run: WIKI_TASK=reader node scripts/stage-reviews.js
+      - if: needs.execute.outputs.kind == 'site'
+        run: python3 scripts/tasks.py apply
+      - run: npm run check && npm test && python3 -m unittest discover -s tests && npm run build
+  submit:
+    needs: [execute, validate]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      link: ${{ steps.pr.outputs.link }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: task-output
+          path: research-out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: needs.execute.outputs.kind == 'reader'
+        run: |
+          npm ci --ignore-scripts && npm run check
+          WIKI_TASK=reader node scripts/stage-reviews.js
+          git add -- data/reviews
+      - if: needs.execute.outputs.kind == 'site'
+        run: |
+          python3 scripts/tasks.py apply
+          git add -u -- src content data docs README.md index.html
+          echo "请审核站点修改。" > research-out/pr.md
+      - id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          branch="codex/task-$ISSUE-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Propose changes for task #$ISSUE"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Refs #$ISSUE" >> research-out/pr.md
+          link=$(gh pr create --draft --head "$branch" --base main --title "智能体任务 #$ISSUE" --body-file research-out/pr.md)
+          echo "link=$link" >> "$GITHUB_OUTPUT"
+  notify:
+    needs: [execute, validate, submit]
+    if: always() && needs.execute.result != 'skipped' && github.actor == github.repository_owner && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          PR: ${{ needs.submit.outputs.link }}
+          REPORT: ${{ needs.execute.outputs.kind == 'report' && needs.execute.result == 'success' }}
+        run: |
+          message="任务未完成，请检查执行日志。"
+          if [[ "$REPORT" == true ]]; then message="报告已生成，请下载 task-output 附件。未提交修改。"; fi
+          if [[ -n "$PR" ]]; then message="已通过检查，等待人工审核。$PR"; fi
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "$message [运行日志与附件]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"

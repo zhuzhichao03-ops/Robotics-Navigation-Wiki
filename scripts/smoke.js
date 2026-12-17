@@ -136,6 +136,20 @@ try {
   assert.ok(
     await page.evaluate(() => document.documentElement.scrollWidth <= 390),
   );
+  await page.goto("http://127.0.0.1:4187/#p=9");
+  await page.locator("#example").click();
+  await page.locator("#provider").selectOption("qwen");
+  await page.locator("#ids").fill("DUET,NaVILA");
+  const taskUrl = new URL(await page.locator("#launch").getAttribute("href"));
+  const task = JSON.parse(taskUrl.searchParams.get("body").split("\n").slice(1,-1).join("\n"));
+  assert.equal(task.provider,"qwen");
+  assert.deepEqual(task.scope,["DUET","NaVILA"]);
+  assert.equal(task.agent,"paper-reader");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=390));
+  await page.locator("#agent").selectOption("wiki-maintainer");
+  await page.locator("#files").waitFor();
+  await page.locator("#example").click();
+  assert.match(await page.locator("#launch").getAttribute("href"), /wiki-maintainer/);
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

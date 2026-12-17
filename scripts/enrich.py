@@ -60,11 +60,11 @@ def call(provider, prompt, text):
     return json.loads(result.removeprefix("```json").removeprefix("```").removesuffix("```").strip())
 
 
-def invoke(provider, prompt, text):
+def invoke(provider, prompt, text, review=None):
     for attempt in range(2):
         try:
             obj = call(provider,prompt,text)
-            if not isinstance(obj,dict) or (provider!="deepseek" and not isinstance(obj.get("accept"),list)):
+            if not isinstance(obj,dict) or ((review if review is not None else provider!="deepseek") and not isinstance(obj.get("accept"),list)):
                 raise ValueError("invalid format")
             return obj
         except (OSError, ValueError) as exc:
@@ -77,7 +77,8 @@ def enrich(index,x):
     try:
         raw,scope=material(x)
         text=" ".join(raw.split())[:5250]
-        draft=invoke("deepseek","提取机器人研究要点，严格输出JSON对象。键仅为 "+",".join(x.get("missing",FIELDS))+"，每项值为[中文说明,英文原文证据]。说明40至85字，具体描述技术细节，证据逐字复制连续5至10词。区分训练与部署。只记录作者明确报告的局限。结果仅在明确评测任务、数据和指标时填写。无依据的键省略。",text)
+        provider=x.get("provider","deepseek")
+        draft=invoke(provider,x.get("instruction","")+"\n提取机器人研究要点，严格输出JSON对象。键仅为 "+",".join(x.get("missing",FIELDS))+"，每项值为[中文说明,英文原文证据]。说明40至85字，具体描述技术细节，证据逐字复制连续5至10词。区分训练与部署。只记录作者明确报告的局限。结果仅在明确评测任务、数据和指标时填写。无依据的键省略。",text,False)
         verified={}
         for key in x.get("missing",FIELDS):
             v=draft.get(key)
@@ -87,8 +88,8 @@ def enrich(index,x):
                 verified[key]=v
         if not verified:
             raise ValueError("no evidence")
-        reviewer=["qwen","minimax"][index%2]
-        verdict=invoke(reviewer,"独立逐字段核对英文资料和候选。仅保留原文支持的整句，拒绝推测、错译、数值或实验协议不明、将相关工作误当本文、训练和部署混淆。只返回JSON对象，如 {\"accept\":[\"problem\",\"input\"]}，列出支持的键。",text+"\n候选："+json.dumps(verified,ensure_ascii=False))
+        reviewer=[p for p in ("qwen","minimax","deepseek") if p!=provider][index%2]
+        verdict=invoke(reviewer,"独立逐字段核对英文资料和候选。仅保留原文支持的整句，拒绝推测、错译、数值或实验协议不明、将相关工作误当本文、训练和部署混淆。只返回JSON对象，如 {\"accept\":[\"problem\",\"input\"]}，列出支持的键。",text+"\n候选："+json.dumps(verified,ensure_ascii=False),True)
         if not isinstance(verdict.get("accept"), list):
             raise ValueError("invalid review")
         keep={k:v for k,v in verified.items() if k in verdict["accept"]}
@@ -96,7 +97,7 @@ def enrich(index,x):
             keep.pop("results",None)
         if not keep:
             raise ValueError("review rejected")
-        out=dict(id=x["id"],source=x["source"],scope=scope,reader=SERVICES["deepseek"][2],
+        out=dict(id=x["id"],source=x["source"],scope=scope,reader=SERVICES[provider][2],
                  reviewer=SERVICES[reviewer][2],fields=keep,run=os.environ["GITHUB_RUN_ID"])
         (OUT/f"{index}.json").write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding="utf8")
         print(index,x["id"],len(keep),flush=True)

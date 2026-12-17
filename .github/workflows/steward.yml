@@ -42,7 +42,7 @@ jobs:
           MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
           DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
         run: |
-          gh pr list --state open --limit 500 --json body,headRefName --jq '[.[] | select(.headRefName | startswith("codex/library-")) | .body]' > research-out/pending.json
+          gh pr list --state open --limit 500 --json body,headRefName --jq '[.[] | select(.headRefName | test("^codex/(library|task)-")) | .body]' > research-out/pending.json
           unset GH_TOKEN
           python3 scripts/steward.py daily
           if jq -e 'length > 0' research-out/edits.json; then

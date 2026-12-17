@@ -1,3 +1,4 @@
+import { tasks, bindTasks } from "./tasks";
 import { daily } from "./daily";
 import "./style.css";
 import db from "./db.json";
@@ -99,6 +100,7 @@ let pages = [
     "我的收藏",
     "数据维护",
     "科研日报",
+    "智能体任务中心",
   ],
   names = [
     "LayoutDashboard",
@@ -110,6 +112,7 @@ let pages = [
     "Star",
     "Settings2",
     "Newspaper",
+    "BrainCircuit",
   ],
   colors = ["#168675", "#4879da", "#8861ce", "#db8832", "#cd6082", "#3999b6"],
   symbols = [
@@ -675,13 +678,14 @@ function render() {
           btn("db", icon("Download") + " 导出完整 JSON") +
           "</section>",
         () => daily({ db, p, e, detail, icon, join }),
+        () => tasks(db,e),
       ][page]();
   $("main").innerHTML =
     '<aside><a class="brand" href="#p=0">' +
     icon("Compass") +
     "<div>Navigation <b>Wiki</b><small>ROBOTICS LAB</small></div></a>" +
     join(
-      [0, 8, 1, 2, 3, 4, 5, 6, 7],
+      [0, 8, 1, 2, 3, 4, 5, 6, 7, 9],
       (i) =>
         (i === 0
           ? "<label>工作空间</label>"
@@ -691,7 +695,7 @@ function render() {
         '<a class="nav ' +
         (i === page ? "active" : "") +
         '" href="' +
-        (i === 0 ? "#p=0" : i === 8 ? "#p=8" : e(url(i, { focus: null }))) +
+        (i === 0 ? "#p=0" : i === 9 ? "#p=9" : i === 8 ? "#p=8" : e(url(i, { focus: null }))) +
         '">' +
         icon(names[i]) +
         pages[i] +
@@ -717,6 +721,7 @@ function render() {
       : "") +
     content +
     "</div></div>";
+  if (page === 9) bindTasks(db);
   createIcons({ icons });
   if ($("#cy"))
     dispose = draw({
@@ -750,7 +755,7 @@ function download(s, n) {
 }
 document.onclick = (ev) => {
   let b = ev.target.closest("button");
-  if (!b) return;
+  if (!b || b.closest(".taskPanel")) return;
   let { act: k, v } = b.dataset,
     flip = (a) => (a.includes(v) ? a.filter((t) => t !== v) : [...a, v]);
   if (k === "zoom") return;
