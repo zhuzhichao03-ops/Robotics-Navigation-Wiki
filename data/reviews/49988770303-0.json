@@ -1,0 +1,14 @@
+{
+  "id": "Matterport3D",
+  "source": "https://arxiv.org/abs/1709.06158",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "limits": [
+      "作者明确指出现有数据集只覆盖有限视角或受限空间尺度，因此提出该数据集以扩大覆盖范围。",
+      "existing datasets still cover only a limited number of views"
+    ]
+  },
+  "run": "49988770303"
+}
