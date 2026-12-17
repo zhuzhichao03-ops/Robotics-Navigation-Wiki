@@ -794,7 +794,8 @@ document.oninput = (ev) => {
 };
 document.onchange = (ev) => {
   if (ev.target.id === "issueDay") {
-    location.hash = "p=8&day=" + ev.target.value;
+    location.hash =
+      "p=8&day=" + ev.target.value + (p.has("week") ? "&week=1" : "");
     return;
   }
   let k = ev.target.dataset.key;

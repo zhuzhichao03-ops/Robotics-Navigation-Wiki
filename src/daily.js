@@ -17,6 +17,24 @@ const labels = {
   output: "输出",
   limits: "局限",
 };
+function weekView(day, e, join) {
+  const range = days.filter(
+    (d) =>
+      Date.parse(day.date) - Date.parse(d.date) >= 0 &&
+      Date.parse(day.date) - Date.parse(d.date) < 7 * 86400000,
+  );
+  const groups = new Map(),
+    seen = new Set();
+  for (const d of range)
+    d.items.forEach((x, i) => {
+      if (seen.has(x.source)) return;
+      seen.add(x.source);
+      const topic = x.topics[0] || "其他";
+      if (!groups.has(topic)) groups.set(topic, []);
+      groups.get(topic).push({ ...x, date: d.date, i });
+    });
+  return `<div class="weekly"><h2>近七天 · 按方向对读</h2><p>截至 ${day.date}，已有 ${range.length} 期日报，共 ${seen.size} 条。点击题目查看原始日报和审核信息。</p>${join([...groups], ([topic, items]) => `<section><h3>${e(topic)} · ${items.length}</h3>${join(items, (r) => `<a href="#p=8&day=${r.date}&item=${r.i}"><div><small>${r.date} · ${e(r.kind)}</small><strong>${e(r.brief?.headline || r.title)}</strong></div><div>${e(r.brief?.gist || r.title)}<p>${e(r.brief?.method || "")}</p></div><div><small>阅读关注点</small><br>${e(r.brief?.focus || "待核对原文")}</div></a>`)}</section>`)}</div>`;
+}
 const cache = (x) => "review:v1:" + x.source;
 const read = (x) => JSON.parse(localStorage.getItem(cache(x)) || "{}");
 const save = (x, record) =>
@@ -47,9 +65,20 @@ export function daily({ db, p, e, detail, icon, join }) {
 <div class="dailyStats"><span>${rows.filter((x) => x.kind !== "GitHub").length} 篇论文</span><span>${rows.filter((x) => x.kind === "GitHub").length} 个项目</span><span>${subset("ai").length} 篇 AI 解读</span><em></em><a target="_blank" rel="noopener" href="${repo}/actions/runs/${day.run}">运行记录 ${icon("ArrowUpRight")}</a></div>
 <div class="queues">${join(Object.entries({ all: "全部", ai: "AI 解读", ...states }), ([k, v]) => '<a class="' + (filter === k ? "on" : "") + '" href="' + href(day.date, k) + '">' + v + " " + subset(k).length + "</a>")}</div>`;
   const footer = `<details class="dailyLog"><summary>数据源与模型用量 · ${day.logs.reduce((n, s) => n + Number(s.match(/(\d+) tokens/)?.[1] || 0), 0).toLocaleString()} tokens</summary>${join(day.logs, (s) => "<div>" + e(s) + "</div>")}</details></div>`;
+  const switcher = `<div class="bar"><a class="chip ${p.has("week") ? "" : "on"}" href="#p=8&day=${day.date}">当日速读</a><a class="chip ${p.has("week") ? "on" : ""}" href="#p=8&day=${day.date}&week=1">近七天对读</a></div>`;
+  if (p.has("week"))
+    return (
+      header
+        .split('<div class="dailyStats">')[0]
+        .replaceAll("&queue=all&item=", "&week=1") +
+      switcher +
+      weekView(day, e, join) +
+      "</div>"
+    );
   if (!x)
     return (
       header +
+      switcher +
       '<section class="pad">当前筛选下没有候选。<a href="' +
       href(day.date) +
       '">显示全部</a></section>' +
@@ -58,7 +87,7 @@ export function daily({ db, p, e, detail, icon, join }) {
   const list = join(
     shown,
     (r) =>
-      `<a href="${href(day.date, filter, r.i)}" class="candidate ${x === r ? "chosen" : ""}"><div><b>${e(r.kind)}</b>${r.ai ? " · AI 解读" : ""}<em></em>${states[state(r)]}</div><strong>${e(r.title)}</strong></a>`,
+      `<a href="${href(day.date, filter, r.i)}" title="${e(r.title)}" class="candidate ${x === r ? "chosen" : ""}"><div><b>${e(r.kind)}</b>${r.ai ? " · AI 解读" : ""}<em></em>${states[state(r)]}</div><strong>${e(r.brief?.headline || r.title)}</strong><span class="gist">${e(r.brief?.gist || "")}</span></a>`,
   );
   const draft = read(x).edit || {},
     fields = x.ai?.fields || {},
@@ -112,14 +141,15 @@ ${join(Object.entries(labels), ([k, v]) => "<label>" + v + '<textarea name="' + 
 ${x.kind === "GitHub" ? "" : editBox + (state(x) === "approved" ? `<p>向 GitHub 提交公开入库申请。仓库所有者确认创建 Issue 后，工作流会生成审核分支。合并并发布后才显示已入库。</p><button id="submitPaper" class="primary">提交入库申请 ↗</button><button id="downloadPaper">下载 Markdown</button><p id="entryError" role="alert"></p>` : "")}`;
   const content =
     header +
+    switcher +
     `<div class="dailyGrid"><section class="candidateList">${list}</section><section class="paperReview"><div class="bar"><b>${e(x.kind)}</b><em></em><a target="_blank" rel="noopener" href="${e(x.source)}">查看原始来源 ↗</a></div>
-<h2>${e(x.title)}</h2>${join(x.topics, (t) => '<span class="topic">' + e(t) + "</span>")}
+${x.brief ? `<h2>${e(x.brief.headline || x.title)}</h2><div class="takeaway"><small>一句话看懂 · ${e(x.brief.basis)} · 待核实</small><div>${e(x.brief.gist)}</div>${x.brief.method ? "<p><b>怎么做　</b>" + e(x.brief.method) + "</p>" : ""}${x.brief.focus ? "<p><b>看点　</b>" + e(x.brief.focus) + "</p>" : ""}</div>${x.brief.headline ? "<p>" + e(x.title) + "</p>" : ""}` : "<h2>" + e(x.title) + "</h2>"}${join(x.topics, (t) => '<span class="topic">' + e(t) + "</span>")}
 ${
   x.ai
     ? `<div class="aiTitle">${icon("BrainCircuit")} AI 解读 <small>${e(x.ai.scope)} · 待人工核实</small></div>
 ${join(Object.entries(fields), ([k, v]) => '<div class="finding"><b>' + e({ method: "方法", input: "输入", output: "输出", limits: "局限", method_excerpt: "摘译" }[k] || k) + "</b><div>" + e(v.summary) + "<details><summary>原文线索</summary>" + e(v.evidence) + "</details></div></div>")}
 <details class="reviewNote"><summary>模型复核意见</summary><div>${e(x.ai.review || "无复核记录")}</div></details>`
-    : '<p class="reviewNote">本期仅收录来源和主题。请打开原始来源审核。</p>'
+    : '<p class="reviewNote">本条未做正文抽样复核，请查看原始来源。</p>'
 }
 <h2>候选审核</h2>${ops}</section></div>` +
     footer;

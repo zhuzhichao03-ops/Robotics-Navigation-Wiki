@@ -49,3 +49,13 @@ class Research(unittest.TestCase):
             fields = r.json.loads((r.OUT/"2401.12345.json").read_text(encoding="utf8"))["fields"]
             self.assertEqual(list(fields),["method"])
             self.assertEqual(fields["method"]["position"],0)
+
+    def test_digest(self):
+        from unittest.mock import patch
+        row=dict(title="Navigation",source="https://arxiv.org/abs/2401.10001",kind="arXiv",topics=["VLN"])
+        with patch.object(r.ROUTER,"enabled",True),patch.object(r,"STATUS",[]),patch.object(r,"model",return_value='{"0":{"gist":"导航速读","method":"不可推断","focus":"对读问题"}}'):
+            r.enrich([row])
+        self.assertEqual(row["brief"]["basis"],"仅据标题")
+        self.assertNotIn("method",row["brief"])
+        self.assertIn("导航速读"," ".join(r.overview([row],True)))
+        self.assertIn("对读问题"," ".join(r.overview([row],False)))

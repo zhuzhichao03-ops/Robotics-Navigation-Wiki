@@ -91,6 +91,14 @@ try {
   await page.waitForSelector(".candidate");
   await page.screenshot({ path: "daily.png" });
   await page.goto("http://127.0.0.1:4187/#p=8&day=2026-12-16");
+  await page.waitForSelector(".takeaway");
+  assert.equal(await page.locator(".gist").count(),12);
+  await page.getByText("近七天对读",{exact:true}).click();
+  await page.waitForSelector(".weekly a");
+  assert.equal(await page.locator(".weekly a").count(),12)
+  await page.locator(".weekly a").filter({hasText:"NavDATA"}).click();
+  await page.waitForSelector(".takeaway")
+  assert.match(await page.locator(".takeaway").innerText(),/动作标签/)
   await page.locator(".candidate").filter({ hasText: "NavDATA" }).click();
   await page.locator(".reviewNote summary").click();
   if (await page.locator('[data-decision="approved"]').count()) {

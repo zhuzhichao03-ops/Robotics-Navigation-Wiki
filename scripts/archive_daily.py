@@ -16,6 +16,8 @@ def archive(folder, day, run):
     data = dict(date=day,run=run,logs=logs,items=[])
     for row in json.loads(read("candidates.json")):
         x = {k:row[k] for k in ("title","kind","topics","source")}
+        if row.get("brief"):
+            x["brief"] = {k:row["brief"][k] for k in ("headline","gist","basis","method","focus") if row["brief"].get(k)}
         if not re.fullmatch(r"https://(?:arxiv\.org/abs/\d{4}\.\d{4,5}|github\.com/[\w.-]+/[\w.-]+|doi\.org/10\.\S+)",x["source"]):
             raise ValueError("unexpected source")
         aid = x["source"].split("/")[-1]
