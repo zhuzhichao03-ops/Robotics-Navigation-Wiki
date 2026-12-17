@@ -1,0 +1,26 @@
+{
+  "id": "Active-Neural-SLAM",
+  "source": "https://arxiv.org/abs/2004.05155",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "采用模块化分层方法，结合解析路径规划器、学习型SLAM模块以及全局和局部策略。",
+      "Our approach leverages the strengths of both classical and learning-based"
+    ],
+    "training": [
+      "通过分层分解和模块化训练，避免端到端策略训练的高样本复杂度。",
+      "Such use of learning within each module retains its benefits,"
+    ],
+    "path": [
+      "使用解析路径规划器进行路径规划。",
+      "Our approach leverages the strengths of both classical and learning-based"
+    ],
+    "limits": [
+      "地图大小无参数依赖，可自适应。",
+      "Since there are no parameters dependent on the map size,"
+    ]
+  },
+  "run": "50025179400"
+}

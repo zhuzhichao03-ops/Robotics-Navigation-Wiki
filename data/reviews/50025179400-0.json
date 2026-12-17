@@ -1,0 +1,34 @@
+{
+  "id": "ANCHOR",
+  "source": "https://arxiv.org/abs/2612.02981",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "端到端VLA策略将高层语义推理与具身相关运动控制耦合，在场景布局或机器人形态变化时性能显著下降；模块化工具调用代理仍依赖基础模型跟踪任务状态、判断视觉定位并派发不可逆物理动作。",
+      "Abstract: End-to-end vision-language-action (VLA) policies entangle high-level semantic reasoning with"
+    ],
+    "input": [
+      "使用2D图像和地图点，经几何适配器提升为3D度量目标；规划器仅输出离散语义符号，并可引用记忆标识。",
+      "Geometric adapters lift 2D images and map points into 3D"
+    ],
+    "output": [
+      "规划器输出参数化的离散符号，所有度量坐标、路径规划和6自由度抓取位姿交由底层模块处理。",
+      "The planner π\\pi outputs only discrete symbols in 𝒜\\mathcal{A} parameterized"
+    ],
+    "path": [
+      "几何适配器将2D图像与地图点提升为3D度量目标，供现成建图、导航、分割和抓取模块使用；可见性约束的全身逆运动学求解器将基座放置与6自由度操作耦合。",
+      "To resolve the standoff mismatch between obstacle-inflated base navigation and"
+    ],
+    "protocol": [
+      "采用提交前验证的执行框架：以类型化语义原语行动，程序化转移规则根据执行结果更新任务清单和不确定性感知空间记忆，多阶段视觉门在运动前筛除错误定位并在运动后审计轨迹。",
+      "Programmatic transition rules update task checklists and uncertainty-aware spatial memory"
+    ],
+    "results": [
+      "零样本运行且无示范时，在匹配骨干网络上相比工具调用代理将R2R-CE导航成功率从48.0%提高到63.0%，并在五个具身适配的OmniGibson家庭任务上将平均部分完成q分数从26.6%提高到67.3%（对比示范训练的2025 BEHAVIOR Challenge获胜者）。",
+      "Operating zero-shot without demonstrations, ANCHOR improves R2R-CE navigation success from"
+    ]
+  },
+  "run": "50025179400"
+}
