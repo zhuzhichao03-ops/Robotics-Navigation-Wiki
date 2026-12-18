@@ -1,0 +1,18 @@
+{
+  "id": "NoMaD",
+  "source": "https://arxiv.org/abs/2310.07896",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "input": [
+      "来自多台地面机器人的数据",
+      "We instantiate our method by using a large-scale Transformer-based policy"
+    ],
+    "training": [
+      "训练单一统一的扩散策略以处理目标导向导航与目标无关探索",
+      "In this paper, we describe how we can train a"
+    ]
+  },
+  "run": "50352691047"
+}

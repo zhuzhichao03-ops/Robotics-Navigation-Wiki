@@ -1,0 +1,18 @@
+{
+  "id": "NeRF",
+  "source": "https://arxiv.org/abs/2003.08934",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "path": [
+      "用全连接（非卷积）深度网络表示场景，输入为连续5D坐标（空间位置(x,y,z)与观察方向(θ,φ)），输出体密度和视角相关的辐射亮度",
+      "Our algorithm represents a scene using a fully-connected (non-convolutional) deep"
+    ],
+    "limits": [
+      "仅需一组已知相机位姿的图像即可优化该表示",
+      "Because volume rendering is naturally differentiable, the only input required"
+    ]
+  },
+  "run": "50352691047"
+}

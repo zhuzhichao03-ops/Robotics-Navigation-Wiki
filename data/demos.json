@@ -86,5 +86,9 @@
   "VoxPoser": {
     "page": "https://voxposer.github.io/",
     "video": "https://www.youtube.com/watch?v=Yvn4eR05A3M"
+  },
+  "arXiv-2612.26008": {
+    "page": "https://laronav.github.io/",
+    "video": "https://laronav.github.io/static/videos/LARO_project_narrated.mp4?v=9"
   }
 }

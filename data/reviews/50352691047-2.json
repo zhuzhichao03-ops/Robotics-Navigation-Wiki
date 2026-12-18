@@ -1,0 +1,26 @@
+{
+  "id": "ORB-SLAM3",
+  "source": "https://arxiv.org/abs/2007.11898",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "output": [
+      "首个支持单目、双目和RGB-D相机及针孔与鱼眼模型的视觉、视觉惯性及多地图SLAM系统",
+      "Abstract: This paper presents ORB-SLAM3, the first system able to"
+    ],
+    "path": [
+      "支持多地图系统，采用改进召回率的场所识别方法；丢失后新建地图，重访已建图区域时无缝合并",
+      "The second main novelty is a multiple map system that"
+    ],
+    "protocol": [
+      "基于特征紧耦合视觉惯性SLAM，全程依赖最大后验估计，包括IMU初始化阶段",
+      "The first main novelty is a feature-based tightly-integrated visual-inertial SLAM"
+    ],
+    "results": [
+      "实时稳健运行于小型和大型、室内和室外环境，精度比已有方法高2至5倍",
+      "The result is a system that operates robustly in real-time,"
+    ]
+  },
+  "run": "50352691047"
+}
