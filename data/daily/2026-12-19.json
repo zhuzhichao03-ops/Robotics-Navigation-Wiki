@@ -1,0 +1,360 @@
+{
+  "date": "2026-12-19",
+  "run": "50338540164",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 150 条",
+    "arXiv RSS cs.CV ✓ · 321 条",
+    "arXiv RSS cs.AI ✓ · 480 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 3 条",
+    "Crossref ICRA ✓ · 38 条",
+    "Crossref IROS ✓ · 36 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 3 条",
+    "GitHub robot-navigation ✓ · 26 条",
+    "GitHub vision-language-navigation ✓ · 8 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2612.27496 正文 ✓",
+    "read · qwen4-max ✓ · 2815 tokens",
+    "MiniMax-M4 ⚠ Incomplete，本次任务跳过该服务",
+    "review · deepseek-flash ✓ · 2625 tokens",
+    "2612.27496 复核 ✓",
+    "草稿 2612.27496 ✓",
+    "2612.28129 正文 ✓",
+    "read · qwen4-max ✓ · 2684 tokens",
+    "review · deepseek-flash ✓ · 2833 tokens",
+    "2612.28129 复核 ✓",
+    "草稿 2612.28129 ✓",
+    "2612.28887 正文 ✓",
+    "read · qwen4-max ✓ · 2347 tokens",
+    "review · deepseek-flash ✓ · 2106 tokens",
+    "2612.28887 复核 ✓",
+    "草稿 2612.28887 ✓",
+    "2612.29172 正文 ✓",
+    "read · qwen4-max ✓ · 2463 tokens",
+    "review · deepseek-flash ✓ · 2576 tokens",
+    "2612.29172 复核 ✓",
+    "草稿 2612.29172 ✓",
+    "2603.16273 正文 ✓",
+    "read · qwen4-max ✓ · 2930 tokens",
+    "review · deepseek-flash ✓ · 2404 tokens",
+    "2603.16273 复核 ✓",
+    "草稿 2603.16273 ✓",
+    "read · qwen4-max ✓ · 3502 tokens",
+    "候选速读 ✓",
+    "read · qwen4-max ✓ · 3815 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "End-to-End Test-Time Training for Object Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.27496",
+      "brief": {
+        "headline": "TTT-E2E 物体导航测试时训练",
+        "gist": "部署到单一未见环境后任务在线连续到来，仅失败时给极少纠正；靠在线DAgger微调加元学习初始化，泛化到后续新任务。",
+        "basis": "正文抽样",
+        "method": "端到端测试时训练框架：一阶元学习优化初始化，门控快权重MLP在线DAgger微调",
+        "focus": "核对纠正信号预算、元学习初始化方式、在线微调开销及对未见后续任务的泛化评测。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "端到端测试时训练框架：一阶元学习优化初始化，门控快权重MLP在线DAgger微调",
+            "evidence": "Inspired by this idea, we formulate an end-to-end test-time",
+            "position": 1215
+          },
+          "input": {
+            "summary": "单一未见环境中在线顺序到达的导航任务流，失败时少量DAgger纠正",
+            "evidence": "We study object navigation from the perspective of continual",
+            "position": 0
+          },
+          "output": {
+            "summary": "策略在任务上滚动出的导航动作轨迹，并更新快权重",
+            "evidence": "At test time, the policy πθ\\pi_{\\theta} rolls out each",
+            "position": 1718
+          },
+          "limits": {
+            "summary": "训练与测试使用相同DAgger规则，更丰富训练期纠正规则留待future work",
+            "evidence": "One limitation of this study is that we apply",
+            "position": 5534
+          }
+        },
+        "review": "核查结论：\n\n- method：证据支持“端到端测试时训练框架”；“一阶元学习优化初始化”“门控快权重MLP”在材料中分别可对应 FOMAML 近似、gated fast-weight MLP。基本成立，但“在线DAgger微调”是测试时过程，不是方法核心定义的唯一表述，建议改为“一阶元学习初始化 + 门控快权重MLP的测试时在线DAgger更新”。\n\n- input：证据支持“单一未见环境、在线顺序任务流、失败时少量DAgger纠正”。基本成立。但材料还明确环境在部署时揭示、任务连续到达；“少量纠正”对应“minimal correction upon failed task”，可保留。\n\n- output：证据支持“策略对每个任务滚动轨迹，并在测试时用稀疏DAgger标签更新快权重”。“并更新快权重”需以收到纠正标签为前提，建议改为“滚动导航轨迹；收到稀疏DAgger纠正后更新快权重”。原文证据只直接覆盖“rolls out each trajectory”，更新快权重来自其他段落。\n\n- limits：证据支持“训练与测试采用相同DAgger规则，更丰富训练期规则留待未来工作”。成立。\n\n不受证据支持的推论：\n\n1. 将 output 写成每次轨迹都会更新快权重；材料只说收到DAgger标签的批次需要反向传播，许多批次可跳过。\n2. 将 method 的“在线DAgger微调”理解为所有测试时都持续微调；实际是失败/纠正触发下的稀疏监督更新。\n3. 将 input 的“失败时少量DAgger纠正”扩展为固定次数、固定比例或人工始终介入；材料未给出。\n4. 将“门控快权重MLP”推广为所有层或整个模型都更新；材料明确只在最后1/4 transformer blocks 加 fast-weight MLP，且测试时只更新这些 MLP。\n5. 将“端到端”理解为精确二阶MAML；材料采用一阶近似。\n6. 将“单一未见环境”推论为跨多个未见环境持续学习；材料是单一未见环境内任务流。\n\n必须人工检查的问题：\n\n1. 确认“输入”是否应补入“部署时环境才揭示”和“任务流在线到达”的完整边界。\n2. 确认“输出”是否必须区分“轨迹滚动”和“仅在有DAgger标签时更新快权重”。\n3. 确认“微调”的触发条件、纠正标签稀疏程度及更新频率是否有正文/算法细节支撑。\n4. 确认方法名称中的“MLP”是否只指 fast-weight MLP，避免与整个策略网络混淆。\n5. 确认“一阶元学习优化初始化”的准确表述是否应写明 FOMAML 式近似。\n6. 确认 limits 是否还需补充“相同DAgger规则仅用于受控比较”这一限定。"
+      }
+    },
+    {
+      "title": "Stop Going Back and Forth: Closed-Loop Global Spatial Memory for Lifelong Object Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.28129",
+      "brief": {
+        "headline": "LoopNav 终身物体导航全局记忆",
+        "gist": "局部记忆碎片、缺全局校正，VLM反复把智能体导回已访问区造成决策振荡；用一致性滤噪、全局俯视图与动作历史稳住规划。",
+        "basis": "正文抽样",
+        "method": "一致性门控记忆整合、全局俯视合成与抗振荡反馈的VLM子目标选择",
+        "focus": "核对决策振荡的量化指标、三类一致性过滤阈值与VLM调用频率、地图更新代价。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "一致性门控记忆整合、全局俯视合成与抗振荡反馈的VLM子目标选择",
+            "evidence": "We develop consistency-gated memory consolidation to filter unreliable observations,",
+            "position": 693
+          },
+          "input": {
+            "summary": "多视角RGB图像与对齐深度、相机位姿，及目标与历史经验",
+            "evidence": "where Itv∈ℝH×W×3I_{t}^{v}\\in\\mathbb{R}^{H\\times W\\times 3} and Dtv∈ℝH×WD_{t}^{v}\\in\\mathbb{R}^{H\\times W} denote the",
+            "position": 1619
+          },
+          "output": {
+            "summary": "推断场景并生成导航决策/子目标，直到找到当前目标",
+            "evidence": "Based on these observations and previously accumulated knowledge, the",
+            "position": 2054
+          },
+          "limits": {
+            "summary": "记忆更新阈值提高使精度升但召回降，存在精度-召回权衡",
+            "evidence": "Raising the memory update threshold τ\\tau from 0.30 to",
+            "position": 6731
+          }
+        },
+        "review": "**method.summary**：基本有据。“一致性门控记忆整合”有原文支持；“全局俯视合成”“抗振荡反馈”属于对原文术语的压缩改写，可保留，但“VLM子目标选择”应确认与该文“候选选择/子目标决策”表述一致。无实质越界。\n\n**input.summary**：有据。多视角RGB、对齐深度、相机位姿均由原文支持；“目标与历史经验”需注意原文还明确包含最近K条高层决策历史，草稿概括可，但若要求字段完整宜补“历史决策”。无需判为无据。\n\n**output.summary**：基本有据。原文支持“基于观测和积累知识推断场景并生成导航决策，直到找到当前目标”。“子目标”可被候选目标选择支持，但草稿把它写成直接输出，需与原文“候选—VLM选择—高层决策”的链条对齐；原文另说明子任务在VLM确认目标且到达落脚视角或步数耗尽时结束，草稿未体现终止条件，属完整性不足而非无证据。\n\n**limits.summary**：有据但表述需精确。原文确实报告阈值从0.30升至0.60时精度升、召回降；进一步升至0.70时召回再降而精度未增、SR下降。因此“存在精度—召回权衡，且更严过滤仅在精度收益抵消证据损失时有利”有据；若仅概括为“阈值提高使精度升但召回降”，会遗漏0.70处精度不再提升的反例，建议改为“在一定范围内”。\n\n**不受证据支持的推论/需修正处**：\n1. 不能从材料推出“阈值越高精度一定越高”；0.70处明确无精度提升。\n2. 不能从草稿式method摘要推出该子系统单独导致整体性能提升；材料只给消融中的关联结果。\n3. 不能把“抗振荡反馈”写成已证明完全消除振荡；原文是稳定选择、针对重复反转，并有消融和开放式问题。\n4. 不能由输入描述推出所有历史经验均被使用且可靠；原文有门控过滤不可靠观测、且每trial前重置记忆。\n5. 不能把“生成子目标直到找到目标”理解为无步数限制；材料给出每子任务50步限制。\n6. 不能由本材料推出实时性/部署成本已解决；原文称单次高层决策平均4.29秒，并把降低VLM推理成本列为未来工作。\n\n**必须人工核查**：\n- 核对method中“VLM子目标选择”是否与原方法术语一致，避免把候选选择误写成直接子目标生成。\n- 核对input是否应明确列入“最近K条高层决策历史”和任务/目标条件。\n- 核对output是否需补充子任务终止条件、候选集合构成及是否输出决策还是子目标。\n- 核对limits中阈值0.30/0.60/0.70对应指标、SR数值及“SR升至73.37%”等是否按原文完整引用，防止片段化误读。\n- 核查所有字段是否混淆“框架能力”“消融证据”“未来工作”。"
+      }
+    },
+    {
+      "title": "Teaching Artificial Intelligence through Physical Robot Path Planning without Prior ROS Knowledge",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.28887",
+      "brief": {
+        "headline": "无ROS门槛的A 路径规划教学",
+        "gist": "AI课上ROS2让学生精力耗在软件集成；改用单一Python接口对接教师维护的ROS2，学生只写A ，体验部分可观测、避障与重规划。",
+        "basis": "正文抽样",
+        "method": "学生用单一Python类实现A*规划器，接入教师维护的ROS 2实体机器人系统",
+        "focus": "核对接口抽象层级、真机实验规模与学生问卷条目及评价方式。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "学生用单一Python类实现A*规划器，接入教师维护的ROS 2实体机器人系统",
+            "evidence": "Students in an undergraduate AI course implement an A∗A^{*}",
+            "position": 1424
+          },
+          "input": {
+            "summary": "PGM栅格地图数组、起点与终点坐标及wall_influence、buffer_factor参数",
+            "evidence": "The file defines a single class, AStarPathfinder, with the",
+            "position": 4587
+          },
+          "output": {
+            "summary": "经简化的平滑路径，返回机器人执行迷宫导航",
+            "evidence": "The run() method is called by the instructor-maintained robot",
+            "position": 5012
+          },
+          "limits": {
+            "summary": "学生不直接接触ROS 2，中间件与底层细节被抽象屏蔽",
+            "evidence": "Students do not interact with ROS 2 directly.",
+            "position": 1784
+          }
+        },
+        "review": "草稿各字段基本有证据支持，但有两处需核查：\n\n**不受证据支持的推论**\n- `limits` 中\"中间件与底层细节被抽象屏蔽\"超出证据：材料仅说\"Students do not interact with ROS 2 directly\"，未说明底层细节被屏蔽；且\"抽象\"仅指学生不直接接触，未涉及传感器/电机等底层。\n- `output` 中\"平滑路径\"有推测成分：材料明确 `run()` 返回 simplified path，平滑是针对考核标准（smooth motion）的要求，并非直接表述输出为平滑路径。\n- `method` 中\"单一Python类\"正确，但\"接入教师维护的ROS 2实体机器人系统\"证据只提到 instructor-maintained ROS 2 system running on a physical robot，基本吻合。\n\n**必须人工检查的问题**\n1. **输入字段**：`wall_influence`、`buffer_factor` 在材料中确为 constructor 的可调参数，但未说明\"PGM栅格地图数组\"的确切类型/来源；prep_map 载入 PGM 转 NumPy 数组，需确认数组字段描述是否准确。\n2. **证据位置**：四个 position 值（1424、4587、5012、1784）无法从提供的文本核对，需对照原文确认引文位置准确。\n3. **output 摘要**：需确认\"机器人执行迷宫导航\"是 run() 的职责还是整体系统职责；材料说 run() 负责依次调用学生方法并返回简化路径，返回后由机器人执行。\n4. **limits 摘要**：需确认是否应表述为\"学生不直接接触ROS 2\"，避免把\"抽象屏蔽底层细节\"当作论文明确结论。\n\n**其他**：`method` 摘要说\"学生用单一Python类实现A*规划器\"，材料中还提到中间项目可应用于组合规划/网格规划等，本活动具体是 A* 应用于机器人导航，基本成立，但可注明是\"课程末尾的机器人活动\"。"
+      }
+    },
+    {
+      "title": "When Maps Are Incomplete: Evaluating Vision-Language-Guided Navigation Against Nav2",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.29172",
+      "brief": {
+        "headline": "缺图导航 VLM方案对比Nav2",
+        "gist": "先验地图漏画家具、墙或堵道时Nav2易受阻；两种VLM架构在Isaac Sim三场景与真实地图oracle路径对照评测。",
+        "basis": "正文抽样",
+        "method": "两种VLM引导混合架构：双VLM分离全局路线与局部子目标；单全局VLM滚动航点规划，均由Nav2执行",
+        "focus": "核对三场景缺图类型、oracle基线定义，以及VLM相对Nav2在何种缺图条件下才占优。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "两种VLM引导混合架构：双VLM分离全局路线与局部子目标；单全局VLM滚动航点规划，均由Nav2执行",
+            "evidence": "Two architectures are developed and compared against a conventional",
+            "position": 2456
+          },
+          "input": {
+            "summary": "不完整先验地图与全局叠加图、RGB场景、LiDAR代价图、运行状态、航点队列与拒绝记忆",
+            "evidence": "Instead of separating global reasoning and local region selection,",
+            "position": 4776
+          },
+          "output": {
+            "summary": "约束JSON动作及图像航点像素序列，转成地图系子目标顺序提交Nav2执行",
+            "evidence": "A deterministic waypoint runner converted these pixels into map-frame",
+            "position": 5182
+          },
+          "limits": {
+            "summary": "性能受航点接地、局部执行与路线承诺稳定性限制，语义引导存在失效模式",
+            "evidence": "The evaluation identifies when VLM-based route reinterpretation improves navigation",
+            "position": 2855
+          }
+        },
+        "review": "以下按草稿字段逐项核查，仅依据所给材料。\n\n**method**\n- 受支持：材料说明开发并比较两种VLM引导架构——双VLM分离全局路线推理与局部子目标区域选择；单全局VLM规划器生成滚动航点计划供Nav2执行。\n- 草稿表述“均由Nav2执行”可支持，但宜限定为定位、代价图与底层执行由Nav2保留；材料未说VLM本身产生的全部决策由Nav2执行。\n- 不受支持的推论：无。若把“滚动航点规划”理解为持续在线重规划频率或闭环形式，材料未给具体频率，不能据此推断。\n\n**input**\n- 受支持：材料明确单全局VLM评估全局叠加图、RGB场景、运行状态、航点队列和拒绝记忆；双VLM每约5 s更新闭环引导。材料也说明使用不完整测试图。\n- 需注意：草稿把“不完整先验地图与全局叠加图”并列，材料称的是不完整测试图及全局叠加图；“完整或准确先验地图不可得”为背景性一般陈述，不是本次实验输入条件的直接证据。\n- 不受支持的推论：不能据此推断所有输入均实时可用、拒绝记忆持久保存或全局叠加图包含全部真值信息；材料反而说明拒绝区域临时存储、不永久修改占据图。\n\n**output**\n- 受支持：单全局VLM返回三种受约束JSON动作；需要重规划时生成图像空间有序航点像素序列；确定性执行器将其转为地图系坐标、检查可行性并顺序提交Nav2。材料另称其提交图像航点像素序列。\n- 需注意：“转成地图系子目标顺序提交Nav2执行”宜改为“转成地图系坐标、检查可行性后顺序提交航点”；材料使用“waypoints”，未明确称它们都是“子目标”。\n- 不受支持的推论：不能推断所有JSON动作都会产生航点；只有重规划时生成航点序列。也不能推断像素到地图坐标的转换必然成功或可行，材料明确包含可行性检查。\n\n**limits**\n- 部分受支持：材料明确评估识别VLM路线重解释何时改善导航，并指出性能受航点接地、局部执行和路线承诺稳定性限制。\n- 不受支持的推论：“语义引导存在失效模式”方向正确，但草稿过于概括；材料举例的是路线识别、重复失败尝试、规划器犹豫及局部—全局协调失败，且强调并非普遍优于Nav2。应避免推断所有失效均由VLM语义错误导致。\n- 需注意：材料显示办公环境中隐藏障碍位于开放空间时，基于代价图的重规划已足够；迷宫和仓库中地图误差导致机器人承诺进入受限通道时，几何重规划较不可靠。因此限制具有环境依赖性和任务条件依赖性。\n- 数值限制：材料提到迷宫双VLM为两次成功，但该段后文被截断；不能据此补全成功率、失败次数或统计显著性。\n\n**必须人工检查的问题**\n1. 核对“单全局VLM滚动航点规划”的重规划触发机制与频率；材料只给出三种动作，未给固定周期。\n2. 核对“子目标”术语是否准确；材料区分子目标区域、航点队列和地图系坐标。\n3. 核对“性能受……限制”是否只限材料列出的三类，还是还有其他失败模式。\n4. 核对拒绝记忆的生命周期、淘汰机制及是否影响跨试验状态。\n5. 核对实验规模与统计表述：材料称每种方法五次重复，但各环境、各方法结果及统计检验未完整给出。\n6. 核对“VLM引导存在失效模式”是否被写成普遍结论；材料明确反对声称VLM方法普遍优于Nav2。"
+      }
+    },
+    {
+      "title": "GenZ-LIO: Generalizable LiDAR-Inertial Odometry Beyond Confined-Open Boundaries",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2603.16273",
+      "brief": {
+        "headline": "GenZ-LIO 通用激光惯性里程计",
+        "gist": "巡检搜救中狭窄与开阔空间交替，点云密度和局部几何剧变，LIO变脆变慢；用尺度自适应体素与混合残差稳住定位。",
+        "basis": "正文抽样",
+        "method": "尺度感知自适应体素化、灵敏度增益调度与ESIKF混合度量状态更新的LIO框架",
+        "focus": "核对窄开阔切换时的体素尺度规则、混合残差权重切换条件与实时计算开销。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "尺度感知自适应体素化、灵敏度增益调度与ESIKF混合度量状态更新的LIO框架",
+            "evidence": "In sum, we make the following five claims: (i)",
+            "position": 671
+          },
+          "input": {
+            "summary": "紧耦合LiDAR与IMU数据，外参预标定、时间偏移已知",
+            "evidence": "The system employs a tightly coupled LiDAR–IMU configuration with",
+            "position": 2340
+          },
+          "output": {
+            "summary": "GNSS拒止或非结构化环境下的里程计定位与地图",
+            "evidence": "For field robotic missions such as inspection, search-and-rescue, and",
+            "position": 0
+          },
+          "limits": {
+            "summary": "混合度量更新须与自适应体素化配合才有效；依赖预标定与同步",
+            "evidence": "These results indicate that the hybrid-metric state update is",
+            "position": 6939
+          }
+        },
+        "review": "**核查结论（仅按所给片段）：草稿基本有依据，但“limits”字段过度解读；另有若干表述需人工核对。**\n\n- **method**：“尺度感知自适应体素化、灵敏度增益调度、ESIKF混合度量状态更新”有原文支持；但“LIO框架”是摘要性概括，片段未完整给出系统总称或全部架构。  \n  **不受充分支持的推论**：把三者表述为完整、已证实的统一框架仍属概括；证据只是“五条主张”开头，后续主张未显示。\n\n- **input**：“紧耦合LiDAR–IMU、外参预标定、时间偏移已知”有直接支持；可补充“刚体安装、IMU为机体坐标系”。  \n  **需人工检查**：时间偏移是“先验标定或同步”得到，草稿写成“已知”可，但不宜暗示始终在线估计或恒为单一来源。\n\n- **output**：“GNSS拒止或非结构化环境下的里程计定位与地图”有直接支持。  \n  **需人工检查**：片段只称LIO可作为自主性的核心组件、提供定位与建图；未支持“所有现场任务均适用”，也未给出具体地图形式、精度或实时性。\n\n- **limits**：原文仅说混合度量更新“与尺度感知自适应体素化结合时最有效”，并报告Handheld-B-02上组合效果更好。草稿写成“须配合才有效”过强；原文是“most effective when combined”，不是必要条件。  \n  **不受证据支持的推论**：  \n  1. “必须配合才有效”；  \n  2. 把“依赖预标定与同步”列作混合度量更新的限制——这是系统输入假设，不是该更新单独的必要条件；  \n  3. 暗示预标定/同步误差的影响已被验证——片段未提供实验。  \n  **必须人工检查**：是否存在仅用混合度量更新的消融结果；其单独有效性、失效条件及对同步误差的敏感性。"
+      }
+    },
+    {
+      "title": "FSD-VLN: Fast-Slow Dual-System Modeling for Aerial Long-Horizon Vision-Language Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2607.08359",
+      "brief": {
+        "headline": "FSD-VLN 无人机长程语言导航",
+        "gist": "无人机长程指令导航中全局语义理解与逐步动作生成错配，轨迹抖动、决策延迟；用慢语义先验与快动作流异步解耦。",
+        "basis": "论文摘要",
+        "method": "输入语言指令与实时视觉；慢分支用预训练视觉语言模型提取稳定语义先验，快分支用扩散Transformer建模跨时序动作；两分支异步运行，输出低延迟飞行指令。",
+        "focus": "核对快慢分支运行频率与同步方式、DiT动作时序建模，以及延迟和轨迹抖动指标。"
+      }
+    },
+    {
+      "title": "SAFARI: Target-Adaptive Search over Functional Regions for Zero-Shot Object Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.18237",
+      "brief": {
+        "headline": "SAFARI 功能区自适应目标搜索",
+        "gist": "走过目标所在区域却因视角不佳漏看小物体，旧方法只朝未探索区前进不回头；按功能分区并回访候选物体补看。",
+        "basis": "论文摘要",
+        "method": "输入观测与目标类别；增量把支持同一功能的邻近物体聚为功能区，VLM做区域-前沿推理，屏蔽目标不太可能出现区域的前沿并选取待复核物体；输出搜索动作。",
+        "focus": "核对功能区聚类准则、前沿屏蔽规则与回访触发条件对漏检恢复的作用。"
+      }
+    },
+    {
+      "title": "FedHVLN: Bridging Heterogeneous Models for Federated Vision-Language Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.28974",
+      "brief": {
+        "headline": "FedHVLN 异构模型联邦视觉语言导航",
+        "gist": "各客户端私有环境训练出的模型宽度不同，直接平均参数行不通；只共享语言侧模块、导航器各自保留，用伪指令搭桥。",
+        "basis": "论文摘要",
+        "method": "输入本地路径与人工指令；四阶段训练指令编码器与变换、联邦Speaker生成伪指令、特征生成器对齐人工特征、伪指令导航；各阶段只上传指定共享模块，推理走人工指令路径。",
+        "focus": "核对R2R已见环境验证集SR64.45/SPL61.69，及跨宽度共享+3.13SR的对照设置。"
+      }
+    },
+    {
+      "title": "ATHENA: A Task-agnostic Harness for Embodied Navigation Agents",
+      "kind": "arXiv",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://arxiv.org/abs/2612.27944",
+      "brief": {
+        "headline": "ATHENA 任务无关具身导航工具壳",
+        "gist": "以往智能体框架靠固定流程或任务专用模块，换任务就失效；只给感知与移动两类工具，由VLM自行决定调用或直接用原语动作。",
+        "basis": "论文摘要",
+        "method": "输入视觉观测与任务描述；VLM自主选择感知/移动工具或直接输出原语动作，无需额外训练；输出导航动作，覆盖四类任务六个基准并部署Unitree G1多房间探索。",
+        "focus": "复核评测配置差异导致的12点成功率波动，及R2R-CE 86.0 SR的工具调用轨迹。"
+      }
+    },
+    {
+      "title": "A Mini Review of ROS-based Mobile Robot Navigation: Architectures, Intelligent Planning and Emerging Applications",
+      "kind": "Crossref Journal",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.58915/ijaris.v2i2.3237",
+      "brief": {
+        "headline": "ROS移动机器人导航迷你综述",
+        "gist": "面向地面移动平台，梳理2020至2026年初ROS导航栈的建图、定位、路径规划、恢复行为与Gazebo仿真验证现状。",
+        "basis": "论文摘要",
+        "method": "输入近年文献；按导航模块及混合规划、强化与深度强化学习策略归类，梳理ROS1/ROS2在工业自动化、仓储与多机器人中的应用；输出综述与通信可靠性、实时性等挑战。",
+        "focus": "核对文献纳入年限、平台范围（排除机械臂与人形）与模块划分口径。"
+      }
+    },
+    {
+      "title": "Automated Guided Mobile Robot Navigation using IR Line Following, RFID Stations, and Ultrasonic Obstacle Detection",
+      "kind": "Crossref Journal",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.14313/jamris-2026-059",
+      "brief": {
+        "headline": "iBOT 红外循线RFID站点送件车",
+        "gist": "低成本办公室送件要可靠定点停靠与避障；用5路红外循线、RFID识别站点、超声遇障停等，键盘与LCD选择投递任务。",
+        "basis": "论文摘要",
+        "method": "输入红外阵列、RFID标签、超声测距与按键指令；差速驱动运动学模型把传感状态映射为左右轮命令；输出循线与停等动作，10条5 30m路线载2kg完成10/10。",
+        "focus": "复现10条5 30m路线、2kg负载下的循线偏差与超声停等恢复用时。"
+      }
+    },
+    {
+      "title": "ARROW: Adaptive Reference-Driven Regulation of Objective Weights for Mobile Robot Navigation",
+      "kind": "Europe PMC",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.20944/preprints202612.1714.v1",
+      "brief": {
+        "headline": "ARROW 局部导航权重在线自适应",
+        "gist": "受限狭窄环境中固定权重的DWA易停滞或振荡，单一权重难通吃各阶段；按期望巡航速度与障碍间距的偏差在线调权。",
+        "basis": "论文摘要",
+        "method": "输入局部障碍与速度状态；以速度、间距两个行为参考的期望-实测偏差在线调节朝向、间距、前进速度权重，分析证明权重有界可行；无需训练、专家规则或全局路径，输出速度指令。",
+        "focus": "核对每配置50次蒙特卡洛与固定权重及已发表自适应DWA的鲁棒性对比。"
+      }
+    }
+  ]
+}
