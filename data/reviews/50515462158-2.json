@@ -1,0 +1,30 @@
+{
+  "id": "DriveDreamer",
+  "source": "https://arxiv.org/abs/2309.09777",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "DriveDreamer采用扩散模型构建复杂环境的综合表征，整体源自真实驾驶场景",
+      "Regarding that modeling the world in intricate driving scenes entails"
+    ],
+    "training": [
+      "采用两阶段训练流程：第一阶段学习结构化交通约束，第二阶段预测未来状态",
+      "Furthermore, we introduce a two-stage training pipeline."
+    ],
+    "protocol": [
+      "在nuScenes基准上实例化，训练数据含700个训练视频和150个验证视频，每个视频约20秒、由六个环视摄像头以12Hz采集",
+      "The training data is sourced from the real-world driving dataset"
+    ],
+    "results": [
+      "DriveDreamer能进行精确可控的视频生成，并生成真实合理的驾驶策略",
+      "We instantiate DriveDreamer on the challenging nuScenes benchmark, and extensive"
+    ],
+    "limits": [
+      "现有相关研究主要聚焦游戏环境或仿真设置，缺乏对真实驾驶场景的表征",
+      "However, a critical limitation in relevant research lies in its"
+    ]
+  },
+  "run": "50515462158"
+}

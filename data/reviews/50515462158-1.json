@@ -1,0 +1,22 @@
+{
+  "id": "DreamerV3",
+  "source": "https://arxiv.org/abs/2301.04104",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "protocol": [
+      "以默认超参数直接应用Dreamer。",
+      "Instead, we apply Dreamer out of the box with its"
+    ],
+    "results": [
+      "单一配置的Dreamer在150多个任务上超越专用方法。",
+      "We present DreamerV3, a general algorithm that outperforms specialized methods"
+    ],
+    "limits": [
+      "在复杂Minecraft领域中广泛调参较为困难。",
+      "Because of the training time in this complex domain, extensive"
+    ]
+  },
+  "run": "50515462158"
+}

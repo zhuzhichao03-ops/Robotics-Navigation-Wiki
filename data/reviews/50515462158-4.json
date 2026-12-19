@@ -1,0 +1,38 @@
+{
+  "id": "arXiv-2612.28129",
+  "source": "https://arxiv.org/abs/2612.28129",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "终身物体导航需在持续环境中连续完成任务并复用经验；现有局部记忆碎片化、缺乏全局协调和行动反馈，易重复访问已探索区域并产生决策振荡",
+      "Abstract: Lifelong object navigation requires embodied agents to solve successive"
+    ],
+    "architecture": [
+      "LoopNav为闭环全局空间记忆框架，包含一致性门控记忆、全局空间地图和闭环决策，将全局空间上下文、近期决策与环境证据整合到统一推理状态",
+      "We propose LoopNav, a closed-loop global spatial memory framework that"
+    ],
+    "input": [
+      "输入包括语义、视觉和空间一致性观测，以及最近K个高层决策构成的动作历史",
+      "We propose LoopNav, a closed-loop global spatial memory framework that"
+    ],
+    "output": [
+      "输出用于目标选择的候选目标及导航目标；候选空间包含记忆候选和探索前沿候选",
+      "We propose LoopNav, a closed-loop global spatial memory framework that"
+    ],
+    "protocol": [
+      "在OGN、OVON和GOAT-Bench基准上评估，并开展75次真实世界试验；当智能体停在目标1.0米内时试验成功",
+      "LoopNav filters noisy observations using semantic, visual, and spatial consistency,"
+    ],
+    "results": [
+      "在三个基准上成功率最高，较最强基线最高高13.5个百分点；决策振荡失败率降至7.8%；真实世界75次试验完成63次",
+      "LoopNav filters noisy observations using semantic, visual, and spatial consistency,"
+    ],
+    "limits": [
+      "未来工作将降低VLM推理成本，并解决轨迹效率、长期空间漂移和更大范围等问题",
+      "LoopNav filters noisy observations using semantic, visual, and spatial consistency,"
+    ]
+  },
+  "run": "50515462158"
+}

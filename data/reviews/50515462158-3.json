@@ -1,0 +1,34 @@
+{
+  "id": "arXiv-2612.27496",
+  "source": "https://arxiv.org/abs/2612.27496",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "研究测试时持续学习下的物体导航：机器人在部署时首次见到的单一环境中运行，并在线依次接收任务",
+      "Abstract: We study object navigation from the perspective of continual"
+    ],
+    "architecture": [
+      "提出端到端测试时训练框架TTT-E2E，在训练时通过模拟任务流元学习策略初始化，以便在测试时学习",
+      "To improve effectively from sparse corrective signals, we formulate an"
+    ],
+    "training": [
+      "训练时通过模拟任务流进行元学习，优化策略初始化，使测试时学习端到端被优化",
+      "To improve effectively from sparse corrective signals, we formulate an"
+    ],
+    "protocol": [
+      "测试时在每个失败任务后仅假设提供极少纠正，并用在线DAgger微调更新快速权重",
+      "To investigate continual learning under such sparse supervision, we assume"
+    ],
+    "results": [
+      "在标准物体导航基准实验中，使用不超过5%动作的纠正标签，显著优于调优的在线微调基线，并与使用更大模型、更多训练数据或额外传感器输入且测试时保持策略权重冻结的先前方法具有竞争力",
+      "Extensive experiments on standard object navigation benchmarks demonstrate the effectiveness"
+    ],
+    "limits": [
+      "训练时和测试时使用相同的DAgger规则；更丰富的训练时DAgger规则留待未来工作",
+      "One limitation of this study is that we apply the"
+    ]
+  },
+  "run": "50515462158"
+}

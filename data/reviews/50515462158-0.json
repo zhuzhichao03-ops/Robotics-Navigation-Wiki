@@ -1,0 +1,14 @@
+{
+  "id": "Diffusion-Policy",
+  "source": "https://arxiv.org/abs/2303.04137",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "protocol": [
+      "将机器人视觉运动策略表示为条件去噪扩散过程来生成行为",
+      "Abstract: This paper introduces Diffusion Policy, a new way of"
+    ]
+  },
+  "run": "50515462158"
+}
