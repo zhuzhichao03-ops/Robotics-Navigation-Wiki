@@ -1,0 +1,26 @@
+{
+  "id": "arXiv-2612.28726",
+  "source": "https://arxiv.org/abs/2612.28726",
+  "scope": "摘要",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "在人群中导航需到达目标、避让行人并遵守空间规则，而到达率只反映第一项",
+      "Abstract: Navigating among people requires reaching goals, avoiding pedestrians, and"
+    ],
+    "architecture": [
+      "RAC-Nav由闭环基准RAC-NavBench与实时安全护栏RAC-Harness组成",
+      "We introduce RAC-Nav (Reach, Avoid, Comply), combining a closed-loop benchmark"
+    ],
+    "input": [
+      "基准涵盖PointGoal与视觉语言导航（VLN）任务",
+      "RAC-NavBench spans 32 indoor, outdoor, and transitional scenes (1,701,012 m$^2$),"
+    ]
+  },
+  "run": "50656217917",
+  "demo": {
+    "page": "https://rac-nav.github.io/",
+    "video": "https://rac-nav.github.io/assets/hero/panorama.mobile.mp4"
+  }
+}

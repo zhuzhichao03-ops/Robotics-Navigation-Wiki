@@ -1,0 +1,34 @@
+{
+  "id": "arXiv-2612.28852",
+  "source": "https://arxiv.org/abs/2612.28852",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "提出TO-MPPI作为现有MPPI方法的灵活扩展，仅增加一个连续决策变量，通过联合采样控制序列与预测时间步，在同一更新内以固定预测步数实现不同时间范围的rollout，并采用变分推断公式为两个变量生成共享重要性权重",
+      "To optimise the time horizon explicitly, we propose Time-Optimal MPPI"
+    ],
+    "input": [
+      "控制序列与预测时间步被联合采样，rollout在固定预测步数下可跨越不同时间范围",
+      "By jointly sampling the control sequence and the prediction timestep,"
+    ],
+    "output": [
+      "输出经优化的控制计划；当优化时间步短于系统控制周期时，执行对齐步骤调整计划以供执行",
+      "When the optimised timestep is shorter than the system's control"
+    ],
+    "path": [
+      "当优化时间步不短于控制周期时，首个计划输入覆盖完整控制周期，执行输入取u0*；当优化时间步短于控制周期时，通过执行对齐步骤调整计划",
+      "When the optimised timestep is shorter than the system's control"
+    ],
+    "protocol": [
+      "在自动驾驶竞速、火箭着陆和移动机器人导航三个案例中评估；执行对齐触发时用序列最小二乘规划求解辅助优化问题，W=Q",
+      "Across three case studies involving autonomous racing, rocket landing and"
+    ],
+    "results": [
+      "时间步采样使标准MPPI平均任务完成时间减少19-52%，使带进展代价的MPPI减少19-44%，计算开销适中；最大相对完成时间降幅出现在火箭着陆，其次为移动机器人导航和自动驾驶竞速",
+      "Across three case studies involving autonomous racing, rocket landing and"
+    ]
+  },
+  "run": "50656217917"
+}

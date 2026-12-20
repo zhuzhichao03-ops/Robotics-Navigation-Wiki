@@ -1,0 +1,18 @@
+{
+  "id": "R3LIVE",
+  "source": "https://arxiv.org/abs/2109.07982",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "architecture": [
+      "R3LIVE由LIO和VIO两个子系统组成，LIO使用LiDAR与惯性传感器构建全局地图的几何结构，VIO利用视觉-惯性数据渲染地图纹理，并通过最小化帧到地图的光度误差直接融合视觉数据。",
+      "R3LIVE is contained of two subsystems, the LiDAR-inertial odometry (LIO)"
+    ],
+    "path": [
+      "系统构建环境的三维RGB彩色点云地图，点包含全局坐标和RGB颜色，并记录位置与颜色的误差协方差及时间戳。",
+      "where the first 3×13\\times 1 sub-vector 𝐩G=[𝐏x,𝐏y,𝐏z]T{{}^{G}}\\mathbf{p}=\\left[\\mathbf{P}_{x},\\mathbf{P}_{y},\\mathbf{P}_{z}\\right]^{T} denotes the point"
+    ]
+  },
+  "run": "50656217917"
+}

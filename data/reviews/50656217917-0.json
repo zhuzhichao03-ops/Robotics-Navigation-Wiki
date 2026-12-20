@@ -1,0 +1,26 @@
+{
+  "id": "R2R",
+  "source": "https://arxiv.org/abs/1711.07280",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "智能体采用带注意力机制的LSTM序列到序列递归神经网络策略",
+      "The agent must execute a sequ We model the agent"
+    ],
+    "path": [
+      "R2R任务要求具身智能体在Matterport3D仿真器中按自然语言指令从起点导航至目标位置",
+      "Future extensions to the simulator will a As illustrated in"
+    ],
+    "protocol": [
+      "评估为单次执行，测试时使用贪心解码",
+      "As the evaluation is single-shot, at test time we use"
+    ],
+    "limits": [
+      "许多现有方法在一定程度上抽象掉视觉感知问题",
+      "However, many existing approaches abstract away the problem of visual"
+    ]
+  },
+  "run": "50656217917"
+}
