@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-20",
+  "run": "50584266979",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 0 条",
+    "arXiv RSS cs.CV ✓ · 0 条",
+    "arXiv RSS cs.AI ✓ · 0 条",
+    "arXiv Atom ✓ · 150 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 3 条",
+    "Crossref ICRA ✓ · 38 条",
+    "Crossref IROS ✓ · 36 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 4 条",
+    "GitHub robot-navigation ✓ · 30 条",
+    "GitHub vision-language-navigation ✓ · 10 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2612.28852 正文 ✓",
+    "read · qwen4-max ✓ · 2660 tokens",
+    "review · MiniMax-M4 ✓ · 6358 tokens",
+    "2612.28852 复核 ✓",
+    "草稿 2612.28852 ✓",
+    "2612.28726 正文 ⚠ 404",
+    "read · qwen4-max ✓ · 1036 tokens",
+    "MiniMax-M4 ⚠ Incomplete，本次任务跳过该服务",
+    "review · deepseek-flash ✓ · 1078 tokens",
+    "2612.28726 复核 ✓",
+    "草稿 2612.28726 ✓",
+    "2612.28101 正文 ✓",
+    "read · qwen4-max ✓ · 2960 tokens",
+    "review · deepseek-flash ✓ · 3690 tokens",
+    "2612.28101 复核 ✓",
+    "草稿 2612.28101 ✓",
+    "read · qwen4-max ✓ · 2804 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "Timestep Sampling: A Framework for Adding Explicit Time Optimisation to MPPI in Robot Motion Planning",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.28852",
+      "brief": {
+        "headline": "TO-MPPI 显式时间最优运动规划",
+        "gist": "赛车、火箭着陆等任务要尽快完成，原MPPI只能靠固定时域奖励间接催快；改为把预测步长也当决策变量联合采样，显式优化耗时。",
+        "basis": "正文抽样",
+        "method": "在MPPI中增设时间步为决策变量，联合采样控制序列与时间步，用变分推断共享权重联合更新",
+        "focus": "复现三个案例中步长采样分布、共享权重推导与执行对齐的具体实现。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "在MPPI中增设时间步为决策变量，联合采样控制序列与时间步，用变分推断共享权重联合更新",
+            "evidence": "By jointly sampling the control sequence UU and a",
+            "position": 2152
+          },
+          "input": {
+            "summary": "初始状态、名义控制序列与时间步的高斯先验采样，及含约束惩罚的代价",
+            "evidence": "To estimate the expectations in (11), KK raw samples",
+            "position": 3296
+          },
+          "output": {
+            "summary": "优化后的控制序列与时间步（即时域），并执行首个控制输入",
+            "evidence": "Equal or longer timestep (Δ​t∗≥Δ​ts\\Delta t^{*}\\geq\\Delta t_{s}) The first",
+            "position": 3860
+          },
+          "limits": {
+            "summary": "预测步数固定；单步求解时间增加约7–9%；时间步过小时需额外对齐优化",
+            "evidence": "The corresponding increases in mean solve time per control",
+            "position": 5805
+          }
+        },
+        "review": "### 字段核查\n\n- **method：基本支持。** 材料明确说明：固定预测步数 \\(N\\)，为每条 rollout 增加一个**统一标量时间步** \\(\\Delta t\\)，与控制序列 \\(U\\) 联合采样，并通过共同重要性权重进行变分更新。需避免误解为每个预测步都有独立时间步。\n- **input：部分支持，表述有歧义。** \\(x_0\\) 是 rollout 的初始状态；材料仅称 \\(U\\) 和 \\(\\Delta t\\) 从以当前名义均值 \\(\\mu_U,\\mu_{\\Delta t}\\) 为中心的高斯先验采样，不能表述成“初始状态也被高斯采样”。采样后两者还会被钳制到各自可行域。代价包含运行/终端代价、时间惩罚及状态、输入、终端约束惩罚。\n- **output：部分支持。** 联合更新得到控制序列和 \\(\\Delta t\\)，对应时域 \\(T=N\\Delta t\\)。但只有当 \\(\\Delta t^*\\ge \\Delta t_s\\) 时明确执行 \\(u_{\\mathrm{exec}}=u_0^*\\)；若 \\(\\Delta t^*<\\Delta t_s\\)，还需求解式(15)的执行对齐问题，不能笼统写成始终执行首个输入。\n- **limits：部分支持。** “固定 \\(N\\)”有依据。7.1%和8.6%的求解时间增幅仅对应火箭着陆实验中的两组比较，不能概括为所有场景均增加“约7–9%”。对齐优化确在 \\(\\Delta t^*<\\Delta t_s\\) 时需要；约12 m区域、9%控制步及每次少于5 ms均是火箭实验的特定结果。\n\n### 不受证据支持或过度概括的推论\n\n1. 初始状态 \\(x_0\\) 来自高斯先验采样。\n2. 每个预测步具有独立时间步；实际材料是每条 rollout 使用统一 \\(\\Delta t\\)。\n3. 任何情况下都直接执行首个控制输入。\n4. “优化后”意味着获得全局时间最优解；材料未证明全局最优性。\n5. 7–9%计算开销是TO-MPPI的普遍增幅。\n6. 9%的对齐频率或小于5 ms的额外耗时适用于所有任务。\n\n### 必须人工检查\n\n- 原文式(8)、(11)及完整更新式：确认先验协方差、权重和更新后输出究竟是均值、分布还是其他量。\n- 式(15)及 \\(\\Delta t_s\\) 的定义：确认短时间步时执行控制的具体对齐方式。\n- 表II及实验设置：确认7.1%/8.6%的硬件、样本数、预测步数和统计范围。\n- 约束惩罚和可行域的完整定义，尤其是时间步上下界及钳制策略。\n- “固定预测步数”是否贯穿所有实验，以及“仅增加一个连续变量”是否严格指每条 rollout 的一个标量 \\(\\Delta t\\)。"
+      }
+    },
+    {
+      "title": "RAC-Nav: Benchmarking and Improving Social Robot Navigation in Dynamic Human Environments",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.28726",
+      "brief": {
+        "headline": "RAC-Nav 动态人群社交导航基准",
+        "gist": "在人群中导航只看到达率会掩盖碰撞与违规 中等人流下大模型到达率高，但无机器人主动接触的安全到达骤降，故引入到达-避让-合规三维评测。",
+        "basis": "仅摘要",
+        "method": "RAC-Nav：闭环基准RAC-NavBench加实时安全护栏RAC-Harness，异步缓冲与预测守卫免重训",
+        "focus": "核对SafeSR判定口径、中等人流下78.1 到达与21.1 安全到达的配对子集统计。"
+      },
+      "ai": {
+        "scope": "仅摘要",
+        "fields": {
+          "method": {
+            "summary": "RAC-Nav：闭环基准RAC-NavBench加实时安全护栏RAC-Harness，异步缓冲与预测守卫免重训",
+            "evidence": "We introduce RAC-Nav (Reach, Avoid, Comply), combining a closed-loop",
+            "position": 140
+          },
+          "input": {
+            "summary": "32类室内外场景、269条路线与1614个PointGoal及VLN任务，三级人群密度",
+            "evidence": "RAC-NavBench spans 32 indoor, outdoor, and transitional scenes (1,701,012",
+            "position": 281
+          },
+          "output": {
+            "summary": "实时安全导航与评测指标，SafeSR提升5.2倍至32.8%，RAC-SR@80达25%",
+            "evidence": "Accordingly, RAC-Harness pairs asynchronous buffering with this guard without",
+            "position": 1271
+          },
+          "limits": {
+            "summary": "阻塞式实时推理使SafeSR由17.2%降至6.3%；委托控制降低安全到达",
+            "evidence": "(III) Under blocking execution, pooled GPT-6.2 Astra SafeSR falls",
+            "position": 1132
+          }
+        },
+        "review": "**方法字段**：摘要称 RAC-Nav 组合闭环基准与实时安全护栏，还有“异步缓冲与预测守卫免重训”。证据片段在 position 140 处截断于“combining a closed-loop”，未直接出现“免重训”；“without retraining”出现在结果段。该推断需人工确认。\n\n**输入字段**：32 类室内外场景、269 条路线、1614 个 PointGoal 及 VLN 任务，与正文一致；证据片段提到“三档嵌套人群密度”，但未显示具体“三级”分级细节。建议人工核对“三级”和场景类别定义。\n\n**输出字段**：“SafeSR 提升 5.2 倍至 32.8%”与正文“real time”结果一致；但“RAC-SR@80 达 25%”应明确为**实时场景**，因为正文同时给出 paused 场景数据。建议人工核对指标口径。\n\n**限制字段**：阻塞式实时推理使 SafeSR 从 17.2% 降至 6.3%，与正文第 III 条一致；“委托控制降低安全到达”与正文“ lowers PointGoal SafeSR across all four models”一致，但仅限点目标，不宜泛化为所有任务。建议人工核查“委托控制”的完整定义和适用范围。\n\n**必须人工检查的问题**：1）“免重训”是否有明确证据；2）人群密度是否准确为三级及分组方式；3）RAC-SR@80 是否必须标注实时；4）委托控制结论是否仅适用于 PointGoal。"
+      }
+    },
+    {
+      "title": "The Bend Is in the Data: LiDAR Beam Elevation Errors in Six Public Datasets, Estimated from Gravity",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.28101",
+      "brief": {
+        "headline": "重力估偏 六数据集LiDAR俯仰标定",
+        "gist": "同一协议跑五种开源里程计，多数数据集轨迹都相对重力弯曲、倾斜随距离线性增长，符号随雷达而非方法，疑为每台设备束俯仰常量偏差。",
+        "basis": "正文抽样",
+        "method": "以加速度计重力为基准测轨迹倾斜，估计抵消弯曲的统一光束俯仰角偏移",
+        "focus": "核对0.075 0.24 偏移估计、0.02 一致性结论及某方法在两台设备上例外。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "以加速度计重力为基准测轨迹倾斜，估计抵消弯曲的统一光束俯仰角偏移",
+            "evidence": "Our procedure finds the correction without a reference trajectory,",
+            "position": 1729
+          },
+          "input": {
+            "summary": "公开数据集点云、录制中的加速度计/IMU数据及里程计估计轨迹",
+            "evidence": "In each block jj, the specific force 𝐟\\mathbf{f} of",
+            "position": 1979
+          },
+          "output": {
+            "summary": "六个数据集七台LiDAR各自的俯仰角修正值及对里程计精度的影响",
+            "evidence": "corrections for seven LiDAR units of six datasets, and",
+            "position": 1342
+          },
+          "limits": {
+            "summary": "每台仅单一角度；序列间弯曲变化，部分设备未修正，VBR出现过校正",
+            "evidence": "It reduces the bend on the seven units of",
+            "position": 7388
+          }
+        },
+        "review": "# 草稿字段核查\n\n**method / summary**\n“以加速度计重力为基准测轨迹倾斜，估计抵消弯曲的统一光束俯仰角偏移”\n- 基本受支持：“特定力减去运动学加速度”“无需参考轨迹”“由加速度计求得修正”（原文：“Our procedure finds the correction without a reference trajectory”“from the recording’s accelerometer”）。\n- 轻微过度概括：文中同时承认，修正值实际是**通过里程计方法行为**估计出来的（“estimated from the behavior of odometry methods, not measured on the sensors”），并非纯粹的物理标定。草稿写成“测量”会掩盖这一点。建议补一句“修正非传感器实测”。\n\n**method / evidence**\n“Our procedure finds the correction without a reference trajectory”（position 1729）\n- 属于证据摘录，但没有标出该条证据的**出处**（哪一章节、表或段），无法核对位置 1729 的原文是否与摘要所在段落一致。\n- 该句只支持“无参考轨迹”这一点，不支持“以重力为基准”的表述；后者需要引用“specific force…kinematic acceleration…removed”那段。\n\n**input / summary**\n“公开数据集点云、录制中的加速度计/IMU数据及里程计估计轨迹”\n- 点云、IMU、估计轨迹均有依据（KITTI 原始记录的 100 Hz IMU；“estimate’s attitude”“second derivative of its positions”）。\n- 漏掉了**参考轨迹**：APE 计算需要与“reference”作 SE(3) 对齐，且牛津某序列与“reference attitude”对比。摘要应注明“（部分序列含参考轨迹）”。\n- “里程计估计轨迹”仅在方法内部使用，输入核心仍是点云＋加速度计，建议调整顺序避免误导。\n\n**input / evidence**\n“In each block jj, the specific force 𝐟 of”（position 1979）\n- 片段残缺（原文为 `\\mathbf{f}\\mathbf{f}` 排版错误），且**只讲 specific force，未提 IMU 的其他量**（陀螺仪、点时间戳）。作为“输入”的证据不完整。\n- 位置 1979 是否属于输入章节无法核实。\n\n**output / summary**\n“六个数据集七台LiDAR各自的俯仰角修正值及对里程计精度的影响”\n- “六个数据集、七台 LiDAR”有直接依据（“corrections for seven LiDAR units of six datasets”）。\n- “对里程计精度的影响”有部分依据：报告了 APE、水平与垂直误差、Bend。但结果**方向不一致**（例如 MCD ATV 上水平 APE 上升 1–19%，z 误差下降 2–18 倍）。把“对精度的影响”写成结论性输出而不提示“有正有负”，可能过强。建议改为“对各方法弯曲度与 APE/垂直误差的影响（方向依序列而异）”。\n- 另有一台 KITTI 传感器作为独立验证给出 +0.202°，摘要未包含，是否算入“七台”需人工对照表 3 与表 1。\n\n**output / evidence**\n“corrections for seven LiDAR units of six datasets, and”（position 1342）\n- 证据片段截断，未含“their effect on every method on held-out sequences”。\n- 该条只支持修正值本身，不改动上述“影响方向不一”的判断。\n\n**limits / summary**\n“每台仅单一角度；序列间弯曲变化，部分设备未修正，VBR出现过校正”\n- 三条均有依据：“single angle per unit”“varies between sequences”“other units are not corrected”“VBR backpack overshoots on its test sequences”。\n- 遗漏了关键的**方法共同偏置**局限：五种方法共享局部地图/配准范式，共同偏差会同时移动所有该方法的零点，只能松散约束（“bounds such a bias only loosely”）；以及 Oxford Spires 的零点随**地图表示**变化。\n- “部分设备未修正”建议具体化（哪些设备、为何不修正），现表述略模糊。\n\n**limits / evidence**\n“It reduces the bend on the seven units of”（position 7388）\n- 证据只支持“减少弯曲”，**不支持“序列间弯曲变化、部分设备未修正、VBR过校正”**。该条被用来支撑整个 limits 字段，证据与结论不匹配，需改引 Limitations 段全文。\n\n**标题/证据位置**\n- position 1729 与 1979 被引用，但另几条证据没有位置编号；草稿引用格式不一致。\n- 多条摘录截断成从句，无法核对是否被断章取义。\n\n**未见证据支持的推论**\n1. “修正以重力为物理基准测得”——原文自述是行为估计。\n2. 把“对精度的影响”暗示为正向改进——结果有正有负。\n3. limits 的三项结论中，“序列间变化”“部分未修正”“VBR 过校正”在当前 limits 证据句里找不到对应文本。\n4. 未提及“共同方法偏置”这一文章自认的主要局限。\n\n# 必须人工检查的问题\n\n1. 逐一核对每个 position（1729、1979、1342、7388）对应的原文段落与引用完整性；确认摘录是否跨越了不同章节。\n2. 核对表 1 与表 3：到底是七台 LiDAR、六个数据集，还是加上 KITTI 共八台；“部分设备未修正”具体是哪几台。\n3. 确认 held-out 序列是否包含参考轨迹（用于 APE），以及共使用多少条参考序列。\n4. 检查“影响”的正负分布：哪些单元/方法/序列上精度变差（MCD ATV ntu_day_10 等），是否需要在 output 中逐项列出。\n5. 核实 Oxford Spires 零点随地图表示变化、christ-church-03 与其他序列方向相反等异常是否影响“单一角度”结论。\n6. 确认共同偏置上限（Odyssey +0.079±0.036、修正值改由 +0.119±0.008 替代 +0.101）是否应写入 limits。\n7. 检查“VBR 过校正”的具体数值和序列范围，避免泛化到全部 VBR 单元。\n8. 确认五方法共同范式的描述是否准确（局部地图配准），有无方法不属于该范式而被误纳入。"
+      }
+    },
+    {
+      "title": "Jinze-Tao/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It",
+      "kind": "GitHub",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://github.com/Jinze-Tao/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It",
+      "brief": {
+        "headline": "H2E 任务级经验蒸馏具身导航",
+        "gist": "项目探讨VLA能否从调用它的上层智能体那里学到任务级经验，用于具身导航，并放出官方代码、模型权重与交互演示。",
+        "basis": "项目简介",
+        "method": "据标题与说明 面向具身导航，把上层调用方的任务级经验蒸馏给VLA；输入输出与蒸馏机制未在给定资料中披露。",
+        "focus": "核对仓库代码、权重与演示是否可用，以及教师经验与蒸馏目标的具体定义。"
+      }
+    },
+    {
+      "title": "Fanwu-long/roboworld-worldnav",
+      "kind": "GitHub",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://github.com/Fanwu-long/roboworld-worldnav",
+      "brief": {
+        "headline": "WorldNav 机体系SE 2 导航方案",
+        "gist": "面向NeurIPS 2026 RoboWorld赛道1的具身导航项目，采用机体系SE 2 动作表示与按场景分组的首帧视觉 长度回归，并配规格门控评测。",
+        "basis": "项目简介",
+        "method": "输入首帧视觉观测；按场景分组做视觉 长度回归，输出SE 2 机体坐标下的导航决策；评测走spec-gated流程，在CodaBench提交，覆盖15,306个片段。",
+        "focus": "核对45.220分的评测配置、场景分组划分方式与规格门控的通过条件。"
+      }
+    }
+  ]
+}
