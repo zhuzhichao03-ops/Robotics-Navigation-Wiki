@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-22",
+  "run": "50886025117",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 129 条",
+    "arXiv RSS cs.CV ✓ · 304 条",
+    "arXiv RSS cs.AI ✓ · 399 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 3 条",
+    "Crossref ICRA ✓ · 40 条",
+    "Crossref IROS ✓ · 37 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 4 条",
+    "GitHub robot-navigation ✓ · 30 条",
+    "GitHub vision-language-navigation ✓ · 15 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "read · qwen4-max ✓ · 1381 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "Robotics-STAR-Lab/ApexNav",
+      "kind": "GitHub",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://github.com/Robotics-STAR-Lab/ApexNav",
+      "brief": {
+        "headline": "ApexNav 零样本目标导航",
+        "gist": "机器人在陌生室内找未训练过的物体，常探索低效、目标误判而失败；该框架主打可靠且高效的零样本物体导航。",
+        "basis": "项目简介",
+        "method": "仅有标题 面向零样本物体导航的通用框架，强调可靠性与效率；具体输入、核心机制与输出形式未在标题中说明。",
+        "focus": "核对零样本类别设定、可靠性与效率指标定义，以及RA-L 25与ICRA 26两版差异。"
+      }
+    },
+    {
+      "title": "Kaibooo/SAFARI",
+      "kind": "GitHub",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://github.com/Kaibooo/SAFARI",
+      "brief": {
+        "headline": "SAFARI 功能区自适应搜索导航",
+        "gist": "找未见物体时全屋盲目探索代价高；按目标自适应锁定相关功能区域（如找杯子先去厨房）再搜索。",
+        "basis": "项目简介",
+        "method": "标题示 以目标为条件、在功能区域上做自适应搜索的零样本物体导航方法；观测输入、区域表征与动作输出细节未披露。",
+        "focus": "核对功能区域如何定义与获取、目标自适应搜索策略，及与常规探索基线的对比。"
+      }
+    },
+    {
+      "title": "Admire-ljb/VoLN-UAV",
+      "kind": "GitHub",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://github.com/Admire-ljb/VoLN-UAV",
+      "brief": {
+        "headline": "VoLN 无人机视觉长程语言导航",
+        "gist": "无人机仅凭视觉执行长时程语言指令易迷失；提出范式、基准与多模态大模型智能体，并在仿真与实机飞行中检验。",
+        "basis": "项目简介",
+        "method": "输入视觉观测与语言指令，VoLN-MLLM把VLN任务与多模态LLM衔接；配套7210回合基准，覆盖AirSim仿真与真实飞行，用于产生导航决策。",
+        "focus": "核对7210回合的长程指令与划分、纯视觉设定、AirSim到实机迁移及评测指标。"
+      }
+    }
+  ]
+}
