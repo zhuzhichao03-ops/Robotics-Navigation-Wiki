@@ -1,0 +1,14 @@
+{
+  "id": "PONI",
+  "source": "https://arxiv.org/abs/2201.10029",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "path": [
+      "通过监督学习在被动语义地图数据集上训练势函数网络，并集成到模块化框架中执行ObjectGoal导航",
+      "We train the potential function network using supervised learning on"
+    ]
+  },
+  "run": "50899357199"
+}

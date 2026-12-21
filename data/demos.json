@@ -90,5 +90,9 @@
   "arXiv-2612.26008": {
     "page": "https://laronav.github.io/",
     "video": "https://laronav.github.io/static/videos/LARO_project_narrated.mp4?v=9"
+  },
+  "arXiv-2612.28726": {
+    "page": "https://rac-nav.github.io/",
+    "video": "https://rac-nav.github.io/assets/hero/panorama.mobile.mp4"
   }
 }

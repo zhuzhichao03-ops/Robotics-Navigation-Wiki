@@ -1,0 +1,38 @@
+{
+  "id": "arXiv-2612.30215",
+  "source": "https://arxiv.org/abs/2612.30215",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "专用视觉语言导航系统使用固定、任务特定的交互循环，限制其对复杂长时程导航和通用任务的适应性；前沿视觉语言模型在长时探索中会失去方位感或误把视觉相似候选当目标而提前停止",
+      "However, many specialized vision-and-language navigation (VLN) systems use fixed, task-specific"
+    ],
+    "architecture": [
+      "将通用编码智能体扩展为WorldWalker-Harness（WWH），增加导航能力以支持与物理和数字世界交互",
+      "We build WorldWalker-Harness (WWH) by extending a general coding agent"
+    ],
+    "input": [
+      "使用交错图文导航轨迹和通用智能体数据进行训练",
+      "We use supervised fine-tuning (SFT) on interleaved image-text navigation trajectories"
+    ],
+    "training": [
+      "先对交错图文导航轨迹和通用智能体数据做监督微调（SFT），再在仿真中做大规模闭环强化学习（RL）",
+      "We use supervised fine-tuning (SFT) on interleaved image-text navigation trajectories"
+    ],
+    "protocol": [
+      "使用GSPO作为核心RL算法，对长度归一化序列似然比进行裁剪以稳定MoE模型RL训练",
+      "GSPO uses the group-relative advantages of Group Relative Policy Optimization"
+    ],
+    "results": [
+      "WorldWalker-122B在四个导航基准上平均成功率为83.4%，高于其Qwen3.5-122B-A10B基线的42.7%并超过GPT-6 Astra的79.2%；WorldWalker-35B经OPD和闭环RL后平均成功率为81.7%",
+      "Across four navigation benchmarks, WorldWalker-122B achieves an average success rate"
+    ],
+    "limits": [
+      "成功奖励与路径效率之间存在权衡：仅成功奖励时成功率提升而SPL基本不变；加入路径效率奖励后SPL提升更快更大，但成功率先升后降并接近SFT起点",
+      "With success-only rewards, SR improves during training while SPL remains"
+    ]
+  },
+  "run": "50899357199"
+}

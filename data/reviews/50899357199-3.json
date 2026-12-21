@@ -1,0 +1,34 @@
+{
+  "id": "arXiv-2612.30218",
+  "source": "https://arxiv.org/abs/2612.30218",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "通用具身导航要求机器人理解任意形式的请求并到达任意环境中的正确位置",
+      "Abstract: General embodied navigation requires a robot to understand requests"
+    ],
+    "architecture": [
+      "结合现成视觉语言模型与现成视觉语言导航模型，并以演化关联记忆（EAM）和智能体导航框架为核心",
+      "We present Etak, which combines an off-the-shelf vision-language model (VLM)"
+    ],
+    "input": [
+      "任务请求以任意形式表达",
+      "Abstract: General embodied navigation requires a robot to understand requests"
+    ],
+    "output": [
+      "到达正确位置",
+      "Abstract: General embodied navigation requires a robot to understand requests"
+    ],
+    "protocol": [
+      "VLM监督整个任务而VLN模型执行局部目标，并通过多级验证在执行中捕获和纠正错误",
+      "An agentic navigation harness lets the VLM supervise the whole"
+    ],
+    "results": [
+      "在HM3D-OVON、A-EQA、MMI-Nav三个基准的每个指标上均优于所有基线；相对最强基线的成功率绝对提升分别为25.0%、LLM-Match提升24.2%、MMI-Nav成功率提升29.4%至39.1%",
+      "Despite requiring no training, Etak outperforms all baselines on every"
+    ]
+  },
+  "run": "50899357199"
+}

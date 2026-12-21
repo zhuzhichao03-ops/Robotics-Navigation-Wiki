@@ -1,0 +1,30 @@
+{
+  "id": "OpenXNav",
+  "source": "https://github.com/wuyi2121/OpenXNav",
+  "scope": "项目说明",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "面向开放世界通用具身导航的系统",
+      "OpenXNav is a generalist embodied navigation system in the open"
+    ],
+    "architecture": [
+      "UrbanAgent统一集成视觉语言模型、数字地图工具与实时导航",
+      "- **Core Approach:** Integrating vision-language models, digital map tools, and"
+    ],
+    "input": [
+      "人在环交互可接受开放词汇理解与灵活多模态指令",
+      "OpenXNav is a generalist embodied navigation system in the open"
+    ],
+    "output": [
+      "支持对象搜索、指令跟随、目标跟踪、社交导航、POI导航、城市导航等任务",
+      "- **Unified Navigation:** Unify object search, instruction following, target tracking,"
+    ],
+    "limits": [
+      "源码和部署尚未发布",
+      "- [ ] Release source code and deployment."
+    ]
+  },
+  "run": "50899357199"
+}
