@@ -1,0 +1,38 @@
+{
+  "id": "arXiv-2612.32457",
+  "source": "https://arxiv.org/abs/2612.32457",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "现有视觉SLAM在真实驾驶场景中存在显著累积漂移。",
+      "However, existing visual SLAM frameworks suffer from substantial cumulative drift"
+    ],
+    "architecture": [
+      "VI-SLAM利用分布式智能路侧基础设施的全局参考校正车辆局部地图误差，并采用弹性点云配准和轻量因子图优化重建全局一致地图；基础设施覆盖不足时使用聚合历史行程校正地图的云层提供备份参考。",
+      "To address gaps in infrastructure coverage, VI-SLAM incorporates a cloud"
+    ],
+    "input": [
+      "使用消费级相机及路侧基础设施节点提供的场景测量。",
+      "Extensive evaluations show that VI-SLAM achieves decimeter-level localization and mapping"
+    ],
+    "path": [
+      "先以基础设施测量为全局参考，独立优化局部地图不同部分进行配准，再用因子图优化轨迹并重建一致全局地图。",
+      "A lightweight factor graph optimization further corrects the vehicle trajectory"
+    ],
+    "protocol": [
+      "在真实基础设施测试床和三辆车辆平台上实现，数据集覆盖17.6公里驾驶轨迹、44个基础设施节点和五种道路场景。",
+      "We implement VI-SLAM on real-world infrastructure testbeds and three vehicle"
+    ],
+    "results": [
+      "使用消费级相机在多种场景下达到分米级定位与建图精度，基础设施不可用时云层保持可比精度。",
+      "Extensive evaluations show that VI-SLAM achieves decimeter-level localization and mapping"
+    ],
+    "limits": [
+      "基础设施覆盖存在缺口，需要云层备份参考。",
+      "To address gaps in infrastructure coverage, VI-SLAM incorporates a cloud"
+    ]
+  },
+  "run": "51148463623"
+}
