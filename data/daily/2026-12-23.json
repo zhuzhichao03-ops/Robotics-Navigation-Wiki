@@ -1,0 +1,357 @@
+{
+  "date": "2026-12-23",
+  "run": "51125901522",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 286 条",
+    "arXiv RSS cs.CV ✓ · 689 条",
+    "arXiv RSS cs.AI ✓ · 910 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 3 条",
+    "Crossref ICRA ✓ · 40 条",
+    "Crossref IROS ✓ · 37 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 4 条",
+    "GitHub robot-navigation ✓ · 30 条",
+    "GitHub vision-language-navigation ✓ · 16 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2610.12368 正文 ✓",
+    "read · qwen4-max ✓ · 2275 tokens",
+    "MiniMax-M4 ⚠ Incomplete，本次任务跳过该服务",
+    "review · deepseek-flash ✓ · 2372 tokens",
+    "2610.12368 复核 ✓",
+    "草稿 2610.12368 ✓",
+    "2612.32457 正文 ✓",
+    "read · qwen4-max ✓ · 2738 tokens",
+    "review · deepseek-flash ✓ · 2815 tokens",
+    "2612.32457 复核 ✓",
+    "草稿 2612.32457 ✓",
+    "2612.34800 正文 ✓",
+    "read · qwen4-max ✓ · 2713 tokens",
+    "review · deepseek-flash ✓ · 2706 tokens",
+    "2612.34800 复核 ✓",
+    "草稿 2612.34800 ✓",
+    "2612.34907 正文 ✓",
+    "read · qwen4-max ✓ · 2922 tokens",
+    "review · deepseek-flash ✓ · 2949 tokens",
+    "2612.34907 复核 ✓",
+    "草稿 2612.34907 ✓",
+    "2612.11564 正文 ✓",
+    "read · qwen4-max ✓ · 2356 tokens",
+    "review · deepseek-flash ✓ · 2930 tokens",
+    "2612.11564 复核 ✓",
+    "草稿 2612.11564 ✓",
+    "read · qwen4-max ✓ · 3683 tokens",
+    "候选速读 ✓",
+    "read · qwen4-max ✓ · 3577 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "LiteNWM: Efficient Latent World Models for Onboard Visual Navigation in the Wild",
+      "kind": "arXiv",
+      "topics": [
+        "预测式导航",
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2610.12368",
+      "brief": {
+        "headline": "LiteNWM 机载视觉导航轨迹筛选",
+        "gist": "生成式世界模型逐条视觉推演候选轨迹太慢；共享视觉编码、在潜空间并行预测多候选未来并打分选轨，可机载运行。",
+        "basis": "正文抽样",
+        "method": "共享视觉编码的隐空间世界模型联合预测多候选多时域未来，学习打分器选轨迹",
+        "focus": "核对17.56 误差下降与128倍加速的基线、硬件、候选数设置及免重训跨提议器迁移。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "共享视觉编码的隐空间世界模型联合预测多候选多时域未来，学习打分器选轨迹",
+            "evidence": "We present LiteNWM, a latent navigation world model that",
+            "position": 263
+          },
+          "input": {
+            "summary": "持续刷新的视觉历史与提议的候选轨迹，预测H1–H4隐表示",
+            "evidence": "LiteNWM continuously refreshes the visual history and predicts the",
+            "position": 4624
+          },
+          "output": {
+            "summary": "打分选出的最优轨迹，执行短片段后重规划",
+            "evidence": "At each control cycle, LiteNWM observes, proposes, predicts, selects,",
+            "position": 2240
+          },
+          "limits": {
+            "summary": "仅离线端点一致性评估，不代表闭环导航成功率",
+            "evidence": "It measures offline endpoint agreement rather than closed-loop navigation",
+            "position": 3245
+          }
+        },
+        "review": "核查结果：\n\n**各字段结论**\n\n| 字段 | 支持情况 | 说明 |\n|---|---|---|\n| method | 支持 | “latent navigation world model … shares visual encoding across candidates and jointly predicts … multiple horizons … a learned scorer … to select trajectories” 可支撑摘要。 |\n| input | **部分支持** | “continuously refreshes the visual history”与“action-conditioned”可支撑刷新与候选轨迹；但“提议的候选轨迹”须人工核查原文是否明确为外部 proposer 生成（文中确有 candidate proposals）。 |\n| output | 支持 | “observes, proposes, predicts, selects, executes a short segment … and replans” 可支撑执行短片段并重规划；“最优”属措辞问题，建议改为“选中的轨迹”以对齐证据。 |\n| limits | **不受充分支持** | 原文中 SR@1 的离线端点评估表述为该指标“measures offline endpoint agreement rather than closed-loop navigation success”，仅指该指标，不等于“仅离线评估”。后文明确有闭环目标达成结果（“closed-loop goal reaching”），故该字段过度概括。 |\n\n**不受证据支持的推论**\n1. `limits` 将单一指标的性质推广为整个方法“仅离线评估”，与后文闭环结果矛盾。\n2. `limits` 断言“不代表闭环导航成功率”属合理限定，但若被读作“LiteNWM 无闭环评估”则错误。\n3. `output` 中“最优”属主观表述，证据仅表明经打分器选出的轨迹。\n4. 未见证据支持：方法优于所有基线、泛化到未见环境、实时性、部署可靠性。\n\n**必须人工检查的问题**\n1. SR@1 与 ATE 的具体定义与阈值（文中 FDE≤1 为归一化后）。\n2. 闭环成功率的实验设置、任务、次数与统计显著性未在片段中给出，需查 Table IV-F 与 Figure 7(b)。\n3. “macro ATE 降低 17.56%”等数值的基线、协议（离线/在线）与置信区间。\n4. 候选轨迹来源（NoMaD 冻结池、MBRA adapter）与 K、H、seeds 配置。\n5. 消融与置换实验（预测打乱 +0.0294、动作打乱 +0.0300）是否能隔离因果，以及重采样方式的合理性。\n6. 效率声明仅基于 RTX 5090、RECON-100、H=4、K=16 单一配置，外推需谨慎。\n7. 训练/校准划分是否严格不相交（文中“disjoint scorer-calibration”）。\n8. “receding-horizon”表述与 τ* 短片段长度是否固定。"
+      }
+    },
+    {
+      "title": "Enhancing 3D Visual SLAM via Roadside Infrastructure and Cloud-aggregated References",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.32457",
+      "brief": {
+        "headline": "VI-SLAM 路侧参考校正车载SLAM",
+        "gist": "车载视觉SLAM长距离累积漂移致地图非均匀变形；以路侧设施测量作全局参考，分区弹性配准并优化轨迹重建一致地图。",
+        "basis": "正文抽样",
+        "method": "以路侧LiDAR平面特征为全局参考，因子图优化校正车载视觉SLAM漂移，云端聚合",
+        "focus": "核对路侧节点部署密度、时间同步与分块弹性配准在非均匀漂移下的适用条件。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "以路侧LiDAR平面特征为全局参考，因子图优化校正车载视觉SLAM漂移，云端聚合",
+            "evidence": "VI-SLAM utilizes scene measurements from infrastructure nodes as global",
+            "position": 442
+          },
+          "input": {
+            "summary": "相机图像构建的3D特征点图、轨迹与可见性关系，及路侧广播的平面特征",
+            "evidence": "To ensure robust compatibility across these visual SLAM frameworks,",
+            "position": 3111
+          },
+          "output": {
+            "summary": "校正后的全局一致轨迹与地图，并上传云端聚合共享",
+            "evidence": "Using the visibility relationship 𝒞\\mathcal{C} between the trajectory and",
+            "position": 5483
+          },
+          "limits": {
+            "summary": "依赖路侧设施；视野重叠不足或视角失配时对齐低置信，需云端备份",
+            "evidence": "A small ρgeo\\rho_{\\text{geo}} reflects limited FoV overlap, and a",
+            "position": 4870
+          }
+        },
+        "review": "**逐字段核查**\n\n| 字段 | 核查结论 |\n|---|---|\n| method | 主体有依据：路侧基础设施测量作全局参考、校正车端地图误差成立。**\"因子图优化\"**与**\"云端聚合\"**均只出现在所给文本中、并非本片段引用的证据句（引文\"VI-SLAM utilizes scene measurements from infrastructure nodes as global\"仅支持\"路侧测量作全局参考\"）；文中确有增量因子图优化与云端聚合描述，但不在该证据位置。 |\n| input | **证据不足/错配**。引文\"To ensure robust compatibility across these visual SLAM frameworks,\"不含任何输入内容。输入的实质依据在相邻段：\"extracts three data types: initial 3D feature point map / trajectory / visibility\"，以及\"infrastructure extracts 𝒫k once and broadcasts it to all passing vehicles\"。摘要本身与资料一致，但支持它的不是所标证据。 |\n| output | **部分不受支持**。引文\"Using the visibility relationship 𝒞 between the trajectory and...\"支持\"由校正轨迹与可见性重建一致地图\"，但\"全局一致轨迹\"来自更靠前的\"yields the entire corrected trajectory 𝒯*\"；\"上传云端聚合共享\"由另一段\"uploads the globally corrected outputs…\"支持。三件事被归到一句引文，属拼接。 |\n| limits | **基本有依据，但推论超出引文**。引文只支持\"ρgeo小→视野重叠有限，r̄vis大→视角失配\"，以及下一句\"低于阈值则低置信、向云端请求备份参考\"。**\"依赖路侧设施\"**是本片段内\"若某段缺少有效基础设施校正则请求云端备份\"的合理概括，但非原句明说。 |\n\n**不受证据支持的推论**\n1. 字段-证据的\"一一对应\"关系不成立：method、input、output 的证据句均只能覆盖各自摘要的一部分。\n2. input 中被引句完全没有资料内容，属明显误引。\n3. output 把三处不同句子的结论合并为单一证据支撑。\n4. limits 中\"依赖路侧设施\"为归纳，非原文表述。\n5. 「VI-SLAM」在摘要中被描述为\"系统\"，资料仅述其为利用路侧基础设施的框架/方法，是否含云端与因子图模块需查正文（摘要所述与资料一致，但超出片段）。\n\n**必须人工核查**\n1. 核对引文位置（442、3111、5483、4870）是否指向真实支撑句，尤其 input=3111 与 output=5483 的错配。\n2. 确认因子图优化、云端聚合、V-I 对齐低置信阈值 τreg、云端备份机制是否为 VI-SLAM 正式设计，而非相关工作的对比描述。\n3. 确认输出是否包含可见性关系 𝒞 与上传格式（𝒫k 广播、ℳ*、𝒯*、𝒞），摘要仅写\"轨迹与地图\"。\n4. APE/ARE 等评估指标说明被截断（\"…∥\"处），无法确认完整结论与数值，不宜引用。\n5. 资料中\"无限定情况下仅用少量片段\"：需查 FoV 重叠与视角失配的具体量化条件及失败后果（是否仅低置信→备份，还是可能错误校正）。"
+      }
+    },
+    {
+      "title": "FS-Nav: A Parallel Fast-Slow Dual-System Framework for Large-Model-Based Zero-Shot Object Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.34800",
+      "brief": {
+        "headline": "FS-Nav 快慢双系统零样本目标导航",
+        "gist": "大模型常识推理提升零样本找物精度但延迟高；快系统无大模型直接执行，慢系统异步做场景推理，两者并行协同。",
+        "basis": "正文抽样",
+        "method": "快慢双系统并行框架：系统1无大模型执行，系统2大模型推理，异步场景图AESG桥接",
+        "focus": "核对异步场景图更新延迟、快慢系统结论冲突时的仲裁规则与精度-延迟权衡。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "快慢双系统并行框架：系统1无大模型执行，系统2大模型推理，异步场景图AESG桥接",
+            "evidence": "This framework decouples the ZSON process into two parallel",
+            "position": 508
+          },
+          "input": {
+            "summary": "目标类别自然语言提示与每步自我中心RGB-D观测",
+            "evidence": "Initialized with a natural language prompt of the goal",
+            "position": 2031
+          },
+          "output": {
+            "summary": "在固定离散动作空间中输出动作以接近目标物体",
+            "evidence": "Finally, it executes the parsed action within a fixed",
+            "position": 2264
+          }
+        },
+        "review": "依据材料核查草稿三字段：\n\n- **method｜基本受支持**：材料明确 FS-Nav 将 ZSON 过程解耦为两个并行系统，系统1为无大模型的快速任务执行，系统2为大模型场景推理，并用 AESG 桥接快慢频率差。“AESG桥接”受支持；“异步场景图”也受支持。轻微问题：草稿把“并行框架”“AESG”压缩为“桥接”，但材料同时强调异步、效率，表述可更精确。\n- **input｜基本受支持**：材料写明以目标类别自然语言提示初始化，每步通过自我中心 RGB-D 观测感知环境。“每步观测”与原文一致；“目标类别自然语言提示”准确。\n- **output｜基本受支持**：材料写明最终在固定离散动作空间中执行解析出的动作，以接近目标类别物体。“接近目标物体”是简化表述；材料还包含停止条件与成功判定，草稿未说错，但不完整。\n\n**不受证据支持的推论/需谨慎之处：**\n1. 不能据这些字段断定系统1“完全不使用任何模型”；原文是“LM-free”，即不使用大语言模型，不等于无检测/分割等其他模型。\n2. 不能把“并行”进一步推断为两个系统所有环节完全同步并行或零等待；原文强调异步、频率差和场景图桥接。\n3. 不能仅由输入字段推断智能体能获得全局位姿、地图或除 RGB-D 外的其他传感器信息。\n4. 不能由输出字段推断动作空间的具体动作种类、动作数量或“接近”即代表任务成功。\n5. “AESG仅用于桥接”可能过度简化；材料还描述其场景表示、图结构与推理输入作用。\n\n**必须人工检查的问题：**\n1. 核对“系统1无大模型执行”是否准确对应原文的“LM-free”，避免与“完全无模型”混淆。\n2. 核对 AESG 的完整角色：桥接频率差之外，是否同时承担场景图构建、记忆和系统2输入。\n3. 核对输入是否还有历史观测、动作、地图或其他内部状态；草稿仅列自然语言提示和 RGB-D。\n4. 核对输出是否只包含“接近目标”的动作，还是还包含探索、停止或目标选择等决策输出。\n5. 核对成功条件：材料提到距离阈值和最大步数，草稿未体现。\n6. 核对“固定离散动作空间”的具体定义及是否因基准环境不同而变化。"
+      }
+    },
+    {
+      "title": "ConfluxNav: Unifying RL Specialists via On-Policy Distillation for Generalist Embodied Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://arxiv.org/abs/2612.34907",
+      "brief": {
+        "headline": "ConfluxNav 多任务导航专家蒸馏",
+        "gist": "指令跟随、目标找物、视觉跟踪联合RL训练互相拖累；先分任务训专家，再在学生自采样轨迹上蒸馏成单一通才策略。",
+        "basis": "正文抽样",
+        "method": "先按任务族用GRPO独立训练RL专家，再多教师在线蒸馏成统一通才",
+        "focus": "核对R2R/MP3D/EVT-Bench上63.3  76.0 的专家提升与通才蒸馏后是否掉点。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "先按任务族用GRPO独立训练RL专家，再多教师在线蒸馏成统一通才",
+            "evidence": "We first train a dedicated RL specialist for each",
+            "position": 517
+          },
+          "input": {
+            "summary": "全景RGB视觉观测加任务指令，指令单独指定任务类型",
+            "evidence": "ConfluxNav achieves state-of-the-art success rates on eight of ten",
+            "position": 1210
+          },
+          "output": {
+            "summary": "7个token：双通道指点坐标与3个RVQ码，解码为10个SE(2)路径点",
+            "evidence": "The next three tokens carry the RVQ code indices",
+            "position": 2547
+          },
+          "limits": {
+            "summary": "组内回报相同即无优势信号，已掌握实例几乎无梯度；每批rollout仅单步更新",
+            "evidence": "Online RL learns only from groups of rollouts whose",
+            "position": 3835
+          }
+        },
+        "review": "**逐字段核查：**\n\n- **method（方法）**：有证据支持。原文“We first train a dedicated RL specialist for each task family and subsequently distill their expertise into a single generalist through multi-teacher on-”直接支撑“先按任务族独立训练RL专家，再多教师在线蒸馏成统一通才”。不过“在线蒸馏”的完成依据在片段中截断（“multi-teacher on-”），建议人工确认完整词是否为 online distillation。\n\n- **input（输入）**：部分受支持。全景RGB视觉观测有依据（“with panoramic RGB input”）；“任务指令单独指定任务类型”有依据（“The instruction alone specifies the task”）。但摘要未提任务指令作为输入文本的具体形式，这一点属于合理但超出直接证据的补充。\n\n- **output（输出）**：基本受支持。7个token的依据明确：前4个token为双通道指点坐标（xa,ya）和（xo,yo），后3个token为RVQ码索引k0,k1,k2，解码为躯干坐标系下10个SE(2)路径点，间隔0.1s。但摘要的“7个token”是隐含相加（4+3），并非原文明确给出的总数；且未直接说明每坐标量化为100个bin（原文有“quantized to 100 bins”），此点可核查后保留。\n\n- **limits（局限）**：受支持。原文明确：组内回报相同时组相对优势消失（“vanishes when all returns of a group are equal”），已掌握实例多产生全成功组、几乎无对比信号；以及“Each update takes a single gradient step on all retained decisions”，即每次rollout只做单步更新。摘要写“几乎无梯度/几乎无对比信号”与原文一致，但“几乎无梯度”是转述，原文强调的是优势/对比信号消失。\n\n**不受证据支持的推论：**\n1. “在线蒸馏”中的“在线”二字——片段在“multi-teacher on-”处截断，无法确认是否为 online。\n2. 输入摘要未说明指令的具体编码/是否与图像拼接，草稿若暗示“单独指定任务类型”以外的细节（如指令来源、格式）无依据。\n3. “7个token”作为显式总数属推断值（4+3），摘要未直接写“seven tokens”。\n4. “几乎无梯度”是由优势消失推出的机制性表述，原文只说advantage vanishes/no contrast，未直接说梯度几乎为零。\n5. 输出摘要未提“每批rollout仅单步更新”与输出字段的关联；若草稿将该限制归因到输出接口，则无依据。\n\n**必须人工检查的问题：**\n1. 确认“multi-teacher on-”完整表述是否为 online distillation（以及是否与“在线”一致）。\n2. 确认7个token总数是否在原文明确出现，或仅为4+3的推算。\n3. 确认“任务指令单独指定任务类型”是否意味着指令中不包含任务类型以外信息（原文仅说“instruction alone specifies the task”）。\n4. 核对GRPO与“组内回报相同即无优势信号”的对应关系是否适用于所有任务族训练（原文该段主要在讨论训练分布与困难实例）。\n5. 核对“每批rollout仅单步更新”是否限定于特定设置（原文“Each update takes a single gradient step on all retained decisions”），避免过度泛化。"
+      }
+    },
+    {
+      "title": "GEAR-Nav: Geometric Energy-Guided Aggregation and Refinement for Vision-Language Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.11564",
+      "brief": {
+        "headline": "GEAR-Nav 几何能量引导路径精修",
+        "gist": "机器人示教昂贵，野外第一视角视频无动作标注；用离线三维重建与目标定位构造能量函数，对路径求梯度修正来监督VLA。",
+        "basis": "正文抽样",
+        "method": "用第一人称视频离线重建的几何能量梯度，经聚合与精炼训练VLA动作头，无需机器人示范",
+        "focus": "核对能量各项权重、线搜索步长与数据聚合轮数对避障与到达表现的影响。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "用第一人称视频离线重建的几何能量梯度，经聚合与精炼训练VLA动作头，无需机器人示范",
+            "evidence": "We introduce GEAR-Nav (GEAR), Geometric Energy-guided Aggregation and Refinement",
+            "position": 671
+          },
+          "input": {
+            "summary": "图像、目标与采样的初始短路径，配合ESDF与度量目标坐标",
+            "evidence": "Given an image, a goal, and a sampled initial",
+            "position": 1242
+          },
+          "output": {
+            "summary": "动作头迭代修正的航点路径，推理时无需能量评估或解析梯度",
+            "evidence": "Given an image, a goal, and a sampled initial",
+            "position": 1242
+          },
+          "limits": {
+            "summary": "成功率低于VEGA：仿真89.0%对96.7%，实机86.7%对90.0%；预训练VLA或含动作数据",
+            "evidence": "Despite training without reference trajectories, GEAR reaches the goal",
+            "position": 1379
+          }
+        },
+        "review": "1. **method（可信，但需核对）**  \n   材料支持“利用第一人称视频离线重建几何能量，聚合与精炼训练VLA动作头、无需机器人示范”的方向。  \n   注意：材料实际表述为“without robot demonstrations or planner-generated target paths”；草稿的“无需机器人示范”可保留，但不要扩展成“完全不使用任何机器人数据”。\n\n2. **input（部分可信）**  \n   材料直接支持：图像、目标、采样初始短路径；ESDF与度量目标坐标用于定义训练能量。  \n   未直接支持“输入同时配合ESDF”进入策略接口。更准确：图像、目标和采样初始路径是策略输入；ESDF和目标度量坐标用于构造训练能量/监督。  \n   需人工检查：推理时ESDF是否必要；若草稿暗示推理输入包含ESDF，则无证据。\n\n3. **output（基本可信，但需限定）**  \n   材料支持动作头反复更新航点，且“refinement requires no energy evaluations or analytic gradient”只在推理/精炼语境下成立。  \n   需改成“推理精炼时无需能量评估或解析梯度”，不要写成整个方法或训练阶段都不需要。  \n   未明确支持输出是完整“航点路径”还是航点更新序列；建议按“迭代更新的航点/候选路径”表述。\n\n4. **limits（部分可信）**  \n   证据支持：仿真成功率89.0%对96.7%，实机86.7%对90.0%；“action-free”不等于预训练VLA未接触机器人动作数据。  \n   未直接支持“成功率低于VEGA”应概括为所有场景/全部指标；材料只给总体数字。  \n   需人工检查：89.0%对应300次Isaac Sim试验，86.7%对应60次实机试验的统计口径；以及“预训练VLA或含动作数据”是否应写成“可能曾用机器人动作数据训练”。  \n   材料另支持碰撞自由到达率82.0%、部分消融和间隙结果，但草稿未纳入；若“limits”意在列局限，可补充“成功率不是唯一的间隙指标，且表中若干基线碰撞情况不同”。\n\n**不受证据支持的推论或需避免的表述**\n- “输入包含ESDF/g度量坐标作为策略推理输入”：材料只说它们定义训练能量，不能确定是推理接口。\n- “输出是无需能量评估的完整航点路径”：应限定为推理精炼阶段。\n- “无需机器人示范”若被理解为“训练中完全不含机器人相关数据”：不支持；材料明确预训练VLA可能已用机器人动作数据。\n- “GEAR在碰撞间隙上全面优于VEGA”：材料只说无碰撞运行且三个真实场景的平均最小间隙更高，不能推广到所有运行。\n- “所有条件下成功率都低于VEGA”：只有汇总数字，缺逐场景/统计显著性证据。\n\n**必须人工检查的问题**\n1. 推理时究竟需要哪些输入：是否必须提供ESDF、目标度量坐标，还是仅训练需要？\n2. “action-free”的精确定义及其对预训练数据的要求。\n3. 仿真/实机成功率的试验数、分母、场景划分和是否可作统计比较。\n4. 间隙提升是否仅限无碰撞运行，以及是否控制相同任务/场景。\n5. 输出字段应区分“航点更新量”“候选路径”和“最终路径”，避免把训练机制误写成推理依赖。\n6. 草稿中“预训练VLA或含动作数据”应改为明确的不确定性表述。"
+      }
+    },
+    {
+      "title": "TriNav-UAV: Benchmarking Task-Dependent Behavior in Aerial Vision-Language Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.32189",
+      "brief": {
+        "headline": "TriNav-UAV 空中VLN三任务基准",
+        "gist": "同一物体在类别找物、实例找物、路线跟随中角色不同；现有基准场景各异难分语义与场景影响，改用配对轨迹统一评测。",
+        "basis": "论文摘要",
+        "method": "基准项目 同场景同初始位姿下配对三类任务轨迹，提供同步前视RGB-D与全向LiDAR观测及轨迹对齐的物体状态关联，用于评测目标语义变化对无人机动作的影响。",
+        "focus": "核对三任务配对轨迹的场景与初始位姿对齐方式、物体状态标注一致性。"
+      }
+    },
+    {
+      "title": "Let Tokens Compete Across Frames: Event-Structured Visual Memory Compression for VLN",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.33969",
+      "brief": {
+        "headline": "事件锚点视觉记忆压缩VLN",
+        "gist": "VLA导航上下文预算有限，先抽帧再剪token会重复保留同一景、丢掉瞬时线索；改按事件选锚帧再压缩。",
+        "basis": "论文摘要",
+        "method": "输入历史候选帧与当前观测；免训练框架，用新颖度挑出未被当前观测和已选锚帧覆盖的事件锚帧，再做锚帧约束的时空压缩，输出精简视觉记忆供决策。",
+        "focus": "核对新颖度度量与token预算分配，及与稀疏抽帧、纯token剪枝的对照设置。"
+      }
+    },
+    {
+      "title": "Learning Composable Transition Representations for Visual Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.32110",
+      "brief": {
+        "headline": "可组合转移表征的图像目标导航",
+        "gist": "直接视觉策略的表征主要由动作监督学出，难刻画视角变化的转移结构；改用无标注轨迹自监督预训练。",
+        "basis": "论文摘要",
+        "method": "输入无标注视觉轨迹，编码相对视觉转移并正则化其跨相邻观测可组合、沿局部轨迹连续；表征可渲染，支持视点插值与短程外推；下游冻结骨干只训轻量航点预测头。",
+        "focus": "核对可组合性与连续性正则实现，以及冻结骨干下航点头训练与数据规模。"
+      }
+    },
+    {
+      "title": "GEAR Station: Vision-Language-Guided Semantic Waypoint Generation with Metric Grounding for Mobile Robot Navigation",
+      "kind": "Europe PMC",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.21203/rs.3.rs-11514395/v1",
+      "brief": {
+        "headline": "GEAR Station语义航点服务",
+        "gist": "VLM能按语言认目标但输出无米制依据；边缘服务把概率语义解释与几何验证、底盘控制分离，拒绝未验证航点。",
+        "basis": "论文摘要",
+        "method": "输入RGB-D、全景影像与局部2D激光表示，生成结构化物体提案与候选接近点，经深度一致性等几何校验后交移动底盘；全局SLAM仅作为到达目标区域的配套。",
+        "focus": "核对深度离散阈值与语义分歧拒绝规则；椅子案例4个提案超阈值、VLM请求耗时237.762秒。"
+      }
+    },
+    {
+      "title": "OrbitVLN: Circular Spatial Reasoning for Panoramic Vision-and-Language Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航",
+        "语义空间导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.34840",
+      "brief": {
+        "headline": "OrbitVLN全景环形空间推理导航",
+        "gist": "前视VLN要移动才看到别处线索，全景又冗余、方向语义含糊；用VLM编排感知规划控制三层技能。",
+        "basis": "论文摘要",
+        "method": "输入全景图像与语言指令，高层VLM负责指令理解、环形空间推理与技能调度，主动全景感知与模块化规划控制执行，面向边缘部署输出导航动作。",
+        "focus": "核对环形方向与几何表征的对齐方式、技能接口定义及边缘端时延。"
+      }
+    },
+    {
+      "title": "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.31680",
+      "brief": {
+        "headline": "Alpamayo与Nav2室内导航对比",
+        "gist": "基础VLA能否替代模块化导航栈缺独立闭环验证；在腿式机器人上比较零样本VLA、加激光安全护盾与Nav2。",
+        "basis": "论文摘要",
+        "method": "输入RGB与语言指令；在MuJoCo与IsaacSim、Unitree G1与Go2、两栋重建建筑、六条路线、五种未建图障碍场景下做540次闭环仿真，含相机配置对比。",
+        "focus": "核对540次划分（360默认相机、180 G1配置）、护盾触发逻辑与Nav2基线调参。"
+      }
+    },
+    {
+      "title": "ConRobo-Nav: A Quadruped Robot Navigation System for Construction Sites via End-to-End Reinforcement Learning",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.33888",
+      "brief": {
+        "headline": "工地四足端到端强化学习导航",
+        "gist": "工地导航多靠人工模块流水线，前级误差后级难补偿；改为相机观测直达速度指令的端到端策略。",
+        "basis": "论文摘要",
+        "method": "输入相机观测；两阶段强化学习 先训低层运动控制器稳健通过粗糙工地地形，再训仅用视觉的高层控制器输出速度指令，驱动四足机器人。",
+        "focus": "核对两阶段奖励与控制器接口、地形随机化及仿真到真实工地的迁移设置。"
+      }
+    }
+  ]
+}
