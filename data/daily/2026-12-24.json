@@ -1,0 +1,348 @@
+{
+  "date": "2026-12-24",
+  "run": "51395798542",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 161 条",
+    "arXiv RSS cs.CV ✓ · 347 条",
+    "arXiv RSS cs.AI ✓ · 492 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 2 条",
+    "Crossref ICRA ✓ · 40 条",
+    "Crossref IROS ✓ · 37 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 4 条",
+    "GitHub robot-navigation ✓ · 30 条",
+    "GitHub vision-language-navigation ✓ · 15 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2612.35640 正文 ✓",
+    "read · qwen4-max ✓ · 1936 tokens",
+    "MiniMax-M4 ⚠ Incomplete，本次任务跳过该服务",
+    "review · deepseek-flash ✓ · 2023 tokens",
+    "2612.35640 复核 ✓",
+    "草稿 2612.35640 ✓",
+    "2612.36216 正文 ✓",
+    "read · qwen4-max ✓ · 2043 tokens",
+    "review · deepseek-flash ✓ · 2529 tokens",
+    "2612.36216 复核 ✓",
+    "草稿 2612.36216 ✓",
+    "2612.37020 正文 ✓",
+    "read · qwen4-max ✓ · 2654 tokens",
+    "review · deepseek-flash ✓ · 2851 tokens",
+    "2612.37020 复核 ✓",
+    "草稿 2612.37020 ✓",
+    "2612.36200 正文 ✓",
+    "read · qwen4-max ✓ · 2687 tokens",
+    "review · deepseek-flash ✓ · 3588 tokens",
+    "2612.36200 复核 ✓",
+    "草稿 2612.36200 ✓",
+    "2612.36778 正文 ✓",
+    "read · qwen4-max ✓ · 2641 tokens",
+    "review · deepseek-flash ✓ · 3505 tokens",
+    "2612.36778 复核 ✓",
+    "草稿 2612.36778 ✓",
+    "read · qwen4-max ✓ · 3370 tokens",
+    "候选速读 ✓",
+    "read · qwen4-max ✓ · 2782 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "Reactive Control for Discrete Action Vision-Language Navigation: Bridging CoT-VLN Planners and Safe Execution",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.35640",
+      "brief": {
+        "headline": "CoT-VLN分层反应式安全执行",
+        "gist": "规划器一次输出动作块，执行中新出现障碍来不及响应，CoT推理还要数秒；插入低层控制器逐步决定执行、改写或停住。",
+        "basis": "正文抽样",
+        "method": "在冻结VLM规划器与Habit间插入学习型低层控制器，离线回放RL训练",
+        "focus": "核对离线回放是否掩盖真实推理延迟，以及覆盖决策与意图跟随、碰撞率的权衡。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "在冻结VLM规划器与Habit间插入学习型低层控制器，离线回放RL训练",
+            "evidence": "We address this with a hierarchical architecture that inserts",
+            "position": 353
+          },
+          "input": {
+            "summary": "64×64前视深度、缓冲中的VLM指令、3维本体感知状态",
+            "evidence": "(1) forward facing depth observation (64×\\times64), (2) current VLM",
+            "position": 2942
+          },
+          "output": {
+            "summary": "每步选择执行、替换或停止，输出5维离散动作及价值估计",
+            "evidence": "It decides whether to execute the VLM command, substitute",
+            "position": 3065
+          }
+        },
+        "review": "可核查部分：方法摘要、输入摘要和输出摘要均有原文直接支持——插入学习型低层控制器、离线回放RL训练、64×64前视深度、缓冲中的VLM指令、3维本体感知、执行/替换/停止三类决策、5维离散动作及价值估计。\n\n不受证据支持的推论：\n- 若草稿把“5维离散动作”理解为控制器输出可执行动作：原文只给出logits over 5-action space；仍须核对5类动作与原语的对应，不能推论其均为有效可执行动作。\n- 若推断控制器“实时响应动态障碍”：原文明确仅处理静态障碍。\n- 若推断“冻结VLM无法提供在线重规划，但可由模块化设计直接解决动态障碍”：模块化只支持重训练/替换，动态障碍仍需在线重规划或预测。\n- 若推断离线回放不改变VLM推理、也不存在分布偏移：原文只说解耦学习与推理，未证明无缝回放或性能保证。\n- 若推断5维动作包含noop：脚本基线提到noop，但控制器5维动作的具体构成未在草稿字段中完整对齐，需进一步核查。\n\n必须人工检查：\n1. 草稿“输出”是否与原文“5-action space、actor logits、critic scalar”逐项一致，尤其是动作类别名称。\n2. “3维本体感知”中角速度是占位符、livelock计数为归一化项，是否被误写成完整速度状态。\n3. 控制器接收的是“当前VLM指令”还是“缓冲指令”，以及动作是“执行/替换/停止”还是“离散动作输出”，二者层级关系是否表述准确。\n4. 方法中的“冻结VLM+Habitat间插入”细节，避免误写成替换规划器或在线联合训练。\n5. 原文只验证静态障碍，任何动态障碍、语义理解或泛化到多场景的结论均须删除或标注为未来工作。"
+      }
+    },
+    {
+      "title": "Beyond Incremental Trajectory: Diffusion Policy for Visual Navigation Centered on Absolute Trajectory Representations",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.36216",
+      "brief": {
+        "headline": "ArcDP绝对轨迹扩散视觉导航",
+        "gist": "扩散策略生成运动增量，推理误差逐步累积导致轨迹难执行；改为围绕绝对轨迹点生成，训练推理执行同一对象。",
+        "basis": "正文抽样",
+        "method": "用有序轨迹桥先验初始化的扩散模型，直接生成绝对轨迹并打分优化",
+        "focus": "复现OTB先验构造与多源样本几何组织方式，核对误差累积是否真被消除。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "用有序轨迹桥先验初始化的扩散模型，直接生成绝对轨迹并打分优化",
+            "evidence": "Designs the Ordered Trajectory Bridge (OTB), a novel task-conditioned",
+            "position": 1022
+          },
+          "input": {
+            "summary": "历史图像序列、当前深度图、点目标或探索任务条件及物理尺度",
+            "evidence": "At planning step tt, inputs comprise an image sequence",
+            "position": 2362
+          },
+          "output": {
+            "summary": "机体坐标系下K条含位置朝向的候选轨迹，选最优执行",
+            "evidence": "The model generates KK candidates and selects the most",
+            "position": 2476
+          }
+        },
+        "review": "**草稿字段核查（仅依据所给材料）**\n\n- **method.summary**：“用有序轨迹桥先验初始化的扩散模型，直接生成绝对轨迹并打分优化”\n  - “有序轨迹桥（OTB）”有证据：“Ordered Trajectory Bridge (OTB)……trajectory initialization”。\n  - “绝对轨迹”有证据：绝对表示被作为核心，且 SanD-Planner 用 B 样条控制点直接生成。\n  - **“打分优化”表述偏强**：材料表明候选由共享 Transformer 打分排序（“ranked by score”），并有执行适配并对原候选位移做边界/正则约束，但未见“打分后对轨迹进行优化”的明确表述。建议改为“生成 K 条候选并按分数排序”。\n\n- **input.summary**：“历史图像序列、当前深度图、点目标或探索任务条件及物理尺度”\n  - 历史图像序列、当前深度图、任务条件均有证据：“inputs comprise an image sequence … depth map … task condition c”。\n  - 任务条件包含点目标或探索目标有证据：“point goals or exploration goals”。\n  - **物理尺度作为输入的表述需核对**：材料说“condition the model on physical scale d”，可支持尺度条件化；但尺度是否与观测并列作为规划输入、其具体来源未在所给片段中说明，需查原文 Eq.(5) 附近。\n\n- **output.summary**：“机体坐标系下 K 条含位置朝向的候选轨迹，选最优执行”\n  - 机体坐标系、K 条候选、位置+朝向均有证据：𝐩ᵢ=[xᵢ,yᵢ,φᵢ] 定义于当前机体坐标系 ℱₜ，模型生成 K 条候选并选最合适的执行。\n  - “选最优”可接受，但原文是“most suitable”，排序依据为打分头；宜写明“按分数排序后选最优”。\n\n**不受证据支持的推论**\n1. “打分优化”若指对候选做梯度/迭代优化，无证据。\n2. 草稿未提“物理尺度恢复”，而材料明确“physical scale is restored”后再执行；方法输出若声称直接可执行，需补此环节。\n3. “直接生成绝对轨迹”与“OTB 先验初始化”并列时，不能推断 OTB 输出即最终轨迹；材料只说其提供初始化/几何先验。\n4. 不能由所给片段推断 K 的具体数值、候选数量与去噪步数关系。\n\n**必须人工检查的问题**\n1. 物理尺度 d 的定义、来源及是否属于网络输入，核对 Eq.(5) 与输入定义段。\n2. “打分优化”是否有执行适配之外的优化步骤，核对 Algorithm 1 与推理流程。\n3. 候选排序是否仅用打分头，是否结合其他准则（如碰撞或任务目标），核对评分损失与推理段。\n4. K 的取值与候选轨迹在归一化空间/机体坐标系间的转换顺序，核对生成与恢复尺度段落。\n5. 材料中方法名出现“SanD-Planner”与“ArcDP”，需确认是否同一框架及正式命名。"
+      }
+    },
+    {
+      "title": "Situating Memory for Embodied Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://arxiv.org/abs/2612.37020",
+      "brief": {
+        "headline": "SCOPE具身导航记忆归因诊断",
+        "gist": "智能体记得微波炉在厨房却走回刚离开的卧室；固定策略只改记忆并补真值知识，逐例追查失败到底缺知识还是缺使用。",
+        "basis": "正文抽样",
+        "method": "固定策略与执行，只改变场景/情节记忆并注入真值空间线索，配合检查点干预诊断，设计ESM记忆",
+        "focus": "核对35例失败中24例归因、15对5完成差异与出口线索增益的判定口径。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "固定策略与执行，只改变场景/情节记忆并注入真值空间线索，配合检查点干预诊断，设计ESM记忆",
+            "evidence": "SCOPE varies the memory and spatial information available to",
+            "position": 2376
+          },
+          "input": {
+            "summary": "场景记忆（无记忆、采样视图、文本摘要、场景图）与轨迹节点决策记录、观测及真值线索",
+            "evidence": "Terra completes 54 tasks without persistent memory (M0), 66",
+            "position": 3519
+          },
+          "output": {
+            "summary": "导航动作与任务完成数、SPL路径效率及失败类型归因",
+            "evidence": "On tasks the agent completes in every run under",
+            "position": 776
+          },
+          "limits": {
+            "summary": "空间线索由真值计算而非真实感知，强策略成功率增益有限",
+            "evidence": "We therefore supply spatial cues, computed from ground truth,",
+            "position": 502
+          }
+        },
+        "review": "草稿字段核查结果（仅依据材料）：\n\n**method**\n- “固定策略与执行，只改变场景/情节记忆”有证据支持（“while keeping the task, observation interface, grounding and execution pipeline, and evaluation fixed”）。\n- “注入真值空间线索”有证据支持（“supply spatial cues, computed from ground truth”）。\n- “配合检查点干预诊断”有证据支持（“diagnose the remaining failures with checkpoint interventions”）。\n- “设计ESM记忆”有证据支持（“use these results to design ESM”）。\n- 但“只改变”表述偏强：材料同时提到“vary the memory and spatial information”，空间线索是另一组条件，不是与记忆同步单独变化的变量。\n\n**input**\n- “场景记忆（无记忆、采样视图、文本摘要、场景图）”基本有证据：M0/M4/M5/M6对应无记忆、16采样视图、文本摘要、按地点/物体/连接组织的摘要；但“场景图”一词在草稿中未定义，M6是文本组织，不是图结构，需核查术语。\n- “轨迹节点决策记录、观测”有证据（“Each decision record, containing the observation, the policy’s place judgment and rationale, and the chosen action, is attached to the node”）。\n- “真值线索”有证据（ground-truth spatial cues）。\n\n**output**\n- “导航动作与任务完成数”有证据（SR、completions、executed trajectory）。\n- “SPL路径效率”有证据（mean SPL 0.801→0.871；Sol 0.916→0.948）。\n- “失败类型归因”有证据（checkpoint intervention、三类错误类别、Mem2Ego vs ESM 的失败类别计数）。\n- 但“失败类型归因”若指自动分类，材料只显示人工/干预式诊断与类别统计，未说明是自动归因。\n\n**limits**\n- “空间线索由真值计算而非真实感知”有证据。\n- “强策略成功率增益有限”有证据（Sol gains little in success rate；Terra +19 completions）。\n- 但“强策略成功率增益有限”应限定为Sol；材料中Terra的增益并不小（54→84等），草稿若泛指会误导。\n\n**不受证据支持的推论 / 需人工检查**\n1. “只改变场景/情节记忆”——材料还包括空间信息条件与检查点干预，措辞需收窄。\n2. “场景图”作为M6的标签——M6是文本摘要按地点/物体/连接组织，不是图；需统一术语。\n3. “失败类型归因”若被理解为模型自动输出——材料未支持自动归因，仅支持干预和类别统计。\n4. “强策略成功率增益有限”若未限定Sol——Terra的文本摘要增益很大（+30 completions），不能一概而论。\n5. “设计ESM记忆”与“ESM完成12 vs baseline 8”的因果链——材料支持ESM由结果设计，但ESM收益来自特定任务族，不能泛化为全面改进。\n6. “检查点干预诊断”的统计效力——Targeted 15/35 vs Sham 5/35，样本小且干预通道不均（30 note / 4 edit / 1 box），需核查结论强度。\n7. “真值空间线索”在物理机器人上的适用性——材料提到simulation poses与LiDAR odometry，真值线索是否仅限仿真需人工确认。\n8. “128 tasks in 64 scenes”与“each condition runs all 128 tasks twice”的一致性——需核查实验重复次数与统计口径。\n9. “Sol’s gain 10.16 pp smaller than Terra’s”的区间标注在材料中重复且格式异常，需核对原文数值。\n10. “Targeted raises SR by 28.57 pp, with ten tasks changing failure→success”与“B0 5, Sham 5, Targeted 15”一致，但“none in the other direction”需确认是否有反向变化。"
+      }
+    },
+    {
+      "title": "SkyWard: Learning Visual Lookahead Risk When Local Geometry Fails in UAV-VLN",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.36200",
+      "brief": {
+        "headline": "SkyWard无人机视觉前瞻风险",
+        "gist": "训练时依赖可靠局部3D几何会让风险预测忽视RGB，远处危险漏判；用几何通道丢弃与冲突训练恢复视觉敏感性。",
+        "basis": "正文抽样",
+        "method": "冻结VLM骨干加LoRA与三并行头单遍策略，走廊丢弃与冲突感知训练抑制几何捷径",
+        "focus": "复现corridor dropout与+CAT，核对净空掩蔽与假安全冲突下的高风险召回。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "冻结VLM骨干加LoRA与三并行头单遍策略，走廊丢弃与冲突感知训练抑制几何捷径",
+            "evidence": "We study this multimodal shortcut through controlled interventions on",
+            "position": 226
+          },
+          "input": {
+            "summary": "四路RGB视图、目标方位角与深度反投影的候选走廊描述符打包为单一提示",
+            "evidence": "Packing all four RGB views, LL, βt\\beta_{t}, and corridor",
+            "position": 2745
+          },
+          "output": {
+            "summary": "20米前瞻风险与动作效用，风险门控改航，配合巡航与独立着陆停止判定",
+            "evidence": "SkyWard predicts 20 m lookahead risk along future paths,",
+            "position": 434
+          },
+          "limits": {
+            "summary": "局部走廊只反映当前可见，转向或升降后遮挡危险仍会漏报为安全",
+            "evidence": "A local corridor can consequently report ample clearance even",
+            "position": 1207
+          }
+        },
+        "review": "以下按字段核查草稿，并列出**不被材料支持的推论**与**需人工复核点**。\n\n## 字段核查\n\n**method**\n- 草稿：“冻结VLM骨干加LoRA与三并行头单遍策略”\n  - 支持：材料明确冻结视觉编码器和基础语言权重，仅训练语言层LoRA与三个并行FP32线性头；“single-pass, multi-head policy”亦明确。\n  - 建议修正：“冻结视觉编码器与基础语言权重，语言层加LoRA，并接三个并行FP32线性头；关闭自回归动作与CoT解码，构成单遍策略。”\n- 草稿：“走廊丢弃与冲突感知训练抑制几何捷径”\n  - 部分支持：“conflit-aware training”和“corridor dropout”确有证据表明显著改善视觉回退与FalseSafe召回；但“抑制几何捷径”是对机制的概括，材料使用的是“Diagnosing and mitigating geometric shortcuts”，可保留为研究目标/结论性表述。\n  - 需注意：+CAT使clean HRR下降（StartLux −5.8pp，Qwen −12.8pp），即存在取舍，草稿未体现。\n\n**input**\n- 草稿：“四路RGB视图、目标方位角与深度反投影的候选走廊描述符打包为单一提示”\n  - 支持：“four RGB views, LL, β_t, and corridor descriptors into one prompt”。其中“LL”是什么，材料未展开；草稿将其省略可以，但“深度反投影的候选走廊描述符”是对corridor descriptors来源的补充说明，材料前文确实说明由四视图metric depth反投影构造候选走廊。\n  - 建议保留“LL”或说明未定义，避免遗漏。\n\n**output**\n- 草稿：“20米前瞻风险与动作效用，风险门控改航，配合巡航与独立着陆停止判定”\n  - 支持：预测20m lookahead risk、visual risk gates rerouting、action utilities、cruise control与separate landing procedure均有依据。\n  - “独立着陆停止判定”略强：材料说“separate landing procedure for verified physical touchdown”，并有stop-logit与fallback verifier，但“独立”未明确；建议改为“单独的着陆与物理触地验证流程”。\n  - “动作效用”在材料中有“action utilities”，但摘要未直接说模型输出该头，需与具体三头定义核对。\n\n**limits**\n- 草稿：“局部走廊只反映当前可见，转向或升降后遮挡危险仍会漏报为安全”\n  - 支持：材料明确局部走廊描述当前可见方向，转向可带入原先遮挡障碍，升降可改变接近方式，因此局部走廊可能报告充足净空而未来路径有危险。\n  - “漏报为安全”接近“report ample clearance even when hazards...”，但严格说是“可能显示净空充足”，不等于系统一定判安全；建议弱化为“可能给出充足净空”。\n\n## 不受证据支持的推论\n1. “抑制几何捷径”若被理解为已消除捷径，材料不支持；只显示改善视觉回退、缩小FalseSafe与masked-geometry召回差距，且clean HRR下降。\n2. “独立着陆停止判定”中的“独立”无直接依据；只能说着陆流程与停止/触地验证分开。\n3. 将“local corridor ... report ample clearance”直接等同于“漏报为安全”，逻辑上略跳跃；它描述的是走廊净空，不必然是风险分类输出。\n4. 若暗示20m风险预测与20m局部走廊几何一致，材料明确相反：走廊描述当前可见，风险目标沿专家未来路径。\n5. 草稿未提但不应推断：CAT在所有指标上均优；材料显示FalseSafe召回升、clean HRR降。\n\n## 必须人工检查的问题\n1. **“LL”字段定义**：输入提示中的LL具体指什么，需回原文图表/定义确认，避免草稿遗漏关键输入。\n2. **三并行头的准确输出**：动作效用是否为三头之一，risk与stop-logit分别对应哪些头，需核对公式/图2。\n3. **风险门控改航的阈值与条件**：材料有r̂_t≥3.0或p_none≥0.35触发恢复、重试/绕行需r̂_t<2.8；摘要是否需纳入，取决于篇幅。\n4. **“独立着陆”表述**：landing procedure、stop-logit bias、fallback verifier、touchdown protocol之间的关系需核对，避免误写为完全独立模块。\n5. **走廊丢弃与CAT的效果取舍**：是否需在summary或limits中明确clean HRR下降，防止选择性报告。\n6. **“抑制几何捷径”的证据边界**：材料是干预实验与诊断/缓解，不是完全去除；需确认措辞强度。\n7. **输入描述中是否应区分局部走廊与未来风险目标**：材料强调二者几何净空同源但时间/空间语义不同，摘要若并列可能造成误解。"
+      }
+    },
+    {
+      "title": "Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.36778",
+      "brief": {
+        "headline": "无地图单目视频图导航",
+        "gist": "复杂真实场景无GPS、无地图、无三维重建；用关键帧建图、边存相对位姿，新视角两步定位并沿最短路行进。",
+        "basis": "正文抽样",
+        "method": "以关键帧为节点、IBVS估计相对位姿为边建图，再用Dijkstra规划导航",
+        "focus": "核对IBVS位姿精度、建图线性复杂度与新视角生成轨迹的可执行性。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "以关键帧为节点、IBVS估计相对位姿为边建图，再用Dijkstra规划导航",
+            "evidence": "Nodes are keyframes (1-2 fps in recorded videos), while",
+            "position": 155
+          },
+          "input": {
+            "summary": "单目原始视频帧（SIFT关键点与单目深度），GPS仅用于评测",
+            "evidence": "We start from a raw video and, optionally, GPS",
+            "position": 2684
+          },
+          "output": {
+            "summary": "从新视角到目标节点的导航3D轨迹及相对位姿图",
+            "evidence": "Once the graph is constructed in as little as",
+            "position": 447
+          },
+          "limits": {
+            "summary": "图像匹配仍为二次复杂度，且实现优化不足",
+            "evidence": "We match the point cloud numbers using image embeddings",
+            "position": 5367
+          }
+        },
+        "review": "## 逐字段核查\n\n**method**\n- 草稿摘要：“以关键帧为节点、IBVS估计相对位姿为边建图，再用Dijkstra规划导航”\n- 证据：“Nodes are keyframes … edges encode relative 3D pose changes … estimated by … IBVS”\n- 结论：基本受支持。但“Dijkstra”不是该原文摘要的直接证据，来自材料后文“We then run Dijkstra on each filtered graph”，可以保留。\n- 需注意：原文称图构建为“as little as linear time”，但摘要模板里没有复杂度限定；草稿未宣称线性，安全。\n\n**input**\n- 草稿摘要：“单目原始视频帧（SIFT关键点与单目深度），GPS仅用于评测”\n- 证据：“We start from a raw video and, optionally, GPS used only for evaluation”“compute SIFT keypoints … and DPT monocular depth”\n- 结论：受支持。\n- 需注意：“单目深度”原文是 DPT monocular depth，属于神经单目深度估计，不是传感器直接测量；“单目原始视频”可成立，但若表述成“视觉传感器输入”则不受支持。\n\n**output**\n- 草稿摘要：“从新视角到目标节点的导航3D轨迹及相对位姿图”\n- 证据表述：“Once the graph is constructed … navigation from any novel viewpoint to a target node proceeds in two fast steps, resulting in previously unseen but better 3D trajectories”\n- 结论：部分受支持。“相对位姿图”明确是中间产物/图表示；“从新视角到目标节点的导航3D轨迹”与“novel viewpoint to a target node … 3D trajectories”相符。\n- 需核查：材料未显示输出包含可直接执行的机器人控制指令、速度命令或轨迹时间参数；“导航3D轨迹”应仅理解为路径/轨迹结果，不能扩展为控制闭环输出。\n\n**limits**\n- 草稿摘要：“图像匹配仍为二次复杂度，且实现优化不足”\n- 证据：“We match the point cloud numbers using image embeddings while maintaining a quadratic complexity, and not cubic”“Our implementation is less optimized than the state of the art COLMAP”\n- 结论：字面上受支持，但存在归属模糊问题。\n- 必须核查：该“quadratic complexity”是图像嵌入匹配点云数量时的复杂度，不等于所有图像匹配过程或所有边估计都是二次复杂度；文中还提到全量 n² 边估计“intractable”，这是另一层限制。草稿把“图像匹配”泛化，可能过度概括。“实现优化不足”是对作者自述的概括，但应明确指与 COLMAP 等 SOTA 相比的整体实现，而非每个模块。\n\n## 不受证据支持的推论\n1. **Dijkstra 是最优或唯一规划器**：只能说使用了 Dijkstra，不能推出全局最优性、实时性保证或完整导航策略。\n2. **系统不需要地图**：原文说“不创建显式全局3D重建”，但仍构建图；不能推出“不需要任何地图表示”。\n3. **GPS 完全不可用**：原文说 GPS 可选且仅用于评测；不能推出方法在所有无 GPS 场景均已验证。\n4. **IBVS 是实时高速方法**：原文给出约 60 ms/边的平均耗时及 RoMa 对比，但未给出端到端实时保证。\n5. **“更好的3D轨迹”**：原文摘要有此表述，但完整材料同时说明路径更长、更保守；不能简化为在所有指标上优于3D重建方案。\n6. **二次复杂度可覆盖全部图像匹配**：需区分嵌入匹配、全量边估计、SIFT匹配、RoMa等不同环节。\n7. **单目深度提供度量尺度**：原文明确称“unscaled monocular depth”，不能推出绝对度量深度。\n8. **输出可直接上机器人执行**：材料未证明包含动力学可行性、碰撞约束、时间参数或闭环控制。\n\n## 必须人工检查的问题\n1. 核对“method”中 Dijkstra 是否确为论文主流程，而非仅用于各方法比较的评测步骤；当前证据位置显示它用于比较不同边权。\n2. 核对“output”是否只指估计的3D轨迹/路径，还是还包含节点图、边权、相机位姿；避免把图形表示误写成机器人输出。\n3. 核对“limits”中二次复杂度的确切对象：是图像嵌入匹配、点云匹配、全量n²边估计，还是其中部分；不要泛化为“图像匹配”。\n4. 核对“IBVS相对位姿”是瞬时 twist 推导的6-DoF相对位姿，是否包含尺度不确定；原文有“unscaled monocular depth”，尺度问题必须注明。\n5. 核对图的边权：IBVS 用 `||v||`，Umeyama 用 `||t||`，Epipolar 用关键点数/内点数；Dijkstra 规划依赖哪种权重及是否影响“导航轨迹”结论。\n6. 核对“implementation less optimized than COLMAP”是否仅针对点云匹配实现，还是整体管线；不要把局部自述扩大为全系统性能结论。\n7. 核对证据片段是否被截断：如“Once the graph is constructed in as little as”“We start from a raw video and, optionally, GPS”均为不完整句，需回原文补全上下文后再确认字段。\n8. 核对“success rate”“3 out of 4 scenes”等性能结论是否适用于当前摘要；若有，应说明比较对象和实验规模，不能外推为普遍保证。"
+      }
+    },
+    {
+      "title": "UEREBot: Learning Safe Quadrupedal Navigation under Unstructured Environments and High-Speed Dynamic Obstacles",
+      "kind": "arXiv",
+      "topics": [
+        "四足导航"
+      ],
+      "source": "https://arxiv.org/abs/2602.07363",
+      "brief": {
+        "headline": "UEREBot四足高速动态避障",
+        "gist": "非结构化地形要兼顾长程目标与高速动态障碍避让，纯规划太慢、纯反应又丢目标与可通过性；用分层规划加反射协同。",
+        "basis": "论文摘要",
+        "method": "时空规划器输出目标参考、障碍预测与威胁信号；威胁感知切换融合导航与反射指令，再经控制屏障函数安全滤波执行；Isaac Lab仿真并部署Unitree Go2机载运行。",
+        "focus": "复现威胁切换阈值与CBF滤波，核对高速障碍下的避碰与目标进展权衡。"
+      }
+    },
+    {
+      "title": "What Can a VLA Learn from the Agent That Calls It? Task-Level Experience Distillation for Embodied Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://arxiv.org/abs/2611.16246",
+      "brief": {
+        "headline": "H2E 导航VLA任务级经验蒸馏",
+        "gist": "VLA常走过目标、提前停或错转后无法恢复；LLM规划器能纠正但反复调用耗时耗token。把成功会话蒸馏成一条示范，让VLA单独执行。",
+        "basis": "论文摘要",
+        "method": "输入原任务指令下的成功会话；将规划器与VLA的动作统一映射为可执行动作，绕路步保留观测但屏蔽损失，近目标处补终止标签，第二轮从失败点续演示范恢复；输出可独立运行的VLA。",
+        "focus": "核对绕路步损失掩码、终止标签判定与失败点重启的动作映射细节。"
+      }
+    },
+    {
+      "title": "Forward-Facing Near-Infrared Adds Little to Colour for Farm-Machinery Traversability: A Site-Disjoint Evaluation of Sensor-Dependent Spatial Leakage",
+      "kind": "arXiv",
+      "topics": [
+        "语义空间导航"
+      ],
+      "source": "https://arxiv.org/abs/2609.13265",
+      "brief": {
+        "headline": "农机可通行性 近红外与彩色对比",
+        "gist": "白天农田尤其田埂分割中，按序列划分让空间相关帧泄漏，夸大近红外优势；改为按录制地点严格留出后，四种配置都未稳定超过彩色。",
+        "basis": "论文摘要",
+        "method": "输入AI Hub自动驾驶语料的彩色、近红外、亮度对照与融合四种配置；按地点留出并轮换留出站点，做五类可通行性分割评测；输出跨站点泛化对比结论。",
+        "focus": "核对站点划分是否空间不相交，单站点增益在轮换留出后能否复现。"
+      }
+    },
+    {
+      "title": "Multiple Shooting-Based NMPC for Differential-Drive Mobile Robot Navigation",
+      "kind": "Crossref Journal",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.30871/jaic.v10i6.14197",
+      "brief": {
+        "headline": "多重打靶NMPC差速机器人导航",
+        "gist": "差速机器人跟踪8字轨迹时同时存在一个静态与一个动态障碍，已有单打靶方案未评测该情形；改用多重打靶NMPC兼顾跟踪与避障。",
+        "basis": "论文摘要",
+        "method": "输入参数化8字参考与障碍信息；状态与控制同为决策变量并加连续性约束，ROS 2节点用CasADi建模、IPOPT求解，Gazebo十次测试；输出控制序列，位置RMSE约0.376m。",
+        "focus": "核对十次运行RMSE均值方差，及动静态障碍安全约束是否全部满足。"
+      }
+    },
+    {
+      "title": "Chaotic voltage modulation for mobile robot navigation using Julia fractal multi-wing attractors",
+      "kind": "Crossref Journal",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.35784/iapgos.9761",
+      "brief": {
+        "headline": "Julia多翼混沌电压调制导航",
+        "gist": "为差速轮式机器人生成混沌运动信号 构造有理饱和非线性的三维混沌系统，经Julia分形变换得多翼吸引子，再调制电机电压。",
+        "basis": "论文摘要",
+        "method": "输入混沌状态；以f u  u/ 1+k u  替换符号函数， x+iy  m生成m个翼、α调节空间幅度；经含运动学、刚体与直流电机电枢的七阶模型和H桥变换输出轮端电压。",
+        "focus": "核对正Lyapunov指数、Kaplan-Yorke维数，及m与α对翼数和范围的控制。"
+      }
+    },
+    {
+      "title": "Affordance-Based Mobile Robot Navigation Among Movable Obstacles",
+      "kind": "IROS",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.1109/iros45743.2020.9341337",
+      "brief": {
+        "headline": "可移动障碍中的可供性导航",
+        "gist": "仅标题 机器人在可搬动障碍物环境中，依据物体可供性判断能否推移或搬开，从而打通通行路径。",
+        "basis": "仅据标题",
+        "focus": "待正文确认可供性定义、可移动性判定与导航决策方式。"
+      }
+    },
+    {
+      "title": "Autonomous mobile robot navigation in uneven and unstructured indoor environments",
+      "kind": "IROS",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.1109/iros.2017.8202145",
+      "brief": {
+        "headline": "不平整非结构化室内自主导航",
+        "gist": "仅标题 面向地面起伏不平、布局缺乏结构的室内场景，实现移动机器人自主导航。",
+        "basis": "仅据标题",
+        "focus": "待正文确认地形感知手段与不平地面通过性的评测设置。"
+      }
+    }
+  ]
+}
