@@ -1,0 +1,42 @@
+{
+  "id": "arXiv-2612.35640",
+  "source": "https://arxiv.org/abs/2612.35640",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "离散视觉语言导航系统存在规划-执行差距：规划器预测动作块，而智能体逐步执行命令，无法响应执行过程中出现的障碍",
+      "Abstract: Discrete vision-language navigation systems face a critical planning-execution gap"
+    ],
+    "architecture": [
+      "分层架构，在冻结的VLM规划器FantasyVLN与Habitat模拟器之间插入学习到的低层控制器",
+      "We address this with a hierarchical architecture that inserts a"
+    ],
+    "input": [
+      "控制器每步接收深度观测和VLM命令，并包含4维命令独热向量和3维本体感知向量，融合为135维表示",
+      "This embedding is concatenated with the 4 dimensional command one"
+    ],
+    "output": [
+      "控制器决定执行、覆盖或保持位置，actor头输出5动作空间的对数几率",
+      "The controller operates at every action step, receiving depth observations"
+    ],
+    "training": [
+      "144K参数紧凑CNN策略使用PPO训练，并采用预录VLM序列的离线回放，消除单GPU训练的推理开销",
+      "Our compact CNN policy (144K parameters) trains with Proximal Policy"
+    ],
+    "protocol": [
+      "在HM3D minival的100个回合上评估",
+      "On Habitat Matterport 3D (HM3D) minival across 100 episodes, our"
+    ],
+    "results": [
+      "控制器实现22%无碰撞导航、99%任务完成率和86.6% VLM意图率；原始VLM执行为6%无碰撞和100%停止率",
+      "On Habitat Matterport 3D (HM3D) minival across 100 episodes, our"
+    ],
+    "limits": [
+      "消融显示碰撞惩罚和接近塑形奖励项都必不可少：移除碰撞惩罚使碰撞增加96倍，移除接近塑形导致过度保守并拒绝71%前进命令",
+      "Removing collision penalty increases collisions 96-fold while removing proximity shaping"
+    ]
+  },
+  "run": "51414227914"
+}

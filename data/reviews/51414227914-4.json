@@ -1,0 +1,42 @@
+{
+  "id": "arXiv-2612.36216",
+  "source": "https://arxiv.org/abs/2612.36216",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "扩散式导航策略通常生成运动增量序列，推理误差会累积并损害生成轨迹的可执行性与几何质量",
+      "Diffusion-based navigation policies commonly generate sequences of motion increments, causing"
+    ],
+    "architecture": [
+      "提出以绝对轨迹表示为中心的扩散策略ArcDP，保留轨迹点全局几何相关性并消除增量表示带来的误差累积，使训练、推理和执行围绕同一轨迹对象运行",
+      "While preserving the global geometric correlations of trajectory points during"
+    ],
+    "output": [
+      "通过n步去噪从初始噪声轨迹推理得到干净轨迹，并在推理时排序候选、恢复物理尺度并执行适应",
+      "We infer a clean trajectory 𝒳0\\mathcal{X}_{0} from 𝒳n\\mathcal{X}_{n} and 𝒞\\mathcal{C}"
+    ],
+    "training": [
+      "按照导航条件构造有序轨迹桥，引入粗粒度几何先验；通过几何重采样和归一化组织多源训练样本，并在归一化轨迹空间中以任务条件导航锚点约束轨迹端点",
+      "To guide trajectory generation, we construct a novel Ordered Trajectory"
+    ],
+    "path": [
+      "每个规划步定义当前机器人本体坐标系中的轨迹变量，推理时通过n步去噪得到清洁轨迹",
+      "At each planning step tt, define 𝐩i=[xi,yi,φi]⊤\\mathbf{p}_{i}=[x_{i},y_{i},\\varphi_{i}]^{\\top} as a trajectory"
+    ],
+    "protocol": [
+      "在Scene-N1的PointGoal任务与无目标探索任务中评估，并进行室内外真实世界实验与消融研究",
+      "On the PointGoal task in Scene-N1, ArcDP ranks highest in"
+    ],
+    "results": [
+      "在Scene-N1的PointGoal任务中总体成功率77.7%、按路径长度加权的成功率74.5%；无目标探索总体探索面积127.6平方米、回合时长63.5秒，并在Unitree Go2与G1上验证部署可行性",
+      "On the PointGoal task in Scene-N1, ArcDP ranks highest in"
+    ],
+    "limits": [
+      "未来工作可将空间可解释性和机器人运动约束引入去噪，以改善复杂环境中的可执行性",
+      "Future work can leverage its spatial interpretability and robot motion"
+    ]
+  },
+  "run": "51414227914"
+}

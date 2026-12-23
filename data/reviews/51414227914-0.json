@@ -1,0 +1,14 @@
+{
+  "id": "ORB-SLAM3",
+  "source": "https://arxiv.org/abs/2007.11898",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "limits": [
+      "立体视觉系统通常假设立体帧已校正，但该假设限制性强且许多应用中不合适或不可行",
+      "both images are transformed to pin-hole projections using the same"
+    ]
+  },
+  "run": "51414227914"
+}

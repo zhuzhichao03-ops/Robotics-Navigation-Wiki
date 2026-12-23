@@ -1,0 +1,34 @@
+{
+  "id": "OpenScene",
+  "source": "https://arxiv.org/abs/2211.15654",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "模型预测3D场景点的稠密特征，并与文本和图像像素共同嵌入CLIP特征空间。",
+      "We propose OpenScene, an alternative approach where a model predicts"
+    ],
+    "training": [
+      "采用零样本方法实现任务无关训练；模型训练无需任何标注的3D数据。",
+      "Our approach is effective at identifying objects, materials, affordances, activities,"
+    ],
+    "path": [
+      "用于零样本3D语义分割时，先为每个3D点推断CLIP特征，再根据与任意类别标签嵌入的相似度进行分类。",
+      "For example, to perform SOTA zero-shot 3D semantic segmentation it"
+    ],
+    "protocol": [
+      "对每个物体类别（除“other”外）将文本提示改为“a XX in a scene”，如“a chair in a scene”，该简单提示工程在ScanNet评估中为LSeg集成模型带来+2.3 mIoU提升。",
+      "With such a simple modification, we observe +2.3 mIoU performance"
+    ],
+    "results": [
+      "该简单修改在ScanNet评估中为LSeg集成模型带来+2.3 mIoU提升。",
+      "With such a simple modification, we observe +2.3 mIoU performance"
+    ],
+    "limits": [
+      "推理算法或可在测试时图像存在时通过更早融合更好地利用像素特征，但此前尝试成效有限。",
+      "First, the inference algorithm could probably take better advantage of"
+    ]
+  },
+  "run": "51414227914"
+}
