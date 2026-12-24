@@ -1,0 +1,356 @@
+{
+  "date": "2026-12-25",
+  "run": "51634259664",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 155 条",
+    "arXiv RSS cs.CV ✓ · 303 条",
+    "arXiv RSS cs.AI ✓ · 453 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 2 条",
+    "Crossref ICRA ✓ · 40 条",
+    "Crossref IROS ✓ · 37 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 4 条",
+    "GitHub robot-navigation ✓ · 30 条",
+    "GitHub vision-language-navigation ✓ · 16 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2612.37792 正文 ✓",
+    "read · qwen4-max ✓ · 2367 tokens",
+    "review · MiniMax-M4 ✓ · 6167 tokens",
+    "2612.37792 复核 ✓",
+    "草稿 2612.37792 ✓",
+    "2612.38133 正文 ✓",
+    "read · qwen4-max ✓ · 2333 tokens",
+    "MiniMax-M4 ⚠ Incomplete，本次任务跳过该服务",
+    "review · deepseek-flash ✓ · 3106 tokens",
+    "2612.38133 复核 ✓",
+    "草稿 2612.38133 ✓",
+    "2612.38127 正文 ✓",
+    "read · qwen4-max ✓ · 2149 tokens",
+    "review · deepseek-flash ✓ · 2898 tokens",
+    "2612.38127 复核 ✓",
+    "草稿 2612.38127 ✓",
+    "2612.38358 正文 ✓",
+    "read · qwen4-max ✓ · 2364 tokens",
+    "review · deepseek-flash ✓ · 3154 tokens",
+    "2612.38358 复核 ✓",
+    "草稿 2612.38358 ✓",
+    "2612.39390 正文 ✓",
+    "read · qwen4-max ✓ · 2283 tokens",
+    "review · deepseek-flash ✓ · 2212 tokens",
+    "2612.39390 复核 ✓",
+    "草稿 2612.39390 ✓",
+    "read · qwen4-max ✓ · 4066 tokens",
+    "候选速读 ✓",
+    "read · qwen4-max ✓ · 2037 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "NavInOne: Joint Capability Learning for Sequential Multi-Object Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航",
+        "Agentic Navigation",
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.37792",
+      "brief": {
+        "headline": "NavInOne 序列多目标导航一体化",
+        "gist": "连续搜索多个目标时，动作选择与到达判定分开学易脱节；用同一模型联合监督，配持久空间记忆和停止前视觉核验。",
+        "basis": "正文抽样",
+        "method": "单一多模态模型联合训练五项QA任务，配持久空间记忆与停止前可见性校验",
+        "focus": "核对停止前视觉核查的误判率，以及五类问答监督对跨目标记忆传递的增益。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "单一多模态模型联合训练五项QA任务，配持久空间记忆与停止前可见性校验",
+            "evidence": "We present NavInOne, an all-in-one agentic navigation framework built",
+            "position": 321
+          },
+          "input": {
+            "summary": "当前三视角观测、近期视觉历史及任务提示的对话式输入",
+            "evidence": "At each action-chunk boundary, the model first identifies the",
+            "position": 2426
+          },
+          "output": {
+            "summary": "动作块、子目标分解、语义区域识别、同区判断与目标可见性判断",
+            "evidence": "We jointly train πθ\\pi_{\\theta} on five QA tasks: action",
+            "position": 2013
+          },
+          "limits": {
+            "summary": "成功率仍偏低，扩大场景与轨迹后仅11.40%",
+            "evidence": "5(c,d) shows that increasing scenes from 53 to 212",
+            "position": 5281
+          }
+        },
+        "review": "### 字段核查\n\n| 字段 | 结论 | 核查意见 |\n|---|---|---|\n| **method** | **基本支持** | 材料明确说明五项能力共享单一多模态模型、联合训练五项QA任务；运行时维护空间记忆，并在执行 `STOP` 前校验目标可见性。建议将“持久”限定为**同一导航过程/子目标之间持续维护**，材料未证明跨回合持久。 |\n| **input** | **部分支持** | 五项任务共用多模态对话接口和任务特定提示，但视觉输入并不相同：区域识别使用当前三视角及近期前视历史；可见性判断使用最多五个近期时刻的三视角；同区判断还使用当前及已存全景。草稿把输入统一概括为“当前三视角+近期历史”，过度泛化。 |\n| **output** | **部分支持** | 五项输出可对应为：动作预测、子目标分解、语义区域类别、同区判断、目标可见性判断。材料提到运行时使用“动作块”，但所给片段未直接证明动作预测QA的输出粒度就是动作块。 |\n| **limits** | **部分支持** | 材料明确给出：212个场景下，训练回合从2,000增至19,977时，SR从6.14%升至11.40%。但“仍偏低”是评价性判断；“轨迹”应改为“回合/episode”；11.40%也不能据此认定为总体或主实验成功率。草稿还遗漏了明确限制：终点吸附可能落在墙后或另一楼层，以及动作空间没有抬头动作。 |\n\n### 不受证据支持的推论\n\n1. 五项QA任务都采用完全相同的“当前三视角+近期视觉历史”输入。\n2. 动作预测任务必然一次输出一个动作块。\n3. 空间记忆会跨任务、跨回合或长期保存；目前只明确其在搜索过程中及子目标间保留。\n4. 11.40%是总体、最终或主实验成功率。\n5. 11.40%足以证明成功率“偏低”。\n6. 缩放实验中的“episode”就是“轨迹”；材料未建立二者等同关系。\n7. 场景数和回合数被同时扩大共同造成11.40%；材料描述的是分别改变两类规模的两组实验。\n\n### 必须人工检查\n\n- **Table 10**：五项QA各自的精确输入、输出及动作预测是否输出动作块。\n- **Algorithm 1及正文**：空间记忆的初始化、重置和保留范围。\n- **Fig. 5(c,d)及对应结果表**：SR定义、数据集/评测划分，以及11.40%与主实验的关系。\n- **数据统计**：19,977 episodes与19,977条DFS轨迹是否为同一计数。\n- **限制章节**：是否应将终点跨墙/跨楼层和无抬头动作纳入最终“limits”字段。"
+      }
+    },
+    {
+      "title": "ResetGuard: Preparing Context Resets Ahead of Demand in On-Device Streaming Vision-Language Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航",
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.38133",
+      "brief": {
+        "headline": "ResetGuard 流式VLN重置预热",
+        "gist": "流式VLN平均决策达标，却在重建有界上下文时卡顿；按观测身份复用视觉特征，并提前在隔离KV中算好确定性重置前缀。",
+        "basis": "正文抽样",
+        "method": "免训练按观测身份复用视觉特征，在隔离未来KV中分块预备重置前缀，块间暂停并校验完整计划后激活",
+        "focus": "核对Orin上32步重置2.1s 0.51s，及88回合成功率11.31  17.46 可否复现。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "免训练按观测身份复用视觉特征，在隔离未来KV中分块预备重置前缀，块间暂停并校验完整计划后激活",
+            "evidence": "Exact reuses historical features, and Early also prepares reset",
+            "position": 2501
+          },
+          "input": {
+            "summary": "当前RGB帧（196视觉token）、指令与历史帧、提示模板及重置配置G",
+            "evidence": "At each decision, a SigLIP-family tower [24] projects 196",
+            "position": 1856
+          },
+          "output": {
+            "summary": "每决策最多四个未来动作与生成文本，动作与token与全量重算一致",
+            "evidence": "At each decision, a SigLIP-family tower [24] projects 196",
+            "position": 1856
+          },
+          "limits": {
+            "summary": "共享worker上不间断准备会阻塞在线请求，须块间让出时间给中间决策",
+            "evidence": "Uninterrupted preparation can stall live requests on the shared",
+            "position": 1139
+          }
+        },
+        "review": "以下结论仅依据所给材料，并对草稿字段逐项核对。\n\n**1. 草稿字段核对**\n\n- **method.summary**：“免训练按观测身份复用视觉特征，在隔离未来KV中分块预备重置前缀，块间暂停并校验完整计划后激活”  \n  - 基本有依据。材料明确支持：Exact 按 observation identity 复用视觉特征、不重训练；“isolated future key–value state”；分块准备；块间暂停/恢复；完整计划匹配后才激活。  \n  - 但“重置前缀”应更精确为“下一重置的初始前缀（1,536 token，三块各512）”，且准备结束于当前观测 token 之前。  \n  - “免训练”在材料中是以“without retraining”说明 Exact，尚不足以单独支持“整个方法所有组件均免训练”的宽泛表述。\n\n- **input.summary**：“当前RGB帧（196视觉token）、指令与历史帧、提示模板及重置配置G”  \n  - 当前 RGB 帧、196 visual tokens、指令与历史帧、prompt template、G 均有依据。  \n  - 但 input 字段遗漏了当前动作转换/推理 stride 等对决策有影响的输入信息；材料对 G 的定义含环境步数、历史帧、每次动作数和推理 stride。  \n  - “重置配置G”可保留，但不宜暗示输入只有这些项目。\n\n- **output.summary**：“每决策最多四个未来动作与生成文本，动作与token与全量重算一致”  \n  - “每决策最多四个未来动作”和“生成文本/动作”有依据；“与全量重算一致”在材料中限定于 **common inputs**，且具体为 Exact/Early 与 Full 在 Q8_0 下比较的 36,857 个决策。  \n  - 草稿缺少“common inputs”这一关键限定，不能表述为所有情况下必然一致。  \n  - “生成文本”对应材料中的 generated tokens/text，但应说明是相同输入条件下匹配。\n\n- **limits.summary**：“共享worker上不间断准备会阻塞在线请求，须块间让出时间给中间决策”  \n  - “Uninterrupted preparation can stall live requests on the shared worker”有直接依据。  \n  - “须块间让出时间给中间决策”是合理概括，但材料更精确说 preparation 可在 transformer blocks 之间暂停，使 live service 使用同一 worker。  \n  - 还应补充：块恢复需恢复 residuals、inputs、target positions；共享激活可能被在线服务覆盖。材料未给出“必须让出多少时间”的具体规则。\n\n**2. 不受证据支持的推论**\n\n- 不能据此说 **Early/Early-latest 一定提升最终导航成功率**。主研究中 Early-FIFO 的未加权不一致对为 10 vs 4，但 McNemar p=0.1796，不支持统计显著；支持性研究中 Early-FIFO 对 Exact-FIFO 有显著结果，但这是特定对照，不能外推到所有部署或策略。\n- 不能把“平均决策预算满足”推成“任意时刻不卡顿”。材料明确区分平均预算与重建时的停顿，且零空闲预算下块恢复虽减少某些长尾，却可能增加 reset-exposed preparation 时间。\n- 不能将“动作和 token 一致”推广到所有输入、所有 checkpoint、所有运行条件。材料只在共同输入和所述 Q8_0/Full 比较中报告一致。\n- 不能将“隔离未来KV”理解为完全没有共享资源风险。材料说明 live service 可覆盖共享 activations，需要保存并恢复块状态。\n- 不能将 Exact/Early 的 token/action 匹配直接等同于相同端到端轨迹或任务结果；材料明确指出，提前交付动作会改变后续观测，轨迹与结果可以不同。\n- 不能据支持性研究的 0.0092 Holm 校正 p 值，推断该方法在所有应用场景都具有统计显著优势。\n\n**3. 必须人工检查的问题**\n\n- 草稿是否在所有地方明确写出“common inputs”限定，尤其是 output 字段。\n- “免训练”是否仅针对 Exact 的视觉特征复用，还是被错误扩大为整套方法。\n- 输入字段是否遗漏 G 的完整定义、动作转换或推理 stride。\n- 是否区分了 Exact、Early、Prefix、Prefix+Chunk、Whole 等不同生命周期/控制条件，避免把某一种实验结果泛化到整个系统。\n- 是否明确块恢复的保存/恢复内容，以及共享 worker 上 live service 覆盖共享激活的风险。\n- 是否检查所有性能结论的适用条件，包括 checkpoint、32/64-step reset、Jetson AGX Orin、ROS boundary、FIFO/latest 调度和 idle budget。\n- 是否避免将统计不显著的主研究结果写成显著提升。\n- 是否注意材料文本存在截断或残缺处，如 “32-step re” 和 “raises reset-exposed preparation from 56.7 to 136…”；相关数值与结论需回原文核对后才能引用。"
+      }
+    },
+    {
+      "title": "Propose, then Execute: A Fine-Tuned VLM Navigator with a Lattice Map Executor for Human-Aware VLN",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.38127",
+      "brief": {
+        "headline": "提议-执行 人机共存VLN导航",
+        "gist": "既要跟随路线指令又要避开走动的人 VLM只提短距移动，地图执行器用RGB-D与位姿做lattice A 避碰规划。",
+        "basis": "正文抽样",
+        "method": "路线解释与规划分离：VLM提议短移动，地图执行器用格A*执行，RFT与GRPO训练",
+        "focus": "核对300个val_unseen上仅加执行器20.58 38.57、最终45.05与官方复现检查。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "路线解释与规划分离：VLM提议短移动，地图执行器用格A*执行，RFT与GRPO训练",
+            "evidence": "We separate route interpretation from motion planning.",
+            "position": 120
+          },
+          "input": {
+            "summary": "英文指令与前向RGB-D视图及自身位姿；导航器仅用RGB，深度位姿归执行器",
+            "evidence": "It receives an English instruction and a forward-facing RGB-D",
+            "position": 784
+          },
+          "output": {
+            "summary": "文本局部目标转为离散动作序列：前进0.25m、转15°、俯仰或停止",
+            "evidence": "It can move forward 0.25 m, turn 15∘15^{\\circ} left",
+            "position": 950
+          },
+          "limits": {
+            "summary": "单前向相机漏检细腿、悬垂物与低矮杂物；一次碰撞即可能判失败",
+            "evidence": "Geometry from a single forward camera misses thin legs,",
+            "position": 4610
+          }
+        },
+        "review": "**草稿字段核查**\n\n- **method.summary**：基本受支持。“路线解释与规划分离”“地图执行器用格A*”“RFT与GRPO训练”均有依据；但正文还写明GRPO最终运行被推迟、提交的是RFT，且网格执行器还使用24个朝向与相机俯仰状态，草稿概括略简。\n- **input.summary**：受支持。正文明确导航器接收英文指令与RGB图像，深度和位姿保留给执行器。\n- **output.summary**：受支持但需校正：文本提议并非直接转为动作序列，而是被量化为至多3个原语并整合为相对目标位置和航向，再由执行器规划；此外还允许“环视”更新地图，且环视帧不进入导航器历史。草稿遗漏了“目标须移动才交给执行器”“仅转向答案直接执行”等条件。\n- **limits.summary**：受支持。单前向相机几何会漏掉细腿、悬垂物和低矮杂物；一次调整后的碰撞可能使原本成功的停止失效。但“一次碰撞即可能判失败”宜改为“一次调整后的碰撞就可能使原本成功的停止失效”，避免表述成任何碰撞必然失败。\n\n**不受证据支持的推论**\n\n1. 不能由草稿推断导航器输出的是“离散动作序列”；它输出文本目标，动作序列由执行器经状态格A*产生。\n2. 不能把支持的动作原语列表直接等同于导航器输出格式；原语属于执行器动作格。\n3. 不能推断深度或位姿完全不参与导航器训练与执行流程；它们只是不由导航器作为输入读取，执行器及在环训练会使用。\n4. 不能由“单前向相机漏检”推断系统完全无法处理这些障碍；正文说明有碰撞风险CNN和自车半径/裕量约束，只是风险仍存在。\n5. 不能把“一次碰撞即可能判失败”泛化为所有碰撞均导致失败；正文限定为“adjusted collision”且是“可使原本成功的停止失效”。\n6. 不能由草稿描述推断GRPO是最终提交模型；实际提交为RFT检查点，GRPO带环视运行被推迟。\n7. 执行器的A*并非仅依据静态地图；它还加入人员检测、跟踪、人员邻近惩罚和学习到的逐步碰撞风险。\n\n**必须人工检查的问题**\n\n1. 核对“路线解释与规划分离”的准确边界：导航器仍接收历史RGB并提议文本目标；执行器才做连续位姿/地图规划。\n2. 核对输出规范：提议是否只取前两个分块、每块最多3步、目标最远1.5m；仅转向答案是否绕过执行器。\n3. 核对环视触发条件、360°旋转、恢复俯仰及“环视帧从导航器RGB历史中排除”是否在最终提交版本中启用；正文称提交使用环视，而可复现包默认关闭。\n4. 核对“调整后的碰撞”定义、判定是否与题目规则一致，以及碰撞是否必然或仅可能使原本成功回合失效。\n5. 核对碰撞风险CNN的小patch布局、输入通道、训练/测试场景划分和人员0.5m排除条件；单向前视相机漏检结论是否被风险模型部分补偿。\n6. 核对GRPO与RFT的最终选择依据：局部验证分数接近，但提交选择RFT因其用尽500步预算的回合更少；不要误写为GRPO最终提交。\n7. 核对导航器历史采样细节（最近200视图、至多8个早期视图、当前视图、初始视图兼作历史）与图像裁剪缩放，确认摘要是按模型版本而非泛化描述。"
+      }
+    },
+    {
+      "title": "TrackMotif: Compositional Generalization for Visual Navigation on Nano-Quadrotors",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.38358",
+      "brief": {
+        "headline": "TrackMotif 纳米机未见赛道飞行",
+        "gist": "换新门赛道通常要重训或依赖动捕给速度姿态；改为只用单目相机与陀螺仪，靠两三扇门的基元训练组合泛化。",
+        "basis": "正文抽样",
+        "method": "TrackMotif：在2-3门基元上训练GRU视觉策略，教师DAgger模仿后PPO课程精炼",
+        "focus": "核对无状态估计下未见赛道表现，及基元训练能否覆盖同族任意组合赛道。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "TrackMotif：在2-3门基元上训练GRU视觉策略，教师DAgger模仿后PPO课程精炼",
+            "evidence": "We present TrackMotif, a framework for training visual navigation",
+            "position": 671
+          },
+          "input": {
+            "summary": "单目门分割掩码、陀螺仪机体角速率、剩余门队列的相对位姿",
+            "evidence": "On these primitives, the vision policy observes only the",
+            "position": 2276
+          },
+          "output": {
+            "summary": "无状态估计的机载飞行策略，可连续穿越未见门赛道",
+            "evidence": "The first learned policy to fly unseen gate tracks",
+            "position": 1342
+          },
+          "limits": {
+            "summary": "仅泛化到同族基元组成的赛道，依赖固定基元训练假设",
+            "evidence": "Our key hypothesis is that training on a fixed",
+            "position": 482
+          }
+        },
+        "review": "以下仅依据材料核查。材料是断续摘录，部分句子截断，需结合原文核对。\n\n## 逐字段核查\n\n**method**\n- “在2-3门基元上训练”：部分支持。材料定义基元为 Δp、Δp+1，到 gp+2，“two or three gates”；但“训练”是否只在这些基元上进行，需看训练集构造。\n- “GRU视觉策略”：支持（“The GRU completes every flight…”；“recurrent network”）。\n- “教师DAgger”：支持（“train a teacher policy that observes the true state…vision policy then imitates the teacher using the DAgger algorithm”）。\n- “PPO课程精炼”：支持（“refine the vision policy with PPO…During this refinement, a curriculum…”）。\n\n**input**\n- “单目门分割掩码”：支持（“segmented gate masks from a perception module”；“onboard monocular camera”）。\n- “陀螺仪机体角速率”：支持（“body rates from the gyroscope”）。\n- “剩余门队列的相对位姿”：支持，但应说明是“前方三个门的相对位姿”（“a gate queue of remaining gates and observes the relative poses, 3D position and yaw, of the three gates at its front”）。材料未明确队列长度是否等于全部剩余门。\n\n**output**\n- “无状态估计”：支持（“requires no estimate of the drone’s state”）。\n- “机载飞行策略”：支持（“running entirely onboard a nano-quadrotor”）。\n- “连续穿越未见门赛道”：支持（“fly unseen gate tracks”“completes all unseen tracks in real flights”；另有“flies smoothly”对比停门方法）。\n- 速度“2.8 m/s”等数据不在该字段，不必补。\n\n**limits**\n- “仅泛化到同族基元组成的赛道”：支持（“may be enough to fly any track composed of primitives from the same family”；失败原因包括“a segment lies outside the range of the training primitives”）。\n- “依赖固定基元训练假设”：措辞偏强。材料说“key hypothesis”，是方法假设，不是已证结论；“固定基元”具体指固定“family of primitives”，范围需确认。\n\n## 不受证据支持的推论\n\n1. “可连续穿越未见门赛道”易被读成“任意未见赛道”。材料仅证明四条测试赛道（Circle、Figure-8、Kidney、Random），且失败案例显示对超出训练基元范围的布局会失败。\n2. “无状态估计”不等于“无任何记忆或先验”。策略依赖循环状态，并且输入队列位姿；队列的“相对位姿”由什么以何种方式提供，材料未说明，不能据此断言无外部位置信息。\n3. “GRU是优势来源”不能从记忆消融直接推出普适结论。材料只说GRU优于MLP变体，且“previous gate alone does not explain the advantage”。\n4. 以下内容不在该四字段中被支持，若被补入需删除或另注：nano-quadrotor算力预算、2.8 m/s最高速度、10/10仿真、40次真飞、泛化到未见赛道的高成功率、课程具体阶段。\n5. 材料提到“sim-to-real gap”辨识、分割误差增强、GS仿真器，均未进入草稿；这不构成错误，但若声称“零sim-to-real”则无证据。\n\n## 必须人工检查的问题\n\n1. **队列输入实现**：队列是否包含全部剩余门？队列相对位姿由机载可得信息算出，还是由外部提供？这决定“无状态估计”的边界。\n2. **基元数量与训练范围**：训练基元是“二到三门”还是仅“short sequences of two or three gates”？训练集是否穷尽同族基元，或仅抽样？\n3. **泛化结论范围**：四赛道是否涵盖材料所述“同族基元”的全部分布？“Random”赛道是否超出同族同分布？\n4. **对单目+陀螺仪的依赖**：门分割、位姿与队列是否都机载计算；“运行在nano-quadrotor算力预算内”的实际频率与算力负载。\n5. **失败边界**：材料已列感知丢失（8 m远门）、不可区分状态等失败；草稿limits需补入这些边界，否则可能误导。\n6. **核查证据位置引用**：position 2276显示“observes only the”截断；position 482显示“training on a fixed”截断。应核对完整原文，确认无断章取义。\n7. **“连续穿越”表述**：指单次起飞不中断飞完整赛道，还是指不问停；两者证据不同，应明确。"
+      }
+    },
+    {
+      "title": "SPM-Nav: Persistent Space--Portal Memory for Zero-Shot Object Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.39390",
+      "brief": {
+        "headline": "SPM-Nav 零样本物体目标导航",
+        "gist": "未知环境长时搜索中证据与进度零散、重访难复用 Space存区域语义与正负证据，Portal存已验证连通，据此调节搜索力度。",
+        "basis": "正文抽样",
+        "method": "SPM-Nav：持久空间—门户记忆结合自适应空间搜索的零样本导航",
+        "focus": "核对负面证据与进度记录能否减少重复探查，Portal连通在重访时的复用效果。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "SPM-Nav：持久空间—门户记忆结合自适应空间搜索的零样本导航",
+            "evidence": "To address this issue, SPM-Nav presents a zero-shot object",
+            "position": 340
+          },
+          "input": {
+            "summary": "机器人视觉观测与目标类别检测结果",
+            "evidence": "A target-presence score is computed from the filtered target-class",
+            "position": 5988
+          },
+          "output": {
+            "summary": "空间优先级与探索导航动作，实现目标搜索",
+            "evidence": "For the core ablations, the average number of executed",
+            "position": 2327
+          }
+        },
+        "review": "- **method 字段**：草稿“SPM-Nav：持久空间—门户记忆结合自适应空间搜索的零样本导航”有部分证据支持：材料称 SPM-Nav 是零样本目标导航框架，以 Persistent Space–Portal Memory 为中心，并采用 Memory-Conditioned Adaptive Space Search；但没有给出可直接支持完整中文措辞的原句，尤其“结合”和“零样本导航”的组合表述需要核对原文措辞。\n- **input 字段**：草稿“机器人视觉观测与目标类别检测结果”证据不足。材料支持“target-presence score 由过滤后的目标类别检测计算”，也提到视觉证据、语义观测；但“机器人视觉观测与目标类别检测结果”作为输入总述，未由所给证据完整支持，且未说明是否还包括运动、地图、历史记忆等输入。\n- **output 字段**：草稿“空间优先级与探索导航动作，实现目标搜索”证据部分支持。材料支持空间优先级更新、自适应空间搜索、探索目标选择及目标搜索框架；但所引证据只谈“executed actions”数量，不能直接证明输出就是“空间优先级与探索导航动作”这一组合，也不能单独证明“实现目标搜索”为该字段输出摘要。\n\n**不受证据支持的推论**\n1. 由“zero-shot object navigation framework”直接推出草稿 method 的完整中文组合，缺少逐字依据。\n2. 将 input 概括为“机器人视觉观测与目标类别检测结果”，遗漏或未核对其他输入，属于过度概括。\n3. 将 output 确定为“空间优先级与探索导航动作”，证据未明确输出接口或动作表示。\n4. 用 Avg. Steps 的片段支持 output 摘要属于证据—结论不匹配。\n\n**必须人工检查的问题**\n1. 核对 method 中“持久空间—门户记忆”“自适应空间搜索”“零样本导航”的原文对应关系及译法。\n2. 明确 input 的完整定义：是原始观测、检测分数、记忆状态，还是多项输入的组合。\n3. 明确 output 的实际定义：空间优先级、探索目标、导航动作，还是控制器内部状态；避免混用。\n4. 核实所引位置和片段是否真正对应各字段，而非仅关键词相关。\n5. 检查是否把方法概述、实验指标或实现细节误写为输入/输出摘要。"
+      }
+    },
+    {
+      "title": "C-NAV: Towards Self-Evolving Continual Object Navigation in Open World",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2510.20685",
+      "brief": {
+        "headline": "C-NAV 开放世界持续物体导航",
+        "gist": "训练依赖静态轨迹与固定类别，难适应新物体又易遗忘旧知识；提出持续物体导航基准，用蒸馏与回放双路径抗遗忘。",
+        "basis": "论文摘要",
+        "method": "输入不断新增类别的多模态观测；特征蒸馏对齐多模态表示以保表示一致，动作解码器内时序特征回放以保策略一致，另含自适应机制（摘要截断）；输出持续导航策略与基准。",
+        "focus": "核对新类别习得与旧知识遗忘的权衡，以及蒸馏、回放各自的消融贡献。"
+      }
+    },
+    {
+      "title": "HumanoidVLN: A Physics-Grounded Simulator and Benchmark for Vision-Language Navigation Across Diverse Humanoid Embodiments",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2608.12860",
+      "brief": {
+        "headline": "HumanoidVLN 人形导航仿真基准",
+        "gist": "双足行走有物理约束、机型形态各异、行走使第一视角相机晃动，轮式基准无法覆盖；用Isaac Sim搭四款人形统一评测。",
+        "basis": "论文摘要",
+        "method": "输入语言指令与自我视角观测；RL行走策略加可互换PD/MPC路径跟踪的分层控制，支持G1/H1等10 12下肢自由度、1.17 1.80m机型；输出导航执行与基准评测。",
+        "focus": "核对新机型与NaVILA、DualVLN等模型的接入改动量，及相机抖动对导航的影响。"
+      }
+    },
+    {
+      "title": "AdaGeoVLN: Selective Geometry Across Representation Depth and Navigation Time for Vision-Language Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2609.18789",
+      "brief": {
+        "headline": "AdaGeoVLN 分层几何流式导航",
+        "gist": "几何基础模型该用哪层特征、历史几何证据如何留存不明确；改为分层注入并按需保留历史几何状态。",
+        "basis": "论文摘要",
+        "method": "输入指令与连续观测；VGGT浅/中/深层特征分别耦合策略各阶段，按指令相关性、几何置信度、转移新颖度在每层预算内保留全局注意力KV作记忆；输出流式导航动作。",
+        "focus": "在R2R-CE上复现分层融合与KV保留三准则的消融及内存预算设置。"
+      }
+    },
+    {
+      "title": "Visual navigation with efficient ConvNet features",
+      "kind": "IROS",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://doi.org/10.1109/iros.2017.8206428",
+      "brief": {
+        "headline": "高效ConvNet特征视觉导航",
+        "gist": "仅标题 以高效卷积网络提取的视觉特征支撑视觉导航，关注意征提取的效率。",
+        "basis": "仅据标题",
+        "focus": "需查原文确认所用ConvNet骨干、特征形式与效率衡量指标。"
+      }
+    },
+    {
+      "title": "Building maps for autonomous navigation using sparse visual SLAM features",
+      "kind": "IROS",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.1109/iros.2017.8202316",
+      "brief": {
+        "headline": "稀疏视觉SLAM特征建图",
+        "gist": "仅标题 利用视觉SLAM产生的稀疏特征点构建地图，供自主导航使用。",
+        "basis": "仅据标题",
+        "focus": "核对稀疏特征地图如何支持定位与路径规划、地图规模与存储。"
+      }
+    },
+    {
+      "title": "Bravo-Robots/microduck-mujoco-vision-predictive-navigation",
+      "kind": "GitHub",
+      "topics": [
+        "预测式导航"
+      ],
+      "source": "https://github.com/Bravo-Robots/microduck-mujoco-vision-predictive-navigation",
+      "brief": {
+        "headline": "MicroDuck视觉预测导航仿真",
+        "gist": "用途 在MuJoCo中为MicroDuck小型机器人做RGB障碍检测、预测式导航与动作相关跌倒预判。",
+        "basis": "项目简介",
+        "method": "输入RGB图像与候选动作；仿真内做障碍检测与动作条件下的跌倒预测，输出导航决策与跌倒风险提示。",
+        "focus": "核对MuJoCo场景配置、障碍检测标注与跌倒预测的动作条件建模方式。"
+      }
+    },
+    {
+      "title": "david2526IA/microduck-mujoco-vision-predictive-navigation",
+      "kind": "GitHub",
+      "topics": [
+        "预测式导航"
+      ],
+      "source": "https://github.com/david2526IA/microduck-mujoco-vision-predictive-navigation",
+      "brief": {
+        "headline": "MicroDuck视觉预测导航副本",
+        "gist": "用途 同为MicroDuck在MuJoCo中的RGB障碍检测、预测式导航与动作条件跌倒预测项目。",
+        "basis": "项目简介",
+        "method": "输入RGB与动作序列；仿真中检测障碍并预测执行该动作是否跌倒，输出导航动作与风险预警。",
+        "focus": "核对与同名仓库的差异、依赖版本及跌倒预测评估脚本是否可运行。"
+      }
+    }
+  ]
+}
