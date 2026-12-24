@@ -1,0 +1,38 @@
+{
+  "id": "arXiv-2612.38133",
+  "source": "https://arxiv.org/abs/2612.38133",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "流式视觉语言导航策略虽满足平均决策预算，但在重建有界上下文时会卡顿",
+      "Abstract: A streaming vision-language navigation policy can meet its average"
+    ],
+    "architecture": [
+      "ResetGuard通过Exact和Early生命周期实现按观察身份复用视觉特征、隔离未来KV准备及验证激活",
+      "ResetGuard turns predictable context reconstruction into identity-scoped feature reuse, isolated"
+    ],
+    "output": [
+      "策略输出动作和生成token，重置请求激活准备好的状态",
+      "Across two official StreamVLN checkpoints and 32- and 64-step resets,"
+    ],
+    "training": [
+      "Exact复用视觉特征不需要重新训练",
+      "ResetGuard's Exact lifecycle reuses visual features by observation identity without"
+    ],
+    "path": [
+      "Early在隔离的未来KV状态中准备确定性重置前缀，并在工作线程的Transformer块之间恢复准备，只有与重置请求匹配的完整计划才激活",
+      "Preparation resumes between transformer blocks on the live worker, and"
+    ],
+    "protocol": [
+      "在两个官方StreamVLN检查点和32及64步重置下，与完整重计算比较动作和生成token",
+      "Across two official StreamVLN checkpoints and 32- and 64-step resets,"
+    ],
+    "results": [
+      "两个官方StreamVLN检查点和两种重置周期下，Exact和Early在共同输入上与Full的动作及生成token匹配",
+      "Across both official StreamVLN checkpoints and both reset periods, Exact"
+    ]
+  },
+  "run": "51647346542"
+}

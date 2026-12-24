@@ -1,0 +1,42 @@
+{
+  "id": "arXiv-2612.37792",
+  "source": "https://arxiv.org/abs/2612.37792",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "顺序物体搜索需跨搜索携带经验并判断每个目标是否到达",
+      "Abstract: Completing a sequence of object searches requires more than"
+    ],
+    "architecture": [
+      "NavInOne为全合一智能导航框架，由单一多模态模型共享动作选择、空间理解、目标组织和完成评估能力，并通过持久空间记忆与视觉检查引导后续搜索",
+      "We present NavInOne, an all-in-one agentic navigation framework built around"
+    ],
+    "input": [
+      "五个QA任务共享多模态对话接口并使用任务特定提示，输入包括轨迹观测和全景图",
+      "All tasks share a multimodal conversational interface with task-specific prompts."
+    ],
+    "output": [
+      "模型输出动作选择、子目标分解、语义区域识别、同区域判断和目标可见性判断",
+      "These capabilities share a single multimodal model, whose predictions guide"
+    ],
+    "training": [
+      "联合训练πθ于五个QA任务，区域识别答案为轨迹观测的标注语义类别，同区域判断使用同区域全景为正对、同类不同实例全景为负对",
+      "These capabilities share a single multimodal model, whose predictions guide"
+    ],
+    "path": [
+      "运行时框架维护空间记忆和任务状态并执行模型决策",
+      "A runtime harness maintains this memory and task state and"
+    ],
+    "protocol": [
+      "Galbot G1部署无真实世界微调，使用相同任务协议和运行配置自主执行，每任务最多五次尝试并在首次成功时停止",
+      "We deploy the model from the main experiments on a"
+    ],
+    "limits": [
+      "真机十项任务首试30%、两次内80%、五次内90%",
+      "As shown in Table 12, NavInOne completes 30% of the"
+    ]
+  },
+  "run": "51647346542"
+}
