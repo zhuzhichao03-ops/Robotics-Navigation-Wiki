@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-26",
+  "run": "51821415009",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 134 条",
+    "arXiv RSS cs.CV ✓ · 301 条",
+    "arXiv RSS cs.AI ✓ · 401 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 2 条",
+    "Crossref ICRA ✓ · 40 条",
+    "Crossref IROS ✓ · 37 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 4 条",
+    "GitHub robot-navigation ✓ · 30 条",
+    "GitHub vision-language-navigation ✓ · 17 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2612.40520 正文 ✓",
+    "read · qwen4-max ✓ · 2342 tokens",
+    "MiniMax-M4 ⚠ Incomplete，本次任务跳过该服务",
+    "review · deepseek-flash ✓ · 2919 tokens",
+    "2612.40520 复核 ✓",
+    "草稿 2612.40520 ✓",
+    "2612.41073 正文 ✓",
+    "read · qwen4-max ✓ · 2709 tokens",
+    "review · deepseek-flash ✓ · 2734 tokens",
+    "2612.41073 复核 ✓",
+    "草稿 2612.41073 ✓",
+    "2612.40565 正文 ✓",
+    "read · qwen4-max ✓ · 2768 tokens",
+    "review · deepseek-flash ✓ · 2924 tokens",
+    "2612.40565 复核 ✓",
+    "草稿 2612.40565 ✓",
+    "2607.25219 正文 ✓",
+    "read · qwen4-max ✓ · 2402 tokens",
+    "review · deepseek-flash ✓ · 2416 tokens",
+    "2607.25219 复核 ✓",
+    "草稿 2607.25219 ✓",
+    "read · qwen4-max ✓ · 2846 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "Semi-Supervised Inverse Dynamics Models: Labeling Human Videos with Robot Actions",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.40520",
+      "brief": {
+        "headline": "半监督逆动力学 给人视频打动作标签",
+        "gist": "人类视频没有动作标签，只用机器人数据训的逆动力学模型因人机形态差异在人视频上预测不准；用教师伪标签联合训练学生模型来改善。",
+        "basis": "正文抽样",
+        "method": "半监督IDM：教师用机器人数据生成人类视频伪动作，学生再共训练",
+        "focus": "核对伪动作与跟踪器实测真值的差距，以及与潜动作、视觉SLAM基线的对比设置。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "半监督IDM：教师用机器人数据生成人类视频伪动作，学生再共训练",
+            "evidence": "In this work, we present Semi-Supervised IDM, which leverages",
+            "position": 432
+          },
+          "input": {
+            "summary": "机器人与人类视频的相邻两帧观测，含腕部与前置视角",
+            "evidence": "In Stage 2, we co-train a student IDM on",
+            "position": 865
+          },
+          "output": {
+            "summary": "两帧间相对法兰位姿动作：三平移、滚转俯仰偏航角及夹爪状态",
+            "evidence": "Each arm’s action consists of the three translation components",
+            "position": 2157
+          },
+          "limits": {
+            "summary": "伪动作精度受教师跨域迁移能力限制，需舍弃前置视角",
+            "evidence": "Because the teacher is trained only on robot data,",
+            "position": 2318
+          }
+        },
+        "review": "**逐项核查**\n\n| 字段 | 核查结论 | 依据 |\n|---|---|---|\n| method | 基本成立。教师只在机器人数据上训练、为人类视频生成伪动作，学生共训练，与资料一致 | 摘要与 Stage 1/2 描述 |\n| input | 基本成立，但概括过粗。应区分：教师只看腕部视角，学生看腕部+前置视角；且是相隔 k 步的帧对，机器人数据 k∈{1,…,8}，人类视频用相邻帧 | “using only the wrist views” / “using both wrist and front views”；“frame gaps k∈{1,…,8}… adjacent frames on human videos” |\n| output | 基本成立。相对法兰位姿的三平移、RPY 角和夹爪状态；但资料在“gripper st…”处截断，夹爪状态的具体编码（开合取值/维度）不可见 | “three translation components…roll, pitch, and yaw angles in radians, and the gripper st…” |\n| limits | 前半成立，后半不准确。“需舍弃前置视角”只是**教师**的设计取舍，因前置视角暴露具身差异；学生明确使用双视角，且三视角学生表现最佳。不能写成整体“需舍弃” | “We exclude the front view because it directly exposes the different embodiments”；“our 3-view student outperforms both methods on all four metrics” |\n\n**不受证据支持的推论（草稿中不应出现）**\n\n1. 把“舍弃前置视角”推广为方法级限制或学生也须舍弃——与三视角学生结论矛盾。\n2. 若草稿把伪动作精度描述为“仅受跨域迁移限制”——证据只说“only as accurate as its transfer to human videos”，未排除其他误差源（如腕部视角遮挡、帧对齐、标定误差）。\n3. 若草稿暗示伪动作可直接作为人类视频真值评估学生——资料明确人类视频的 a^ 是教师预测，无真值动作标签。\n4. 若草稿把 output 的夹爪状态写成确定格式（如二值开合或连续宽度）——原文被截断，无依据。\n5. 若草稿称 input 为“任意相邻两帧”——机器人训练用 k∈{1,…,8}，并非总是相邻帧。\n\n**必须人工检查的问题**\n\n1. 原文 “gripper st…” 之后的完整定义：夹爪状态的维度、取值范围、是否含左右臂分别编码。\n2. 人类视频伪动作生成时是否也只取相邻帧（k=1），以及学生共训练时人类/机器人采样比例是否相等。\n3. 教师腕部视角具体指单腕还是双腕（“two wrist views”），与“wrist views”表述是否一致。\n4. 相对位姿定义为 Tt·Tt+k（末端在 t 帧表达），需确认输出角度顺序（roll-pitch-yaw）与参考系约定，避免与执行端解算不一致。\n5. 评估中 tracker-to-flange 变换按每种方法各自预测分别标定——这是否构成评估公平性隐患，需核对是否所有方法使用同一标定流程。\n6. 人类评估数据用 VIVE tracker 作真值，但 tracker 与法兰坐标系不同，且追踪在运动模糊/遮挡/弱纹理下可能失败；需确认人类 500 段数据是否全部有效追踪、失败样本如何处理。\n7. 结论性数字（如 57.3±4.4%、70.0±3.2%、76% 降幅）是否在草稿中出现；若出现需核对对应实验条件（四任务、100 人类示范等）是否写全。\n8. 领域分离度指标（70.6%/76.3%→58%）与“学生共训练缩小域差”仅为一维 t-SNE/最近邻统计的**相关**证据，不能表述为因果或精度提升的直接原因。\n9. 引用的 LAPA/CLAM 对比是在同等人类视频、三视角与等比例采样下进行——需确认草稿未把这些基线写成“使用了伪动作”。"
+      }
+    },
+    {
+      "title": "AdaFF-SLAM: Dense Monocular SLAM with Adaptive Feed-forward Mapping",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.41073",
+      "brief": {
+        "headline": "AdaFF 自适应前馈稠密单目SLAM",
+        "gist": "预训练前馈重建模型逐帧直接推理，遇陌生场景域差导致几何不准，帧间预测不一致使地图全局漂移；在线自适应缓解这两点。",
+        "basis": "正文抽样",
+        "method": "DPVO稀疏SLAM加VGGT局部稠密建图，用SLAM位姿路标监督在线LoRA自适应",
+        "focus": "核对稀疏监督如何约束稠密预测、在线自适应开销与全局一致性提升的来源。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "DPVO稀疏SLAM加VGGT局部稠密建图，用SLAM位姿路标监督在线LoRA自适应",
+            "evidence": "We present AdaFF-SLAM, a dense monocular SLAM system combining",
+            "position": 1342
+          },
+          "input": {
+            "summary": "单目图像关键帧组成重叠子图，并提供相机内参",
+            "evidence": "The sparse SLAM module estimates camera poses and 3D",
+            "position": 3000
+          },
+          "output": {
+            "summary": "相机位姿、稀疏路标及SLAM坐标系下对齐的稠密点云地图",
+            "evidence": "Using the predicted camera intrinsics, the aligned camera poses",
+            "position": 3280
+          }
+        },
+        "review": "**method（方法与证据核对）**\n- 草稿：「DPVO稀疏SLAM加VGGT局部稠密建图，用SLAM位姿路标监督在线LoRA自适应」\n- 材料支持：DPVO作稀疏SLAM、VGGT作FFM、LoRA在线更新、用SLAM估计作监督，均可在原文找到；摘要定位1342处只覆盖“dense monocular SLAM system combining…”；真正支持DPVO/VGGT选型的是正文系统组成句（“We adopt DPVO[21] as the sparse SLAM module and VGGT[13] as the FFM”）与LoRA段（A/B初始化、AdamW更新）。但“位姿路标监督”容易漏掉材料同时列出的内参监督与深度/点损失，措辞偏窄。\n- 不受证据支持的推论：无（“DPVO+VGGT+LoRA”组合由多句合并得出，属合理归纳，非单一证据句直接陈述）。\n\n**input（输入核对）**\n- 草稿：「单目图像关键帧组成重叠子图，并提供相机内参」\n- 材料支持：重叠子图（“selected keyframes are grouped into overlapping submaps”）与内参（“together with camera intrinsics”/“Using the predicted camera intrinsics”）。需注意原文称内参为“predicted”，草稿“提供相机内参”未点明是预测值；单目图像可由系统描述推出。\n- 不受证据支持的推论：无。但“提供”若被读作已知/标定内参，则与“predicted”不符。\n\n**output（输出核对）**\n- 草稿：「相机位姿、稀疏路标及SLAM坐标系下对齐的稠密点云地图」\n- 材料支持：稀疏模块输出位姿与稀疏3D路标（“estimates camera poses and 3D landmarks”）；稠密点云在稀疏SLAM坐标系下生成（“back-project the depth maps to generate local dense point clouds in the coordinate system of the sparse SLAM module”），且位姿/深度已对齐（“aligned camera poses and depth maps”）。\n- 不受证据支持的推论：材料只明确“局部稠密点云（local dense point clouds）”，草稿写“稠密点云地图”隐含全局并地图，需确认融合/全局一致性机制是否在正文单独描述。\n\n**必须人工检查的问题**\n1. 1342、3000、3280三处position的引用定位是否准确对应上述句子（草稿给的摘要句与支持句不完全一致）。\n2. 草稿“受控于SLAM位姿路标监督”是否应补上内参、深度损失（λD）等监督项，避免遗漏。\n3. 内参来源是VGGT预测还是外部标定，直接影响input字段准确性。\n4. “局部点云”升级为“点云地图”是否有全局融合步骤支撑。\n5. output是否应包含“预测位姿/对齐后位姿”的限定，以及是否每帧/每子图输出。\n6. 方法中“在线LoRA自适应”的触发条件（子图关键帧滑出窗口后触发）是否需在草稿体现。"
+      }
+    },
+    {
+      "title": "MAC-Nav: Multi-Agent Collaborative Navigation via Text-Based Reasoning Trace Sharing",
+      "kind": "arXiv",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://arxiv.org/abs/2612.40565",
+      "brief": {
+        "headline": "MAC-Nav 多智能体推理链协作导航",
+        "gist": "单智能体VLM导航各自探索、互不知情，重复搜索；把思维链推理轨迹转成结构化消息注入同伴提示，免训练实现协作。",
+        "basis": "正文抽样",
+        "method": "免训练多智能体框架，将CoT推理轨迹复用为智能体间通信通道",
+        "focus": "核对否定语义解析准确率、消息注入周期，及13个HM3D场景成功率73.3  90.0 。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "免训练多智能体框架，将CoT推理轨迹复用为智能体间通信通道",
+            "evidence": "We present MAC-Nav, a training-free multi-agent collaborative navigation framework",
+            "position": 280
+          },
+          "input": {
+            "summary": "第一人称RGB图像与文本导航指令（如“找沙发”）",
+            "evidence": "For our purposes, the key advantage of Qwen2-VL is",
+            "position": 1969
+          },
+          "output": {
+            "summary": "描述所见内容与应采取动作的推理轨迹",
+            "evidence": "For our purposes, the key advantage of Qwen2-VL is",
+            "position": 1969
+          },
+          "limits": {
+            "summary": "冗长消息淹没导航推理，成功率降至63.3%，SPL最低",
+            "evidence": "Rich messages degrade SR to 63.3% with the lowest",
+            "position": 6642
+          }
+        },
+        "review": "**逐字段核查结果**\n\n**method.summary**\n- 草稿：“免训练多智能体框架，将CoT推理轨迹复用为智能体间通信通道”\n- 判断：**有证据支持**。原文：“We present MAC-Nav, a training-free multi-agent collaborative navigation framework that repurposes Chain-of-Thought (CoT) reasoning traces as an inter-agent communication channel”。\n\n**input.summary**\n- 草稿：“第一人称RGB图像与文本导航指令（如‘找沙发’）”\n- 判断：**有证据支持，但证据位置标注错误**。原文明确说：“we simply feed it an egocentric RGB image along with a text instruction like ‘Find the sofa.’” 草稿引用的 `\"For our purposes, the key advantage of Qwen2-VL is\"` position 1969 只是这句话的开头，不能单独支撑该字段；应补全到完整句。\n\n**output.summary**\n- 草稿：“描述所见内容与应采取动作的推理轨迹”\n- 判断：**有证据支持，但证据位置标注错误**。原文：“it generates a reasoning trace describing what it sees and what action to take”。同样，草稿引用 position 1969 的截断句不足以支撑该字段，应补全为含“reasoning trace”的完整句子。\n\n**limits.summary**\n- 草稿：“冗长消息淹没导航推理，成功率降至63.3%，SPL最低”\n- 判断：**部分有证据支持，但表述需人工复核**。原文支持“Rich messages degrade SR to 63.3% with the lowest SPL (0.243)”以及“verbose context overwhelms the VLM’s primary navigation reasoning”。但草稿把“冗长消息”直接等同于“淹没导航推理”，属于对原文“suggesting”的**解释性推论**，原文用的是“suggesting”，不是确定因果；应改为“作者认为/有迹象表明”。另外，“SPL最低”在材料中确实是 rich 条件内最低（0.243），但需注意该比较是**消息丰富度消融内部**，不是所有实验条件中的全局最低。\n\n---\n\n**不受证据支持的推论**\n\n1. **“冗长消息淹没导航推理”**：原文为“suggesting that verbose context overwhelms…”，是作者的解释/推测，草稿写成确定事实，证据强度不足。\n2. **`limits` 中“成功率降至63.3%”**：有直接证据，但“降至”隐含与某个基线比较；材料中 rich 条件相对 minimal/standard 确实 lower，这一点可保留，但应说明是消融实验内部比较。\n3. **`method` 字段可能隐含“唯一框架”**：材料说“training-free multi-agent collaborative navigation framework”，但未证明是唯一或首个；草稿未明说“首个”，暂不构成问题，但若后续扩写需避免。\n\n**必须人工检查的问题**\n\n1. **证据定位不准确**：`input` 和 `output` 两字段都引用 `\"For our purposes, the key advantage of Qwen2-VL is\"`（position 1969），该截断句本身不包含 RGB 输入、文本指令、推理轨迹等关键信息；需核对并替换为完整证据句及准确位置。\n2. **`limits` 的因果措辞**：确认是否接受“suggesting”降级为“表明/提示”，避免把相关性写成因果。\n3. **`limits` 比较范围**：确认 63.3% 和 SPL 0.243 是否仅来自“消息丰富度”消融，而非全部条件；若是，草稿应加限定语“在该消融中”。\n4. **`input` 是否完整**：材料还提到 prompt 由 `[Partner Update]`、导航指令、当前观察等拼接；草稿只写 RGB 图像与文本指令，作为“input”摘要可能过窄，需确认是否要求涵盖完整输入构成。\n5. **`output` 是否仅指单步输出**：材料说每步生成 reasoning trace 并选择动作；草稿未区分“推理轨迹”与“最终动作/终止判断”，需确认摘要粒度是否足够。"
+      }
+    },
+    {
+      "title": "SONG: A Scenario-Driven Benchmark for Visual Social Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2607.25219",
+      "brief": {
+        "headline": "SONG 视觉社交导航场景基准",
+        "gist": "现有基准多为2D平面或缺动态行人、行为单一，难以衡量让行与社交空间；用3DGS行人与VLM生成的活动序列构造多样社交场景。",
+        "basis": "正文抽样",
+        "method": "用3DGS场景、行人与动作库组合社交场景，构建含专属评判标准的导航基准",
+        "focus": "核对社交合规性评测指标、VLM行人序列的合理性与3DGS渲染真实度。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "用3DGS场景、行人与动作库组合社交场景，构建含专属评判标准的导航基准",
+            "evidence": "We introduce SONG, combining photorealistic environments and diverse pedestrian",
+            "position": 1612
+          },
+          "input": {
+            "summary": "RGB/RGB-D图像历史、机器人位姿，及点目标或去行人图像目标",
+            "evidence": "SocialNav [12] and CityWalker [41] use histories of RGB",
+            "position": 4885
+          },
+          "output": {
+            "summary": "策略轨迹及评测指标：成功率、平均最小间距、失败时长",
+            "evidence": "We compute mean minimum clearance (MMC) as the average",
+            "position": 4063
+          },
+          "limits": {
+            "summary": "仅限室内场景，行人行为限20类预设动作，多样性受限",
+            "evidence": "SONG features 203 indoor scenes and 247 human avatars",
+            "position": 458
+          }
+        },
+        "review": "# 草稿核查结果\n\n## 逐字段核对\n\n**method**：摘要“combining photorealistic environments and diverse pedestrian activities with dedicated navigation tasks and interaction-specific criteria”支持“3DGS场景＋行人＋专属评判标准”。“动作库”有支持（20类动作、73个片段）。“组合社交场景”有支持（assets composed into diverse social scenarios）。✅ 基本成立，但“导航基准”用词合理。\n\n**input**：材料仅说 SocialNav、CityWalker“use histories of RGB images and robot poses”，以及图像目标策略“receive an RGB history and an image rendered at the goal with pedestrians removed”。“RGB-D图像历史”仅有间接支持（NavDP 用 RGB-D 观测）；“RGB历史”未明确写“历史”二字于图像目标策略。⚠️ 证据偏弱，需人工核对全文输入定义。\n\n**output**：“策略轨迹”未见直接证据——材料只报告策略被评测，未说明输出含轨迹；“评测指标”SR、MMC、失败时长均有直接证据（“mean minimum clearance… interpreted jointly with SR”“mean duration in seconds”）。⚠️ “策略轨迹”为不受支持推论（推测来自 NavDP trajectory decoder，但那是方法细节，非基准输出定义）。\n\n**limits**：“仅限室内”有支持（203 indoor scenes，InteriorGS）。“行人限20类预设动作”有支持（20 action categories）。但“多样性受限”是推断，材料反而强调 diverse activities；“行为限20类”忽略了73个动作片段和按速度和活动选择动作的机制。⚠️ 部分不受支持；且未提“反应式行人”缺失这一更明确的局限（future work: reactive pedestrians）。\n\n## 不受证据支持的推论\n1. 输出含“策略轨迹”——资料未定义基准输出格式。\n2. “多样性受限”——与文中“diverse pedestrian activities”表述相反，属主观推断。\n3. input 中“RGB-D图像历史”作为基准统一输入——不同基线输入模态不同（point goal/RGB/RGB-D/image goal），非单一基准输入。\n\n## 必须人工检查\n1. 基准的正式输入/输出接口定义（是否统一为点目标或图像目标，是否输出轨迹）。\n2. “失败时长”定义：材料区分 collision-free non-arrival（stall 或 60s cutoff），需确认失败时长是否含所有终止情形。\n3. 局限字段应补充：无反应式/互适应行人（未来工作）、绝对SR仍低、真实机器人迁移的绝对性能差距（sim 15.6%→site 11.1% 等）。\n4. 场景数量口径：203 indoor scenes vs 40 InteriorGS test scenes，需确认训练/测试划分。"
+      }
+    }
+  ]
+}
