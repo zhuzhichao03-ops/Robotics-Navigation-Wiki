@@ -1,0 +1,26 @@
+{
+  "id": "SG-Nav",
+  "source": "https://arxiv.org/abs/2410.08189",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "architecture": [
+      "提出用3D场景图表示观测场景，场景图以LLM友好结构编码对象、组和房间之间的关系，并设计分层思维链提示帮助LLM通过遍历节点和边推理目标位置。",
+      "The scene graph encodes the relationships between objects, groups and"
+    ],
+    "output": [
+      "利用3D场景图进行分层思维链和基于图的再感知提示LLM做出决策。",
+      "At each step, we prompt the LLM with our 3D"
+    ],
+    "path": [
+      "若成功，智能体将无需进一步探索或感知而导航至该目标对象；否则放弃该对象并继续探索。",
+      "If succeed, the agent will navigate to this goal object"
+    ],
+    "limits": [
+      "在MP3D、HM3D和RoboTHOR环境中进行实验，SG-Nav在所有基准上SR超过此前最先进零样本方法10%以上。",
+      "We conduct extensive experiments on MP3D, HM3D and RoboTHOR environments,"
+    ]
+  },
+  "run": "51831422314"
+}

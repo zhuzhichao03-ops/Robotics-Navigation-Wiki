@@ -1,0 +1,38 @@
+{
+  "id": "arXiv-2612.40520",
+  "source": "https://arxiv.org/abs/2612.40520",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "人类视频缺少训练机器人策略所需的动作标签，且人类与机器人间的具身差距限制逆动力学模型在人类视频上的准确性",
+      "Abstract: Human videos are a promising source of diverse and"
+    ],
+    "architecture": [
+      "半监督逆动力学模型：先在机器人数据上训练教师IDM生成人类视频伪动作，再与机器人动作共同训练学生IDM",
+      "We first train a teacher IDM only on robot data"
+    ],
+    "input": [
+      "连续观测帧对，学生输入为三视角，机器人数据帧间隔k∈{1,…,8}，人类视频为相邻帧",
+      "As for our students, each update samples robot and human"
+    ],
+    "training": [
+      "教师IDM仅用机器人数据训练并生成人类伪动作；学生IDM在机器人动作与伪动作上共同训练，每次更新等比例采样机器人和人类帧对",
+      "We first train a teacher IDM only on robot data"
+    ],
+    "protocol": [
+      "在500个人类回合（5.7小时，200个任务）和500个保留机器人回合（6.7小时）上评估动作精度，以VIVE跟踪器位姿和记录动作为真值",
+      "Each arm’s action consists of the three translation components of"
+    ],
+    "results": [
+      "预测动作比仅用机器人数据训练的IDM更接近跟踪器真值，并优于潜动作和视觉SLAM基线；在真实机器人上重放可复现演示任务；仅用IDM标注人类视频训练的流策略达到接近机器人演示微调策略的双臂操作性能",
+      "Across human videos from diverse tasks, the resulting IDM predicts"
+    ],
+    "limits": [
+      "预测误差会沿轨迹累积且无纠正",
+      "Every later waypoint is obtained by chaining the predicted actions,"
+    ]
+  },
+  "run": "51831422314"
+}

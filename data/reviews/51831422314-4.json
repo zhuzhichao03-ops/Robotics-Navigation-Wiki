@@ -1,0 +1,38 @@
+{
+  "id": "arXiv-2612.41073",
+  "source": "https://arxiv.org/abs/2612.41073",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "稠密单目SLAM中，预训练FFM在目标场景存在域差，连续预测不一致会降低几何预测精度和全局地图一致性",
+      "The domain gap between training data and target scenes may"
+    ],
+    "architecture": [
+      "AdaFF-SLAM包含稀疏SLAM、局部稠密建图和FFM适配三个模块",
+      "Our framework consists of three modules: (1) a sparse SLAM"
+    ],
+    "input": [
+      "已知相机内参、稀疏视觉SLAM估计的相机位姿和稀疏3D地标",
+      "Specifically, we leverage known camera intrinsics, together with camera poses"
+    ],
+    "output": [
+      "局部稠密点云和稠密重建地图",
+      "Using the predicted camera intrinsics, the aligned camera poses and"
+    ],
+    "training": [
+      "每个子图含8个关键帧，用AdamW优化LoRA适配器最多30次迭代，初始学习率10^-4",
+      "For each submap, we optimize the LoRA adapters for up"
+    ],
+    "protocol": [
+      "每个子图含8个关键帧；损失权重按给定设置；在Replica上进行定量评估",
+      "Each submap contains N=8N=8 keyframes."
+    ],
+    "results": [
+      "平均CD为3.38厘米，F1分数为88.45%；相比LingBot-Map 2.0降低CD误差16.75%，相比ScaRF-SLAM提高F1分数16.20%",
+      "Our method achieves the best overall performance in both metrics,"
+    ]
+  },
+  "run": "51831422314"
+}

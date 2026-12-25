@@ -1,0 +1,22 @@
+{
+  "id": "RoAM",
+  "source": "https://arxiv.org/abs/2611.25215",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "input": [
+      "真实世界多样环境中的足式机器人导航",
+      "We present ROAM (Robust Open-world Autonomous Mobility), a system that"
+    ],
+    "output": [
+      "机器人可自主完成公里级复杂环境徒步，低干预并解释路标避险",
+      "The robot completes kilometer-long hikes with minimal intervention, interprets signs"
+    ],
+    "path": [
+      "VLM提供语义推理与导航代价，开放词汇分割生成实时风险图，再条件化预训练RL运动与局部导航策略",
+      "An open-vocabulary segmentation module converts these labels into a dense,"
+    ]
+  },
+  "run": "51831422314"
+}
