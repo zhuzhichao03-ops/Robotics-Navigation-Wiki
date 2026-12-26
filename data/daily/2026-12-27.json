@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-27",
+  "run": "51976670425",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 0 条",
+    "arXiv RSS cs.CV ✓ · 0 条",
+    "arXiv RSS cs.AI ✓ · 0 条",
+    "arXiv Atom ✓ · 150 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 2 条",
+    "Crossref ICRA ✓ · 40 条",
+    "Crossref IROS ✓ · 37 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 4 条",
+    "GitHub robot-navigation ✓ · 30 条",
+    "GitHub vision-language-navigation ✓ · 19 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2612.39182 正文 ✓",
+    "read · qwen4-max ✓ · 2552 tokens",
+    "MiniMax-M4 ⚠ Incomplete，本次任务跳过该服务",
+    "review · deepseek-flash ✓ · 3140 tokens",
+    "2612.39182 复核 ✓",
+    "草稿 2612.39182 ✓",
+    "read · qwen4-max ✓ · 1224 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "ZeroSync: Learning Motion Matching from Paired Relative Timestamp Shifts",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.39182",
+      "brief": {
+        "headline": "ZeroSync 跨传感器时间偏移对齐",
+        "gist": "异构传感器采样率与可靠性不同，稀疏或重复运动使相关峰歧义、固定相关分数不可靠；改为在共享运动表示上用受控时移学习匹配。",
+        "basis": "正文抽样",
+        "method": "ZeroSync：共享角速度表示上用受控时间戳平移自监督，双分支相对分布损失加残差打分与置信度预测",
+        "focus": "摘要评测部分截断；可核对零运动负样本构造、双分支细化与置信头在稀疏运动下的判定。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "ZeroSync：共享角速度表示上用受控时间戳平移自监督，双分支相对分布损失加残差打分与置信度预测",
+            "evidence": "We introduce ZeroSync, which learns temporal matching through controlled",
+            "position": 254
+          },
+          "input": {
+            "summary": "相机图像、LiDAR点云与IMU经各自前端转为四通道角速度序列及质量，成对时间窗",
+            "evidence": "Sensor-specific front ends convert observations into angular-velocity sequences for",
+            "position": 379
+          },
+          "output": {
+            "summary": "时间偏移候选分数/偏移估计（10ms间隔分布）及恢复成功置信度",
+            "evidence": "The estimator must expose a trainable offset output or",
+            "position": 2568
+          },
+          "limits": {
+            "summary": "假设旋转外参已知，不联合估计几何；相对一致性无法给出绝对时钟基准",
+            "evidence": "ZeroSync assumes known rotational extrinsics and learns motion-matching scores",
+            "position": 1271
+          }
+        },
+        "review": "严格按所给材料核查草稿四个字段：\n\n1. **method 字段**\n   - **可支持**：“ZeroSync”确实被提出；“共享角速度表示”“受控时间戳平移”“自监督”均有材料支持。\n   - **部分支持**：“双分支相对分布损失加残差打分”有依据：材料提到两个 branch、relative-distribution loss、residual score；但“加置信度预测”在 method 的 evidence 中未体现，只是在其他段落出现 confidence objective。\n   - **证据位置标注不可核**：`position: 254` 和截断证据只覆盖摘要开头，不能单独支持完整总结。\n\n2. **input 字段**\n   - **可支持**：相机和 LiDAR 经各自前端转为角速度序列；成对时间窗、质量信息有依据；材料还提到 IMU 作为记录/输入模态之一。\n   - **需核对**：“四通道角速度序列及质量”对共享 matcher 的输入成立，但材料明确说图像和点云只供各自前端使用，因此应避免让摘要听起来像直接输入图像/点云。\n   - **证据不足**：“成对时间窗”有支持，但该字段单一证据为截断句，位置 `379`，不足以独立覆盖 IMU、质量、成对窗口全部说法。\n\n3. **output 字段**\n   - **可支持**：输出包括偏移估计或候选分数；相对分布有 `2J−1` 个条目、10 ms 间距；存在恢复成功置信度目标。\n   - **需核对**：“时间偏移候选分数/偏移估计（10ms间隔分布）”把候选分数、偏移回归和分布条目混在一起。材料说 estimator 需暴露 trainable offset output 或候选分数；10 ms 是相对分布条目间距，不等于所有输出的统一格式。\n   - **证据不足**：`position: 2568` 的单句只支持“可训练偏移输出或候选分数”，不直接支持 10 ms 分布和置信度，需引用相对分布及 confidence objective 的原文。\n\n4. **limits 字段**\n   - **可支持**：假设旋转外参已知，不联合估计场景几何或外参；相对一致性不能确定绝对时钟基准。\n   - **需核对**：“不联合估计几何”准确；但材料说的是“不联合估计场景几何或外参参数”，而摘要已写旋转外参已知，最好明确“不联合估计场景几何及其他外参”。\n   - **证据位置标注不可核**：`position: 1271` 对应证据只支持已知旋转外参和 motion-matching scores，未覆盖“绝对时钟基准”。\n\n**不受证据支持的推论**\n- 将三个应用点概括为“双分支相对分布损失加残差打分与置信度预测”，但 method 证据未覆盖置信度预测。\n- 把输出统一描述为“10 ms 间隔分布”及置信度，单一 `output` 证据不足。\n- 由“相对一致性无法给出绝对时钟基准”推断系统完全不能做任何绝对时间判断，证据只否定由相对一致性决定绝对参考。\n- 由“不联合估计几何”推断对其他外参或状态也完全不联合估计，材料未如此限定。\n\n**必须人工检查**\n- 核对 `position` 是否对应正确原文，当前给出的位置与引用句不一致或证据不完整。\n- 核对“双分支”的具体分支定义，以及残差打分、相对分布损失、置信度预测是否都属于最终方法，而非消融或辅助目标。\n- 核对输出格式：候选分数、偏移回归输出、相对分布条目、置信度分别是什么，是否同时存在。\n- 核对 IMU 在输入中的实际角色：是否为共享打分网络输入，还是仅用于传感器录制/前端处理。\n- 核对限制的准确措辞：已知旋转外参之外，哪些外参或几何量不联合估计；“绝对时钟基准”限制的精确范围。"
+      }
+    },
+    {
+      "title": "Qianchangrui/EvoTerra",
+      "kind": "GitHub",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://github.com/Qianchangrui/EvoTerra",
+      "brief": {
+        "headline": "EvoTerra 3D视觉语言导航仿真器",
+        "gist": "面向视觉语言导航研究，提供3D仿真环境 给六轮巡视车下一条指令，比较不同导航策略，并在可变世界中探索。",
+        "basis": "项目简介",
+        "method": "项目用途 输入一条自然语言指令与3D场景，驱动六轮车执行导航，用于策略对比与变化世界探索；简介未给具体算法与模型细节。",
+        "focus": "可核对指令/场景变化接口、六轮车运动学建模与内置策略基线；简介未给评测指标。"
+      }
+    }
+  ]
+}
