@@ -1,0 +1,30 @@
+{
+  "id": "arXiv-2612.40565",
+  "source": "https://arxiv.org/abs/2612.40565",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "具身导航要求智能体在未见三维环境中感知、推理和行动；现有方法或依赖无语义理解的地图，或为无智能体间协作机制的单智能体VLM系统",
+      "Abstract: Embodied navigation requires autonomous agents to perceive, reason, and"
+    ],
+    "architecture": [
+      "MAC-Nav是无训练的多智能体协作导航框架，将思维链推理轨迹用作智能体间通信通道",
+      "We present MAC-Nav, a training-free multi-agent collaborative navigation framework that"
+    ],
+    "protocol": [
+      "否定感知CoT解析器提取包含位置、探索区域、观察物体、目标状态和导航意图的五字段结构化消息；协调器周期性将消息注入伙伴智能体提示",
+      "We present MAC-Nav, a training-free multi-agent collaborative navigation framework that"
+    ],
+    "results": [
+      "在13个HM3D室内场景中，加入第二智能体将成功率从73.3%提升至90.0%，探索重叠降低38.3%",
+      "Evaluation on 13 HM3D indoor scenes using Qwen2-VL-2B-Instruct with Habitat-Sim"
+    ],
+    "limits": [
+      "协作带来路径效率下降（SPL从0.733降至0.282）和到达目标步数增加（33.8对独立智能体的19.0），源于通信开销",
+      "Evaluation on 13 HM3D indoor scenes using Qwen2-VL-2B-Instruct with Habitat-Sim"
+    ]
+  },
+  "run": "51984358830"
+}

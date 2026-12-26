@@ -1,0 +1,46 @@
+{
+  "id": "arXiv-2612.39182",
+  "source": "https://arxiv.org/abs/2612.39182",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "异质传感器间未知时间偏移估计需要匹配不同速率、不同可靠性的运动观测；稀疏或重复运动会产生歧义对齐峰，使固定相关分数不可靠",
+      "Abstract: Estimating unknown time offsets between heterogeneous sensors requires matching"
+    ],
+    "architecture": [
+      "ZeroSync采用传感器专用前端将观测转换为角速度序列，并输入共享评分网络；两个分支细化组件级和块级相关性",
+      "Sensor-specific front ends convert observations into angular-velocity sequences for a"
+    ],
+    "input": [
+      "传感器观测经专用前端转换为角速度序列",
+      "Sensor-specific front ends convert observations into angular-velocity sequences for a"
+    ],
+    "output": [
+      "评估时用细化分支偏移之差估计用于逆转注入偏移的校正量",
+      "At evaluation, the difference between refined branch offsets estimates the"
+    ],
+    "training": [
+      "训练时仅对一路流施加已知幅度的时间平移，以监督两个偏移分布之间的关系，无需绝对时钟标签；置信度目标预测恢复成功，包括运动被擦除的样本",
+      "ZeroSync uses timestamp shifts of known magnitude to supervise the"
+    ],
+    "path": [
+      "时间平移通过共享运动表示进行受控时间戳偏移来学习时间匹配",
+      "We introduce ZeroSync, which learns temporal matching through controlled timestamp"
+    ],
+    "protocol": [
+      "仅平移一路流保留记录运动，并不使用绝对时钟标签提供监督；置信度头从运动和质量充足的样本及人为置零运动的负样本中学习恢复成功",
+      "A confidence head learns recovery success from examples with sufficient"
+    ],
+    "results": [
+      "相机-IMU和LiDAR-IMU机器人记录实验显示，学习残差评分在无置信度选择时改善配对恢复；等权序列、跨评分骨干和未见数据集时改进仍存在，并可在较大注入时延下恢复下游视觉惯性及LiDAR惯性里程计",
+      "The improvement persists when each sequence receives equal weight within"
+    ],
+    "limits": [
+      "稀疏或重复运动可产生歧义对齐峰，固定的相关分数不可靠",
+      "Sparse or repeated motion can produce ambiguous alignment peaks, making"
+    ]
+  },
+  "run": "51984358830"
+}

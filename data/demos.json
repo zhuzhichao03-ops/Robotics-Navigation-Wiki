@@ -94,5 +94,9 @@
   "arXiv-2612.28726": {
     "page": "https://rac-nav.github.io/",
     "video": "https://rac-nav.github.io/assets/hero/panorama.mobile.mp4"
+  },
+  "arXiv-2612.40520": {
+    "page": "https://semi-supervised-idm.github.io/",
+    "video": "https://semi-supervised-idm.github.io/assets/video/human_mosaic.mp4"
   }
 }
