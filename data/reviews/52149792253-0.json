@@ -1,0 +1,18 @@
+{
+  "id": "ViPlanner",
+  "source": "https://arxiv.org/abs/2310.00982",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "protocol": [
+      "在线运动规划仅使用低成本车载传感，输入深度图像、语义图像和预期目标位置以估计轨迹",
+      "In our case, this means that given a depth image"
+    ],
+    "results": [
+      "实验表明该系统抗噪声、实现零样本仿真到现实迁移，且可通行性成本较纯几何方法降低38.02%",
+      "Experimental results demonstrate resistance to noise, zero-shot sim-to-real transfer, and"
+    ]
+  },
+  "run": "52149792253"
+}

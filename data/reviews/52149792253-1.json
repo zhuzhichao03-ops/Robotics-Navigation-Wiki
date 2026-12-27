@@ -1,0 +1,42 @@
+{
+  "id": "arXiv-2612.38127",
+  "source": "https://arxiv.org/abs/2612.38127",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "在需遵循路线指令的同时避开移动中的人，执行人类感知的视觉语言导航",
+      "Abstract: In human-aware vision-and-language navigation, an agent must follow route"
+    ],
+    "architecture": [
+      "将路线理解与运动规划分离；Qwen3-VL-4B导航器提出短动作，地图执行器基于RGB-D和位姿用lattice A*规划并考虑附近人和学习到的碰撞风险",
+      "We separate route interpretation from motion planning."
+    ],
+    "input": [
+      "导航器输入路线指令和RGB图像；深度与位姿仅用于执行器；RGB历史保留最近200个视图并均匀采样最多8个早期视图，当前视图追加",
+      "The navigator sees the route instruction and RGB images."
+    ],
+    "output": [
+      "导航器提出短动作，执行器将其转化为局部目标并用A*在动作格网上规划",
+      "We turn each proposal into a local goal and use"
+    ],
+    "training": [
+      "用执行器在环的RFT和GRPO训练导航器；RFT每轮采样2000个训练回合，每回合两个rollout，筛选能停在3米成功半径内、不超过400动作且输出格式良好的轨迹，以保留轨迹中模型输出作为监督目标，并训练LoRA适配器",
+      "Each round samples 2,000 training episodes (stratified by floor change),"
+    ],
+    "protocol": [
+      "模型选择使用300个val_unseen回合；最终系统使用look-around，但复现包默认关闭",
+      "Our submission used look-around, which is off by default in"
+    ],
+    "results": [
+      "在模型选择用的300个val_unseen回合上，仅加地图执行器使SimpleVLN局部分数从20.58升至38.57；最终系统得分45.05；团队在官方测试集Track 2获第五并通过复现检查",
+      "On the 300 val_unseen episodes used for model selection, adding"
+    ],
+    "limits": [
+      "最终提交使用look-around，而复现包默认关闭；最终RFT被报告因为组织者用它验证系统",
+      "Our submission used look-around, which is off by default in"
+    ]
+  },
+  "run": "52149792253"
+}
