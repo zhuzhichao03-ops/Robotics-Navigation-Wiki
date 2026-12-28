@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-29",
+  "run": "52385999602",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 0 条",
+    "arXiv RSS cs.CV ✓ · 0 条",
+    "arXiv RSS cs.AI ✓ · 0 条",
+    "arXiv Atom ✓ · 150 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 2 条",
+    "Crossref ICRA ✓ · 40 条",
+    "Crossref IROS ✓ · 37 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 4 条",
+    "GitHub robot-navigation ✓ · 30 条",
+    "GitHub vision-language-navigation ✓ · 23 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "read · qwen4-max ✓ · 663 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "louielau0610/DrosoNav",
+      "kind": "GitHub",
+      "topics": [
+        "四足导航"
+      ],
+      "source": "https://github.com/louielau0610/DrosoNav",
+      "brief": {
+        "headline": "DrosoNav 四足导航极小循环策略",
+        "gist": "四足机器人在MuJoCo里做导航，用仅912参数的循环策略经PPO训练，附5个检查点、1500次试验与独立结果审计供核查。",
+        "basis": "项目简介",
+        "method": "项目提供可复用代码 循环策略网络（912参数）经PPO训练，发布五个检查点，配套1500次MuJoCo试验与独立结果审计脚本；观测与奖励细节摘要未述。",
+        "focus": "核对912参数结构与PPO配置，跑通五个检查点的1500次试验，比对审计脚本统计口径。"
+      }
+    }
+  ]
+}
