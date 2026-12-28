@@ -1,0 +1,22 @@
+{
+  "id": "arXiv-2612.27496",
+  "source": "https://arxiv.org/abs/2612.27496",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "input": [
+      "机器人部署时面对单一未见环境并在线顺序接收任务流进行物体导航",
+      "Abstract: We study object navigation from the perspective of continual"
+    ],
+    "output": [
+      "在物体导航基准实验中，使用不超过5%动作的纠正标签，显著优于调优的在线微调基线",
+      "Extensive experiments on standard object navigation benchmarks demonstrate the effectiveness"
+    ],
+    "path": [
+      "通过在线DAgger微调进行TTT，并仅在失败任务时假设提供最少纠正",
+      "To investigate continual learning under such sparse supervision, we assume"
+    ]
+  },
+  "run": "52400374052"
+}

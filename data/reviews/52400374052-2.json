@@ -1,0 +1,26 @@
+{
+  "id": "arXiv-2612.28726",
+  "source": "https://arxiv.org/abs/2612.28726",
+  "scope": "摘要",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "training": [
+      "RAC-Harness与预测守卫无需重新训练即可提升SafeSR",
+      "Accordingly, RAC-Harness pairs asynchronous buffering with this guard without retraining,"
+    ],
+    "protocol": [
+      "在阻断执行下，将推理暂停的仿真与实时执行对比评估SafeSR",
+      "(III) Under blocking execution, pooled GPT-6.2 Astra SafeSR falls from"
+    ],
+    "results": [
+      "本地规划器下前沿LLM在中度人群平均PointGoal到达78.1%、VLN到达61.7%，但无机器人主动接触的SafeSR仅21.1%和12.5%，低于人类VLN的28.1%",
+      "(I) Crowds collapse safe arrivals despite high compliance: with a"
+    ],
+    "limits": [
+      "委托式控制相比离散控制最多降低62% API成本，但在四个模型中均降低PointGoal SafeSR",
+      "(II) Delegation cuts API costs by up to 62% compared"
+    ]
+  },
+  "run": "52400374052"
+}

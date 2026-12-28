@@ -1,0 +1,14 @@
+{
+  "id": "arXiv-2612.28129",
+  "source": "https://arxiv.org/abs/2612.28129",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "path": [
+      "闭环全局空间记忆框架集成全局空间上下文、近期决策和环境证据形成统一推理状态，并通过近期动作历史稳定VLM规划",
+      "We propose LoopNav, a closed-loop global spatial memory framework that"
+    ]
+  },
+  "run": "52400374052"
+}

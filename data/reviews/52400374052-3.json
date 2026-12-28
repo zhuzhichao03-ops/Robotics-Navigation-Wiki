@@ -1,0 +1,38 @@
+{
+  "id": "arXiv-2607.25219",
+  "source": "https://arxiv.org/abs/2607.25219",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "视觉社交导航需让行行人并尊重其社交空间；现有基准难以充分测量该能力。",
+      "Abstract: Visual navigation in populated environments requires robots to give"
+    ],
+    "architecture": [
+      "提出场景驱动的视觉社交导航基准SONG，融合逼真环境、多样行人活动、专门导航任务及交互相关评价标准。",
+      "We introduce SONG, combining photorealistic environments and diverse pedestrian activities"
+    ],
+    "input": [
+      "基准场景由203个室内场景、247个3DGS人体化身和20种常见社交动作库组成。",
+      "SONG features 203 indoor scenes and 247 human avatars represented"
+    ],
+    "training": [
+      "在训练场景收集专家示范，并对策略进行微调。",
+      "We use the resulting social scenarios to collect expert demonstrations"
+    ],
+    "protocol": [
+      "在留出场景中评估导航策略；测试包含1,029个回合，其中629个隔离行人相遇、瓶颈通行或群体导航，另400个评估更长路线的拥挤导航。",
+      "We use the resulting social scenarios to collect expert demonstrations"
+    ],
+    "results": [
+      "对五种策略，加入有行人和无行人场景专家示范的微调，相较仅用无行人示范微调，总体成功率绝对提升5.6%至25.4%；仿真与实体试验均显示提升。",
+      "Across five policies, fine-tuning on expert demonstrations from both populated"
+    ],
+    "limits": [
+      "拥挤导航仍具挑战：五种策略中最强者在隔离相遇中成功率为64.6%，但在拥挤导航回合中仅12.5%。",
+      "The strongest of the five policies we evaluate succeeds in"
+    ]
+  },
+  "run": "52400374052"
+}
