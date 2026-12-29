@@ -1,0 +1,362 @@
+{
+  "date": "2026-12-30",
+  "run": "52583913822",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 307 条",
+    "arXiv RSS cs.CV ✓ · 718 条",
+    "arXiv RSS cs.AI ✓ · 904 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 2 条",
+    "Crossref ICRA ✓ · 40 条",
+    "Crossref IROS ✓ · 37 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 3 条",
+    "GitHub robot-navigation ✓ · 30 条",
+    "GitHub vision-language-navigation ✓ · 24 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2612.42457 正文 ✓",
+    "read · qwen4-max ✓ · 2315 tokens",
+    "MiniMax-M4 ⚠ Incomplete，本次任务跳过该服务",
+    "review · deepseek-flash ✓ · 2406 tokens",
+    "2612.42457 复核 ✓",
+    "草稿 2612.42457 ✓",
+    "2612.42510 正文 ✓",
+    "read · qwen4-max ✓ · 2413 tokens",
+    "review · deepseek-flash ✓ · 2405 tokens",
+    "2612.42510 复核 ✓",
+    "草稿 2612.42510 ✓",
+    "2612.44508 正文 ✓",
+    "read · qwen4-max ✓ · 2726 tokens",
+    "review · deepseek-flash ✓ · 2817 tokens",
+    "2612.44508 复核 ✓",
+    "草稿 2612.44508 ✓",
+    "2310.18847 正文 ✓",
+    "read · qwen4-max ✓ · 2455 tokens",
+    "review · deepseek-flash ✓ · 2573 tokens",
+    "2310.18847 复核 ✓",
+    "草稿 2310.18847 ✓",
+    "2609.20227 正文 ✓",
+    "read · qwen4-max ✓ · 2885 tokens",
+    "review · deepseek-flash ✓ · 2315 tokens",
+    "2609.20227 复核 ✓",
+    "草稿 2609.20227 ✓",
+    "read · qwen4-max ✓ · 3785 tokens",
+    "候选速读 ✓",
+    "read · qwen4-max ✓ · 2919 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "Learning Task-Relevant Gaze for Robust Visual Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.42457",
+      "brief": {
+        "headline": "FoveaNav 学注视区域的视觉导航",
+        "gist": "行为克隆的机器人可能盯着分布变化后失效的线索；让它从专家轨迹自学该看图像哪块，同时保留周边上下文。",
+        "basis": "正文抽样",
+        "method": "RL(PPO)学注视点，高斯注视加权全图交叉注意力，交替BC训练导航Transformer",
+        "focus": "850次真机试验、五项室内外任务中四项OOD设置；无人类注视标注的奖励是否稳定。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "RL(PPO)学注视点，高斯注视加权全图交叉注意力，交替BC训练导航Transformer",
+            "evidence": "Training alternates reinforcement learning updates of the fovea policy",
+            "position": 552
+          },
+          "input": {
+            "summary": "320×240分辨率的前视RGB图像",
+            "evidence": "At time tt, the robot observes a front-view RGB",
+            "position": 1650
+          },
+          "output": {
+            "summary": "局部轨迹：20个未来航点，间隔0.1秒，覆盖2秒",
+            "evidence": "The sequence contains J=20J=20 waypoints at 0.1 s intervals,",
+            "position": 1924
+          },
+          "limits": {
+            "summary": "干净ID训练与验证集上预测误差高于全图BC基线",
+            "evidence": "BC achieves lower prediction errors on the clean training",
+            "position": 4303
+          }
+        },
+        "review": "按材料核查草稿：\n\n- **method**：“RL(PPO)学注视点，高斯注视加权全图交叉注意力，交替BC训练导航Transformer”有证据支持：PPO训练fovea policy；Gaussian gaze通过重加权全图特征上的交叉注意力保留周边信息；训练交替进行RL与BC。可保留。\n- **input**：“320×240分辨率的前视RGB图像”有直接支持。可保留。\n- **output**：“20个未来航点，间隔0.1秒，覆盖2秒”有直接支持。可保留；但材料还称这些航点由MLP解码，草稿未涉及，无须补写。\n- **limits**：“干净ID训练与验证集上预测误差高于全图BC基线”方向和范围有证据支持，但表述不够精确：材料说的是Red-Bag Following的open-loop预测，在clean training和validation上BC的预测误差更低，用了Smooth L1、ADE_xy、FDE_xy。建议改为“在Red-Bag Following的干净ID训练与验证集开环预测中，FoveaNav的误差高于全图BC基线”。不能扩展为所有任务或所有ID设置。\n\n**不受证据支持的推论：**\n\n1. 不能由“交替RL与BC训练”推断RL一定提升了所有任务、所有指标，或注视点必然学到人类可解释的目标。\n2. 不能由“OOD下成功率更高”推断FoveaNav在ID开环预测也优于BC；材料明确相反。\n3. 不能由遮挡敏感性和可视化推断因果机制已被充分证明，或注视点始终对准任务关键区域。\n4. 不能由“Gaussian gaze保留周边信息”推断其性能优于其他所有注视条件方式；材料只支持特定消融中的比较。\n5. 不能把“320×240”推断为所有实验、所有机器人和所有OOD条件的固定输入规格。\n6. 不能把“20个航点、0.1秒、2秒”推断为所有任务统一输出；材料在方法描述中给出该设置，但草稿作为通用output需谨慎。\n\n**必须人工检查的问题：**\n\n1. 核对output的20×0.1秒设置是否适用于全部五个任务，还是仅方法示例/特定任务设置。\n2. 核对limits是否限定为Red-Bag Following、open-loop、clean training/validation，并补全具体指标。\n3. 核对“全图BC基线”的公平性条件：是否同编码器、同Transformer、同轨迹损失、同梯度更新次数；草稿未写，不能自行补充。\n4. 核对ID验证集划分方式及“干净”定义，避免把验证集误写成测试集。\n5. 核对RL训练是否在所有任务中均采用PPO、是否存在目标监督变体，以及草稿method是否过度概括。\n6. 核对OOD成功率的任务范围和统计显著性，避免把部分任务结论泛化。\n7. 核对高分辨率/时间间隔等数字是否来自正文方法还是实验配置，避免混用。"
+      }
+    },
+    {
+      "title": "Narua-0: An Agentic-Native Model for Embodied Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://arxiv.org/abs/2612.42510",
+      "brief": {
+        "headline": "Narua-0 可机载的导航智能体模型",
+        "gist": "以往要么百万样本训VLA，要么依赖云端闭源模型；它在具身框架内自主规划、观察与纠错，模型小到可板载。",
+        "basis": "正文抽样",
+        "method": "具身harness内的智能体原生VLM，配拓扑记忆与冻结点目标控制器，用ARGR闭环数据与在线RL训练",
+        "focus": "仅4.3k仿真回合、18 H100小时；R2R-CE 71.5 、RxR-CE 73.3 ，基座9.3 。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "具身harness内的智能体原生VLM，配拓扑记忆与冻结点目标控制器，用ARGR闭环数据与在线RL训练",
+            "evidence": "We presented Narua-0, an agentic-native navigation model built inside",
+            "position": 5405
+          },
+          "input": {
+            "summary": "语言指令与四路机载相机视图（前右后左）及里程计拓扑地图，仅机载观测",
+            "evidence": "The prompt defines the robot’s role, four-camera layout with",
+            "position": 5881
+          },
+          "output": {
+            "summary": "结构化tool调用：选相机视角与归一化2D地面像素目标，交控制器执行运动",
+            "evidence": "To connect planning with continuous motion, the VLM selects",
+            "position": 2324
+          },
+          "limits": {
+            "summary": "长路线原始上下文膨胀，机载内存受限须裁剪视觉历史仅保留文本日志",
+            "evidence": "On long onboard episodes, the harness bounds visual history",
+            "position": 6920
+          }
+        },
+        "review": "以下为基于材料的核查结果。\n\n**字段核查**\n\n- **method**：基本受支持。“具身harness内的智能体原生VLM”“拓扑记忆”“冻结点目标控制器”“ARGR闭环数据与在线RL训练”均有对应表述。注意“在线RL”材料只明确提到online GRPO，是否等同于完整在线RL需确认。\n- **input**：受支持。四路相机前/右/后/左、里程计拓扑地图、仅机载观测均有依据；“语言指令”对应prompt定义机器人角色，但材料未明确说prompt中一定包含语言导航指令。\n- **output**：基本受支持。VLM选相机视角与归一化2D地面像素目标，交控制器执行，有明确依据。但需注意：材料还显示存在其他工具调用（tag_node、observe_map、retrace、stop等），草稿仅写“选视角与目标”可能不完整。\n- **limits**：部分受支持。材料明确“bounds visual history while retaining the full text log”，但草稿说“须裁剪视觉历史仅保留文本日志”过于绝对——材料是“裁剪/限制视觉历史并保留完整文本日志”，未说完全丢弃所有视觉信息，也未明确原因是“机载内存受限须”（材料说“to fit onboard memory”，方向一致但“须”是推论）。\n\n**不受证据支持的推论**\n\n1. “仅机载观测”被写成绝对条件，但材料只说prompt规定依赖机载观测，未证明所有阶段（如ARGR采集时）都无外部输入。\n2. “交控制器执行运动”中把控制器描述为统一执行所有运动；材料显示控制器冻结且不接收语言输入，但具体运动执行链（尤其真实机器人locomotion stack）细节未在草稿体现。\n3. “在线RL训练”若指完整在线强化学习，材料只明确online GRPO与RUFT，措辞需收紧。\n4. limits中“仅保留文本日志”暗示视觉历史被完全移除，材料只说bounds visual history，程度不确定。\n\n**必须人工检查的问题**\n\n1. 核对“在线RL”是否应改为“在线GRPO/RUFT”，避免过度概括训练方法。\n2. 核对output是否需补充其他工具调用（tag_node、observe_map、retrace、stop），否则摘要不完整。\n3. 核对input中“语言指令”在真实部署和仿真中是否始终存在，以及四路相机映射是否仿真与真实一致。\n4. 核对limits的裁剪机制：是限帧数、降采样还是完全丢弃旧视觉帧；保留文本日志是否包含全部历史。\n5. 核对“仅机载观测”是否在ARGR数据采集阶段也成立（采集时有ground-truth短时引导，虽导出前移除）。"
+      }
+    },
+    {
+      "title": "Gravity-Anchored Tilt Correction: A Plug-in Layer that Suppresses Height Drift in LiDAR-Inertial Odometry",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.44508",
+      "brief": {
+        "headline": "重力锚定倾角校正 抑制高度漂移",
+        "gist": "道路LiDAR惯性里程计跑几公里后地图整体倾斜、高度差数十米；在估计器之外补回重力参考，逐帧小幅回正。",
+        "basis": "正文抽样",
+        "method": "扫描小角度预校正＋十秒重力窗锚定，逐帧小幅回正，在线分离加速度计偏置并融合陀螺",
+        "focus": "与LEVEL常数扫描校正的差别、引入IMU后的残余倾斜；两类误差的界定（摘要截断）。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "扫描小角度预校正＋十秒重力窗锚定，逐帧小幅回正，在线分离加速度计偏置并融合陀螺",
+            "evidence": "(3) The gravity anchor turns the output back by",
+            "position": 2881
+          },
+          "input": {
+            "summary": "LiDAR扫描、IMU加速度计与陀螺数据及里程计位姿，四类公开数据集",
+            "evidence": "We use four public datasets that cover city, suburban,",
+            "position": 6711
+          },
+          "output": {
+            "summary": "消除俯仰漂移的水平轨迹位姿，航向与扫描间运动仍沿用里程计",
+            "evidence": "The motion between scans and the heading remain those",
+            "position": 3159
+          },
+          "limits": {
+            "summary": "须车辆转向才能区分偏置与初始重力误差；校正存在滞后，依赖陀螺质量",
+            "evidence": "We show how the two differ from a tilt",
+            "position": 1382
+          }
+        },
+        "review": "{\"method\": {\"summary\": \"用扫描小角度预校正、十秒重力窗锚定逐帧回正，并在线分离加速度计偏置后融合陀螺\", \"evidence\": \"(3) The gravity anchor turns the output back by\", \"position\": 2881}}\n\n{\"input\": {\"summary\": \"使用覆盖城市、郊区、乡村、高速和停车场的四类公开数据集，含激光雷达、IMU加速度计与陀螺数据及里程计位姿\", \"evidence\": \"We use four public datasets that cover city, suburban,\", \"position\": 6711}}\n\n{\"output\": {\"summary\": \"输出水平化的轨迹位姿，航向与扫描间运动沿用里程计\", \"evidence\": \"The motion between scans and the heading remain those\", \"position\": 3159}}\n\n{\"limits\": {\"summary\": \"偏置与初始重力误差仅在车辆转向后可区分；校正存在滞后，且依赖陀螺质量\", \"evidence\": \"We show how the two differ from a tilt\", \"position\": 1382}}\n\n{\"unsupported_inferences\": [\"未说明具体融合算法名称是否为“融合陀螺”；文中只说明陀螺用于减小校正滞后，并非与加速度计做常规融合\", \"“在线分离加速度计偏置”的结论依赖车辆转向；仅说“在线分离”会掩盖该前提\", \"“十秒重力窗锚定”有一处限定：窗口内需去除车辆加速度并采用梯形加权，否则初始窗口误差较大\", \"证据片段“(3) The gravity anchor turns the output back by”被截断，不能确认原句完整语义\", \"“四类公开数据集”的计数含义不清：文中列出的单位是四个，但路线或子集分别属于不同数据集，不能确认“四类”等于“四个”\"]}\n\n{\"must_check\": [\"核对“融合陀螺”是否确有融合，还是仅用陀螺减小锚定滞后\", \"核对偏置分离条件：若没有转向，是否仍能在线区分偏置与初始重力误差\", \"核对重力窗实现细节：10 s、梯形加权、去除车辆加速度、窗口起始处理\", \"核对“四类”还是“四个”公开数据集，以及主实验/补充实验的划分\", \"核对输入是否包括陀螺数据在四类数据集中的完整性，还是仅部分 MEMS 传感器\", \"核对“水平化轨迹位姿”的含义：是否仅校正俯仰而保留航向与扫描间运动\", \"核对校正滞后数值与陀螺质量关系的适用范围（如停车库、高速、α=0.3/0.8）\", \"核对异常工况限制：隧道、GNSS/气压计参考错误、姿态参考不足的数据集\"]}"
+      }
+    },
+    {
+      "title": "Bird's Eye View Based Pretrained World model for Visual Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2310.18847",
+      "brief": {
+        "headline": "BEV预训练世界模型做视觉导航",
+        "gist": "只用无标注视频与仿真随机轨迹预训练，冻结部署后零样本迁移到未见环境，仅训一层策略或直接规划即可导航。",
+        "basis": "正文抽样",
+        "method": "无标注视频与随机轨迹预训练世界模型，FPV转BEV表征，加TSC/ASC，冻结零样本迁移",
+        "focus": "锚图状态检查与混合密度模块的具体作用；冻结表征下一层策略与规划的迁移评测方式。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "无标注视频与随机轨迹预训练世界模型，FPV转BEV表征，加TSC/ASC，冻结零样本迁移",
+            "evidence": "This paper presents a novel system that fuses components",
+            "position": 0
+          },
+          "input": {
+            "summary": "RGB相机第一人称图像；训练用CARLA的FPV-BEV图像序列",
+            "evidence": "The perception model consists of a ResNet-50 [8] that",
+            "position": 3251
+          },
+          "output": {
+            "summary": "二值BEV占据图与潜表征，输入策略实现导航/规划",
+            "evidence": "z^t\\hat{z}_{t} is the latent representation that is given as",
+            "position": 5179
+          },
+          "limits": {
+            "summary": "真实观测嵌入偏离BEV潜分布，影响LSTM与策略；真实视频微调留待未来",
+            "evidence": "Nonetheless, it is noteworthy that ztz_{t} that is obtained",
+            "position": 5308
+          }
+        },
+        "review": "**逐字段核查（仅据所给摘录）**\n\n1. **method.summary**：基本受支持——\"无标注视频与随机轨迹\"\"FPV转BEV\"\"冻结、零样本迁移\"\"TSC/ASC\"均有原文。**不受支持的推论**：\"加 TSC/ASC\"应补充为\"在模型框架中新增 TSC/ASC 以增强迁移鲁棒性\"；\"预训练世界模型\"宜写\"世界模型框架下的感知模型\"（摘录未说明世界模型整体被预训练）。\n2. **input.summary**：\"RGB 第一人称图像\"有支持（ResNet-50 处理 RGB 相机观测 o_t）。\"训练用 CARLA 的 FPV-BEV 图像序列\"基本有支持，但严格说是\"FPV 与对应二值 BEV 图像序列\"。**推论**：不要把\"FPV-BEV\"理解为单一模态输入。\n3. **output.summary**：**部分不受支持**。\"ẑ_t 作为潜表征输入策略\"有原文支持；但\"二值 BEV 占据图\"是解码器输出 x_t，**未说明它是系统部署时的输出**。建议改为\"潜表征 z_t（/ẑ_t）供策略与规划使用；BEV 二值占据图是训练时的重建目标/监督信号\"。另\"实现导航/规划\"中\"规划\"仅见\"1-layer policy or planning\"，可保留但需注明未给细节。\n4. **limits.summary**：\"真实观测的 z_t 可能偏离 BEV 潜分布，影响 LSTM 与策略\"有原文支持；\"真实视频微调留待未来\"有支持（\"unsupervised training/fine-tuning … real-world expert videos, which we leave for future work\"）。**遗漏/需补**：原文给出的缓解手段是用 1439 张 FPV 的 BEV 锚点最近邻替换（TSC），以及 Memory 模型在观测延迟时做状态插值；仅写\"局限\"而未写缓解，易被误读为未处理。\n\n**必须人工检查的问题**\n- \"预训练世界模型\"与\"仅预训练感知模型\"的表述边界，需回原文确认预训练范围。\n- BEV 占据图是否仅作重建监督，还是部署输出。\n- \"零样本迁移\"的准确含义（摘要称 zero-shot transfer to unseen environments for fast RL；真实机器人评估在校园 ROSBag 序列上，需确认是否含真实世界零样本结果）。\n- TSC/ASC 的具体机制与\"1439 个 BEV 锚点\"是否即 ASC 的定义，摘录中 TSC/ASC 的详细描述被截断。\n- 控制 50Hz / 相机 15Hz 与 Memory 插值的作用范围，摘录未完整。\n- 性能数值与对比基线（摘录中无实验结果，任何\"robust/高效\"结论需回正文核对）。"
+      }
+    },
+    {
+      "title": "Strategic Transformer for Resource-Constrained Multi-Object Navigation in Ultra-Large-Scale Environments",
+      "kind": "arXiv",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2609.20227",
+      "brief": {
+        "headline": "策略Transformer多目标导航",
+        "gist": "两千平米以上室内找多个目标且资源受限；建成集合定向问题，收益由SOP管、探索由启发式开关管，避免僵化或短视。",
+        "basis": "正文抽样",
+        "method": "建模为集合定向问题，VNS离线生成专家数据，行为克隆训练Transformer在线优先级规划",
+        "focus": "SOP的NP难如何满足实时性；41.03ms前向与师生信息不对称度量的可复现性。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "建模为集合定向问题，VNS离线生成专家数据，行为克隆训练Transformer在线优先级规划",
+            "evidence": "Crucially, the VNS solver is restricted to offline training",
+            "position": 1557
+          },
+          "input": {
+            "summary": "候选节点的自我中心RGB图像、目标类别及剩余预算",
+            "evidence": "Given an egocentric RGB image IiI_{i} captured at candidate",
+            "position": 6044
+          },
+          "output": {
+            "summary": "候选节点的高层优先级访问顺序与开放路径航点序列",
+            "evidence": "For navigation, the generated Python code produces an optimal",
+            "position": 7434
+          },
+          "limits": {
+            "summary": "LLM生成代码非形式化证明，需沙箱审计，存在超时与回退风险",
+            "evidence": "Consistent with Section I, LLM auditing is not treated",
+            "position": 6789
+          }
+        },
+        "review": "草稿各字段基本有机密材料支持，但需注意以下不受证据支持的推论和人工核查点：\n\n**不受证据支持的推论**\n1. **input.summary**：材料只说明 VLM 在候选节点上依据 RGB 图像和目标类别估计“局部发现概率”；没有直接说明 Transformer 的输入是“候选节点的自我中心 RGB 图像、目标类别及剩余预算”。原文更直接支持的是后者作为 VLM 估计的输入，而非 Transformer 输入。\n2. **output.summary**：材料分别说明 Strategic Transformer 输出“高层优先级规划/候选节点排序”，以及生成代码输出“开放路径航点序列”；没有证据表明这两者是同一模型或同一阶段的输出。\n\n**必须人工检查的问题**\n- 确认 Transformer 的实际输入特征（是否含剩余预算、节点特征、地图或候选集信息）。\n- 确认“高层优先级顺序”和“航点序列”分别由哪个模块、哪一阶段产生，避免把 VLM、Transformer 和外部生成代码混为同一输出。\n- 核验 `limits` 中“存在超时与回退风险”是否适用于所有生成代码，而非仅指审计后执行环节；材料支持 25 秒超时、审计拒绝和回退日志。\n- 核验 `method` 中“VNS 仅用于离线训练”和“在线不使用优化”的表述是否与文中其他 VNS/MISOCP 闭环实验区分清楚。"
+      }
+    },
+    {
+      "title": "Reward Shaping and Safe Reinforcement Learning for Mobile Robot Navigation: An Experimental Study of Q-Learning and SARSA",
+      "kind": "Crossref Journal",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.65923/9mmbj563",
+      "brief": {
+        "headline": "仓储导航的奖励塑形与安全RL实验",
+        "gist": "仿真仓库里轮子打滑的小车要送到货点又不能掉下装卸台边缘；稀疏奖励下只学会躲在安全角落，塑形后才学会任务。",
+        "basis": "论文摘要",
+        "method": "在仿真仓库对比Q-learning与SARSA，三种设置 无塑形、势函数塑形PBRS、朴素距离奖励；每配置20个随机种子、2000回合，比较成功率与跌落次数。",
+        "focus": "PBRS成功率86.3 /94.1 、SARSA跌落少14 ；朴素距离奖励被利用的具体表现。"
+      }
+    },
+    {
+      "title": "STONE Dataset: A Scalable Multi-Modal Surround-View 3D Traversability Dataset for Off-Road Robot Navigation",
+      "kind": "ICRA",
+      "topics": [
+        "语义空间导航"
+      ],
+      "source": "https://doi.org/10.1109/icra57385.2026.11695784",
+      "brief": {
+        "headline": "STONE 越野环视可通行数据集",
+        "gist": "越野机器人需要周边三维可通行性判断，该数据集提供多模态环视数据，主打规模可扩展。",
+        "basis": "仅据标题",
+        "focus": "核对传感器配置、可通行性标注定义与数据规模是否公开。"
+      }
+    },
+    {
+      "title": "PlatonicNav: Unveiling Semantic Correspondence in Navigation with Platonic Topological Maps",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航",
+        "Agentic Navigation",
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2606.01788",
+      "brief": {
+        "headline": "PlatonicNav 视觉语义拓扑导航",
+        "gist": "物体目标导航里语言目标常靠CLIP等跨模态监督接地；本文问纯视觉建的拓扑图能否直接对齐语言。",
+        "basis": "论文摘要",
+        "method": "输入视觉观测构建拓扑地图，检验独立训练的视觉与语言编码器是否已共享语义结构，据此接地语言目标，统一物体目标导航与视觉语言导航。",
+        "focus": "核对去掉CLIP监督后的目标接地精度与两类任务统一评测设置。"
+      }
+    },
+    {
+      "title": "VGN: Value-Guided Navigation from RGB for Robot Motion Planning",
+      "kind": "arXiv",
+      "topics": [
+        "语义空间导航",
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.43132",
+      "brief": {
+        "headline": "VGN RGB价值引导运动规划",
+        "gist": "单目RGB导航难可靠估可通行性，常需额外传感或机器人交互；VGN改用静态图像生成稠密监督。",
+        "basis": "论文摘要",
+        "method": "输入静态RGB，用视觉基础模型加经典规划算法生成稠密可通行性与cost-to-go伪标签，无轨迹监督地训练学生规划表征，输出目标条件的规划输出。",
+        "focus": "核对伪标签质量、无轨迹监督下的成功率与真机安全性。"
+      }
+    },
+    {
+      "title": "IntentRecall: Grounding Instructions in Pixels and Paths through Revisable Memory",
+      "kind": "arXiv",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://arxiv.org/abs/2612.44021",
+      "brief": {
+        "headline": "IntentRecall 可修正记忆指令导航",
+        "gist": "机器人边走边看，早期空间理解可能出错；该法用新证据回溯修正历史判断，而非一味累积观测。",
+        "basis": "论文摘要",
+        "method": "输入指令与图像，用图像空间热图监督学空间特征，同一特征条件化流匹配动作专家生成轨迹；位姿感知门控记忆按相对运动修正锚定原观测的历史特征。",
+        "focus": "核对热图监督来源、记忆修正对长时序指令的增益与初始参照系保持。"
+      }
+    },
+    {
+      "title": "FlyMirage: A Fully Automated Generation Pipeline for Diverse and Scalable UAV Flight Data via Generative World Model",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2605.19600",
+      "brief": {
+        "headline": "FlyMirage 无人机VLN数据流水线",
+        "gist": "空中视觉语言导航数据要么实拍昂贵要么仿真失真；该流水线自动造多样高保真场景并生成可飞轨迹。",
+        "basis": "论文摘要",
+        "method": "LLM充当场景设计器，生成式世界模型将设计实例化为3D高斯泼溅场景；自动探索与语义获取，再接动力学可行规划器生成无人机轨迹，产出大规模空中VLN数据集。",
+        "focus": "核对场景真实感、轨迹动力学可行性与微调模型的真机迁移。"
+      }
+    },
+    {
+      "title": "Steering Generative Robot Policies with Lexicographic Preferences",
+      "kind": "arXiv",
+      "topics": [
+        "语义空间导航"
+      ],
+      "source": "https://arxiv.org/abs/2609.15014",
+      "brief": {
+        "headline": "字典序偏好调控生成式导航策略",
+        "gist": "配送机器人先要能走得通，再尽量不压草坪；这些偏好训练时没有，需在推理时按优先级引导冻结策略。",
+        "basis": "论文摘要",
+        "method": "输入冻结的扩散或流匹配策略与分级目标，采样器加动态屏障引导，推进低优先目标同时一阶保持高优先目标；有多候选时再做过滤，输出轨迹。",
+        "focus": "核对高优先约束是否真被保持、候选过滤规则与优先级冲突情形。"
+      }
+    }
+  ]
+}
