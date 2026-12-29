@@ -1,0 +1,50 @@
+{
+  "id": "arXiv-2612.42457",
+  "source": "https://arxiv.org/abs/2612.42457",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "行为克隆从图像学习复制专家运动，但未指定应引导导航的区域，可能依赖在OOD变化下不可靠的视觉线索",
+      "Abstract: Behavior cloning (BC) teaches a robot to reproduce expert"
+    ],
+    "architecture": [
+      "FoveaNav包含选择图像注视位置的fovea策略和通过重加权交叉注意力预测轨迹的导航transformer",
+      "A fovea policy selects where to look in the image."
+    ],
+    "input": [
+      "机器人从320×240的前视RGB图像预测局部轨迹",
+      "At time tt, the robot observes a front-view RGB image"
+    ],
+    "output": [
+      "输出由20个未来路点组成的局部轨迹，间隔0.1秒，预测时长为两秒",
+      "The sequence contains J=20J=20 waypoints at 0.1 s intervals, spanning"
+    ],
+    "training": [
+      "训练交替进行fovea策略的强化学习更新和导航transformer的行为克隆更新；fovea策略以相对专家轨迹的预测误差降低为奖励，无需人工注视标注",
+      "Training alternates reinforcement learning updates of the fovea policy with"
+    ],
+    "path": [
+      "FoveaNav预测由J=20个未来路点组成的局部轨迹",
+      "The navigation transformer predicts a local trajectory Y^t=(𝐰^t,1,…,𝐰^t,J)\\hat{Y}_{t}=(\\hat{\\mathbf{w}}_{t,1},\\ldots,\\hat{\\mathbf{w}}_{t,J}) as a"
+    ],
+    "protocol": [
+      "在五个室内和室外导航任务的850次真实机器人试验中比较FoveaNav与全图像行为克隆",
+      "We compare FoveaNav and full-image BC in 850 real-robot trials"
+    ],
+    "results": [
+      "在四个受OOD视觉变化评估的任务中，FoveaNav成功率为90%至100%，全图像行为克隆为0%至38%",
+      "On the four tasks evaluated under OOD visual changes, success"
+    ],
+    "limits": [
+      "在ID开环评估中，行为克隆仍取得更低的预测误差",
+      "BC nevertheless achieved lower prediction errors in ID open-loop evaluation."
+    ]
+  },
+  "run": "52602813642",
+  "demo": {
+    "page": "https://foveanav.github.io/",
+    "video": "https://foveanav.github.io/assets/media/forest-glimpse.mp4?v=gaze-gradient"
+  }
+}

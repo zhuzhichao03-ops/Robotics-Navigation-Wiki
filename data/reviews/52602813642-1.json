@@ -1,0 +1,22 @@
+{
+  "id": "arXiv-2612.30218",
+  "source": "https://arxiv.org/abs/2612.30218",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "training": [
+      "Etak无需训练，且对所用VLM和VLN模型均不训练",
+      "Despite requiring no training, Etak outperforms all baselines on every"
+    ],
+    "path": [
+      "EAM保存机器人轨迹、原始帧和任务结果，并按语义区域关联不同轨迹片段以推断未完整走过的路线",
+      "It associates fragments from different trajectories by semantic region to"
+    ],
+    "limits": [
+      "执行器范围仅限于朝单个局部目标移动一次，且其上下文在每次移动开始时刷新",
+      "The scope of the executor is a single movement toward"
+    ]
+  },
+  "run": "52602813642"
+}

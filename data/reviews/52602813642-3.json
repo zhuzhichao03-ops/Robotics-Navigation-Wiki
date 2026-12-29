@@ -1,0 +1,46 @@
+{
+  "id": "arXiv-2612.42510",
+  "source": "https://arxiv.org/abs/2612.42510",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "现有导航系统依赖数百万样本训练的端到端VLA模型或云端封闭前沿模型，难以在机载部署。",
+      "Prior systems, however, still rely either on end-to-end vision-language-action (VLA)"
+    ],
+    "architecture": [
+      "Narua-0是首个在具身框架内构建的智能体原生导航模型，无需远程模型或密集动作预测，规划、观察并从错误中恢复。",
+      "We introduce Narua-0, the first agentic-native navigation model built inside"
+    ],
+    "input": [
+      "提示定义机器人角色、四摄像头布局（前、右、后、左）、工具描述，并仅依赖机载观测。",
+      "With the same post-trained N The prompt defines the robot’s"
+    ],
+    "output": [
+      "每个结构化工具调用前有简要推理，以维持一致的多轮协议。",
+      "Brief reasoning precedes each structured tool call to maintain a"
+    ],
+    "training": [
+      "ARGR将失败 rollout 转化为包含真实错误和恢复步骤的干净轨迹用于闭环监督；Narua-0在框架内用4.3k ARGR回合和在线强化学习训练紧凑VLM。",
+      "Qwen-RobotNav [7] and NavGPT-3 [18] combine hierarchical reasoning with VLA"
+    ],
+    "path": [
+      "ARGR在专家偏离路线、反复停滞或错过停止区时，提供投影到地面的真实路径和简短方向引导，专家据此检查地图或回溯并恢复自主控制。",
+      "A monitor flags clear failure states when the expert deviates"
+    ],
+    "protocol": [
+      "ARGR沿路线由专家VLM使用框架工具自主导航且不输入真实标签；导出前移除所有短期引导图像和文本。",
+      "Along the route, an expert VLM navigates autonomously with harness"
+    ],
+    "results": [
+      "框架内后训练后，Narua-0在R2R-CE达到71.5%成功率、RxR-CE达到73.3%，仅用4.3k仿真回合和18 H100 GPU小时，将基座模型从9.3%和10.4%提升。",
+      "After post-training inside the harness, Narua-0 reaches 71.5% success on"
+    ],
+    "limits": [
+      "原始VLM上下文在长导航路线上扩展性差，许多摄像头帧消耗内存并降低注意力，原始里程计数难以供VLM进行空间推理。",
+      "The raw VLM context scales poorly over long navigation routes."
+    ]
+  },
+  "run": "52602813642"
+}

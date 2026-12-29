@@ -1,0 +1,18 @@
+{
+  "id": "arXiv-2612.30215",
+  "source": "https://arxiv.org/abs/2612.30215",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "output": [
+      "已有研究展示视觉语言模型的具身导航能力",
+      "Abstract: Recent advances in embodied AI demonstrate the navigation capabilities"
+    ],
+    "path": [
+      "WorldWalker通过扩展通用编程智能体构建WWH，以支持与物理和数字世界交互",
+      "We build WorldWalker-Harness (WWH) by extending a general coding agent"
+    ]
+  },
+  "run": "52602813642"
+}
