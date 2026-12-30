@@ -1,0 +1,18 @@
+{
+  "id": "Active-Neural-SLAM",
+  "source": "https://arxiv.org/abs/2004.05155",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "protocol": [
+      "模块化分层方法学习3D环境探索策略，称为Active Neural SLAM",
+      "Abstract: This work presents a modular and hierarchical approach to"
+    ],
+    "results": [
+      "在逼真模拟3D环境中，该方法优于以往基于学习和基于几何的方法",
+      "Our experiments in visually and physically realistic simulated 3D environments"
+    ]
+  },
+  "run": "52825420124"
+}

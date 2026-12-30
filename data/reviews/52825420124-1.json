@@ -1,0 +1,14 @@
+{
+  "id": "CoW",
+  "source": "https://arxiv.org/abs/2203.10421",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "training": [
+      "一个简单的CoW无需额外训练，其导航效率可匹配在Habitat MP3D数据上训练5亿步的最先进ZSON方法",
+      "(2) A simple CoW, with CLIP-based object localization and classical"
+    ]
+  },
+  "run": "52825420124"
+}

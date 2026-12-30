@@ -98,5 +98,9 @@
   "arXiv-2612.40520": {
     "page": "https://semi-supervised-idm.github.io/",
     "video": "https://semi-supervised-idm.github.io/assets/video/human_mosaic.mp4"
+  },
+  "arXiv-2612.42457": {
+    "page": "https://foveanav.github.io/",
+    "video": "https://foveanav.github.io/assets/media/forest-glimpse.mp4?v=gaze-gradient"
   }
 }

@@ -1,0 +1,30 @@
+{
+  "id": "arXiv-2612.46086",
+  "source": "https://arxiv.org/abs/2612.46086",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "立体视觉里程计存在漂移，标定和匹配误差会偏置尺度；OSM中心线不精确、道路宽度常缺失、长直道路无法提供行驶距离信息。",
+      "Abstract: Stereo visual odometry drifts, and small errors in calibration"
+    ],
+    "architecture": [
+      "提出OSM-VSLAM框架，用OSM辅助道路立体视觉SLAM；需要里程计相对位姿以便替换前端；实时层利用道路方向、远距离道路点弦和单向行驶走廊，并从地图估计里程计尺度；独立道路约束仅调整发布位姿而不干扰估计器；并行建图层反复求解迄今为止的完整行驶，使后续弯道、回环或形状匹配可修正后方道路，并跟随每次解生成彩色稠密地图；前端为改进的SOFT2，以远点估计的立体偏移替代自由外参。",
+      "We present OSM-VSLAM, a general framework that aids on-road stereo"
+    ],
+    "output": [
+      "实时发布位姿；最终地图轨迹和彩色稠密地图；回环检测使用候选关键帧匹配。",
+      "A separate on-road constraint gradually moves only the published pose"
+    ],
+    "protocol": [
+      "在线运行十个KITTI序列；同参数下降低ORB-SLAM3里程计误差；ORB-SLAM3取三次运行中位数。",
+      "In online runs on ten KITTI sequences, the average horizontal"
+    ],
+    "results": [
+      "十个KITTI序列上平均水平误差从视觉里程计4.99米降至实时2.33米和最终地图轨迹1.45米；超出OSM走廊的帧比例从36.5%降至0.7%；同参数下ORB-SLAM3里程计误差从8.55米降至3.53米；回环与高度链将同一地点两次经过的平面不匹配从1.40米降至0.41米，高度不匹配从4.63米降至0.03米；在序列05中高度链将绝对高度误差从4.86米RMSE降至0.43米。",
+      "In online runs on ten KITTI sequences, the average horizontal"
+    ]
+  },
+  "run": "52825420124"
+}
