@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-31",
+  "run": "52808422569",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 125 条",
+    "arXiv RSS cs.CV ✓ · 277 条",
+    "arXiv RSS cs.AI ✓ · 358 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 1 条",
+    "Crossref ICRA ✓ · 40 条",
+    "Crossref IROS ✓ · 38 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 3 条",
+    "GitHub robot-navigation ✓ · 30 条",
+    "GitHub vision-language-navigation ✓ · 24 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2612.46086 正文 ✓",
+    "read · qwen4-max ✓ · 2202 tokens",
+    "review · MiniMax-M4 ✓ · 6023 tokens",
+    "2612.46086 复核 ✓",
+    "草稿 2612.46086 ✓",
+    "2612.46016 正文 ✓",
+    "read · qwen4-max ✓ · 2627 tokens",
+    "MiniMax-M4 ⚠ Incomplete，本次任务跳过该服务",
+    "review · deepseek-flash ✓ · 3782 tokens",
+    "2612.46016 复核 ✓",
+    "草稿 2612.46016 ✓",
+    "2605.26503 正文 ✓",
+    "read · qwen4-max ✓ · 2822 tokens",
+    "review · deepseek-flash ✓ · 2786 tokens",
+    "2605.26503 复核 ✓",
+    "草稿 2605.26503 ✓",
+    "2604.08232 正文 ✓",
+    "read · qwen4-max ✓ · 2245 tokens",
+    "review · deepseek-flash ✓ · 2469 tokens",
+    "2604.08232 复核 ✓",
+    "草稿 2604.08232 ✓",
+    "read · qwen4-max ✓ · 3433 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "OSM-VSLAM: A General OpenStreetMap-Aided Framework for On-Road Stereo Visual SLAM",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.46086",
+      "brief": {
+        "headline": "OSM辅助车载双目视觉SLAM",
+        "gist": "双目里程计漂移、尺度偏，OSM中心线不准且直路无纵向约束；改用道路方向、远点弦与单侧走廊约束估尺度，位姿单独贴回路面。",
+        "basis": "正文抽样",
+        "method": "OSM-VSLAM双层框架：实时层用道路方向、弦与单侧走廊约束位姿，建图层并行重解全程",
+        "focus": "核对尺度估计与单侧走廊约束实现、前端可替换性，以及中心线误差、宽度缺失下的漂移抑制。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "OSM-VSLAM双层框架：实时层用道路方向、弦与单侧走廊约束位姿，建图层并行重解全程",
+            "evidence": "We present OSM-VSLAM, a general framework that aids on-road",
+            "position": 265
+          },
+          "input": {
+            "summary": "双目里程计的相对位姿与OSM道路地图，前端可替换",
+            "evidence": "It needs only relative poses from the odometry, so",
+            "position": 400
+          },
+          "output": {
+            "summary": "因果定位层为每对双目图像输出一个位姿，建图层可修正历史轨迹",
+            "evidence": "The localization layer is causal and publishes a pose",
+            "position": 962
+          },
+          "limits": {
+            "summary": "OSM中心线不精确、路宽常缺失，长直路无法约束行驶距离与尺度",
+            "evidence": "OpenStreetMap (OSM) could bound this drift, but its centerlines",
+            "position": 92
+          }
+        },
+        "review": "### 字段核查\n\n| 字段 | 结论 | 核查意见 |\n|---|---|---|\n| `method` | **基本支持，需收窄措辞** | 原文明确有两层：定位层使用道路方向、弦和单侧走廊；建图层并行运行，并“反复求解截至目前的整段行驶轨迹”。草稿中的“全程”可能被理解为包含未来路线，宜改为“截至当前已行驶的整段轨迹”。所给 `position=265` 的证据被截断，单独不足以支撑全部内容。 |\n| `input` | **部分支持，范围不清** | OSM、里程计相对位姿及“双目前端可替换”均有原文支持。但“needs only relative poses”可能仅指OSM约束接口；材料还提到双目图像、ORB特征和3D点，不能据此断言完整系统只有这两类输入。 |\n| `output` | **支持** | 原文明确：定位层是因果的，并为每个双目图像对发布一个位姿；建图层可修正过去轨迹。所给证据引文不完整，但后文可补足。 |\n| `limits` | **支持** | 原文直接指出OSM中心线不精确、路宽经常缺失、长直路不能提供行驶距离信息；后文还明确称高速公路上的尺度误差不可观。 |\n\n### 不受证据充分支持或可能过度概括的内容\n\n1. “建图层重解**全程**”：原文仅说“entire drive so far”，不含未来路线。\n2. 将输入完整限定为“相对位姿与OSM”：尚未排除图像、关键帧特征或3D点等数据。\n3. “前端可替换”应限定为**双目前端**；材料未证明任意类型前端均可替换。\n4. 若把“长直路无法约束尺度”表述为对所有场景的绝对结论，需进一步核查；直接证据是“不提供行驶距离”，并在01高速公路上观察到尺度不可观。\n\n### 必须人工检查\n\n- 完整Fig. 2及系统数据流，确认“only relative poses”指接口还是整个系统。\n- 建图层实际输入是否包含关键帧、ORB特征和3D点，以及这些是否由系统内部生成。\n- “entire drive so far”与最终批量输出的精确定义。\n- “尺度不可观”是一般性理论结论，还是主要针对长直高速路段的实验现象。\n- 补全位置265、400、962、92附近的完整原句；当前 `evidence` 均存在截断。"
+      }
+    },
+    {
+      "title": "Patch2Fly: Aligning Visual Tokens with Action Space for Aerial Vision-Language Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.46016",
+      "brief": {
+        "headline": "Patch2Fly空中视觉语言导航",
+        "gist": "无人机VLA只克隆专家单步动作，浪费后续轨迹意图与场景几何；把图像块映射为候选飞行动作，用进度图与间隙图逐块密集监督。",
+        "basis": "正文抽样",
+        "method": "Patch2Fly：视觉token与3D飞行动作一一对应，用单条专家示范密集监督",
+        "focus": "核对patch 动作几何映射与定长位移设定，进度图/间隙图标签生成及密集监督是否可复现。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "Patch2Fly：视觉token与3D飞行动作一一对应，用单条专家示范密集监督",
+            "evidence": "Patch2Fly establishes a one-to-one correspondence between visual tokens and",
+            "position": 2124
+          },
+          "input": {
+            "summary": "前视与下视图像切成16×16patch，配固定目标描述；无坐标、深度或专家轨迹",
+            "evidence": "Using camera geometry, we map each image patch in",
+            "position": 418
+          },
+          "output": {
+            "summary": "单次前向得512×2进展/间隙预测图，再据此选定当前飞行动作",
+            "evidence": "Finally, 𝒟\\mathcal{D} determines the current flight action ata_{t} from",
+            "position": 3309
+          },
+          "limits": {
+            "summary": "间隙只算可见障碍距离，边界patch侧向空间难判定，未见地图低估需校准",
+            "evidence": "When the selected patch lies on the outer boundary,",
+            "position": 4409
+          }
+        },
+        "review": "# Patch2Fly 草稿字段核查\n\n## method\n- **摘要**：\"视觉token与3D飞行动作一一对应，用单条专家示范密集监督\"\n- **证据支持度**：基本支持。原文：\"Patch2Fly establishes a one-to-one correspondence between visual tokens and 3D flight actions and uses a single expert demonstration to supervise every candidate action...\"（pos 2124 仅截到 \"visual tokens and\"，需完整引用）\n- **问题**：\n  - 原文用的是 \"visual tokens\" 与 \"3D flight actions\"，草稿写\"视觉token与3D飞行动作一一对应\"可接受。\n  - \"单条专家示范\"——原文是 \"a single expert demonstration\"，但 dense supervision 覆盖 \"every candidate action in the currently visible action space\"，草稿表述基本一致。\n  - ⚠️ **证据截断**：pos 2124 的 evidence 字段在 \"visual tokens and\" 处截断，未包含 \"3D flight actions ... single expert demonstration\" 部分。需补齐完整引用位置。\n\n## input\n- **摘要**：\"前视与下视图像切成16×16patch，配固定目标描述；无坐标、深度或专家轨迹\"\n- **证据支持度**：部分支持，**存在拼凑**。\n  - \"16×16 patches\" 支持：\"We divide each of the two images into 16×16 patches\"（但 evidence 字段 pos 418 是 \"Using camera geometry, we map each image patch in\"，**并未引用 16×16 那句**）。\n  - \"前视与下视\" 支持：\"front and downward views\"。\n  - \"固定目标描述\" 支持：\"The target description remains fixed throughout an episode.\"\n  - \"无坐标、深度或专家轨迹\" 支持：\"The model receives no target coordinates, depth maps, or expert trajectories.\"（但这是 evaluation 程序描述，需确认适用范围）\n- **⚠️ 证据位置不匹配**：evidence \"Using camera geometry, we map each image patch in\"（pos 418）对应的是 method 里的 patch-action 映射句，**不是** input 里 \"16×16 patches\" 或 \"固定目标描述\" 那句。需改为引用实际句子。\n- **⚠️ 待核对**：\"无坐标\" 原文是 \"no target coordinates\"，草稿简称\"无坐标\"可能被误解为无无人机位姿；原文另有 \"evaluation program uses the simulated vehicle pose\"，需明确是\"无目标坐标\"而非\"无位姿\"。\n- **⚠️ 待核对**：\"无深度\"——原文 \"no depth maps\" 指模型输入无深度图；但校准与 Oracle Clearance 实验用了 simulated depth maps。需澄清是\"模型输入不含深度\"而非全程无深度。\n\n## output\n- **摘要**：\"单次前向得512×2进展/间隙预测图，再据此选定当前飞行动作\"\n- **证据支持度**：基本支持。\n  - \"512×2 prediction matrix\" 支持：\"A single forward pass yields a 512×2 prediction matrix\"。\n  - \"Progress Map and Clearance Map\" 支持：\"recovers the Progress Map and the Clearance Map\"。\n  - \"选定当前飞行动作\" 支持：\"𝒟 determines the current flight action a_t from the predictions for all patch actions\"。\n- **⚠️ 证据位置**：evidence \"Finally, 𝒟 determines the current flight action ata_{t} from\"（pos 3309）只支持\"选定动作\"，**不支持** \"512×2\" 和 \"单次前向\"；后两者需另引 \"A single forward pass yields a 512×2 prediction matrix\" 那句。草稿把两处证据合并成一个 evidence，不严谨。\n- **⚠️ 待核对**：512 = 2（前视/下视）× 16×16 = 512，成立。但原文也说 \"Reshaping each column into two 16×16 grids, one per view\"，草稿 \"512×2进展/间隙预测图\" 表述易读成\"512张×2\"，建议写成\"2列（进展/间隙），各reshape为2×16×16\"。\n- **⚠️ 待核对**：\"单次前向\" 与 method 中 \"parallel prediction in a single forward pass\" 一致；但 output 字段未提 \"compact backbone\" 等效率主张，无需补充。\n\n## limits\n- **摘要**：\"间隙只算可见障碍距离，边界patch侧向空间难判定，未见地图低估需校准\"\n- **证据支持度**：三部分各自有支持，但**未在同一位置**。\n  - \"间隙只算可见障碍距离\" 支持：\"Path clearance measures only the distance from the flight segment to visible obstacles.\"\n  - \"边界patch侧向空间难判定\" 支持：\"When the selected patch lies on the outer boundary, obstacles on one side of the segment may fall outside the image... it is difficult to determine whether there is enough space on that side.\"\n  - \"未见地图低估需校准\" 支持：\"underestimation is pronounced\"（unseen map）、\"apply piecewise linear calibration to predicted clearance only on the unseen map\"。\n- **⚠️ 证据位置**：evidence \"When the selected patch lies on the outer boundary,\"（pos 4409）只支持\"边界\"部分，不支持\"只算可见障碍\"和\"未见地图低估校准\"两句。草稿单条 evidence 覆盖三条推论，**证据不足**，需分别引用。\n- **⚠️ 待核对**：\"未见地图低估需校准\"——原文说校准是 testing 手段，\"Calibration requires no retraining\"，且 \"Our current calibration procedure relies on additional depth observations from the target map\"。草稿写\"需校准\"暗示是必要步骤，原文更接近\"可用于缓解、但依赖额外深度观测\"，措辞需弱化。且原文明确 \"How widespread the scale bias... remains to be established\"。\n- **⚠️ 未覆盖的限制**：原文还有若干未写入 limits 的重要限制，建议核查是否应补：\n  - 泛化：Unseen Map 成功率比 Seen 低 18.50 个百分点；仅评估一个 unseen map（ModularPark）。\n  - 校准依赖 target map 的额外深度观测（100 episodes），未来工作才解决无此观测时的泛化。\n  - 边界动作下控制器\"只用选定方向改换视角再重新预测\"——是一种规避而非解决。\n\n## 不受证据支持的推论（草稿中）\n1. **input**：把 \"no target coordinates\" 简写为\"无坐标\"——可能被读作无位姿，超出证据。属表述窄化/歧义。\n2. **limits**：\"需校准\"——原文未断言校准是\"必需\"；只在 unseen map 测试了校准效果，并承认推广性未知。属语气强化。\n3. **method/output**：草稿 summary 未出现明显无据推论，但 evidence 字段存在**位置错配与截断**（见上），属引用不实而非推论。\n\n## 必须人工检查的问题\n1. **evidence 位置逐条复核**：四个字段的 evidence 均与 summary 内容**不完全匹配或截断**（pos 418、2124、3309、4409），需重新定位到原始段落句子。\n2. **\"无坐标/无深度\"的适用范围**：确认是\"模型输入\"层面还是\"整个系统\"层面；区分 evaluation 的 vehicle pose、校准/Oracle 用的 simulated depth。\n3. **limits 的\"需校准\"语气**：核对原文是否支持\" necessitate/required\"级别表述，或仅为\"可缓解/pronounced underestimation\"。\n4. **512×2 的表述清晰度**：确认写成\"2列×512\"而非\"512×2张图\"，避免误读。\n5. **是否补入其他限制**：单 unseen map、+18.50pp 差距、校准依赖额外深度观测、边界动作的规避策略——需确认草稿是否删减或遗漏。\n6. **\"单条专家示范\"**：确认原文 \"single expert demonstration\" 是否为\"每个 episode 一条示范\"，与 dense supervision 关系表述准确。"
+      }
+    },
+    {
+      "title": "Uncertainty-Aware Gaussian Map for Vision-Language Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2605.26503",
+      "brief": {
+        "headline": "不确定性感知高斯地图VLN",
+        "gist": "室内指令导航常遇证据不足、空间指代歧义，智能体仍照常决策；构建语义高斯地图并估几何、语义、外观不确定性供决策使用。",
+        "basis": "正文抽样",
+        "method": "构建语义高斯地图，建模几何/语义/外观不确定性，融合为3D价值图决策",
+        "focus": "核对三类不确定性定义与扰动幅度设置，验证不确定性是否真正改变动作选择与接地可靠性。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "构建语义高斯地图，建模几何/语义/外观不确定性，融合为3D价值图决策",
+            "evidence": "Following this notion, our 3D Value Map instantiates a",
+            "position": 3756
+          },
+          "input": {
+            "summary": "自然语言指令与多视角RGB-D观测",
+            "evidence": "At each step, our agent constructs a Semantic Gaussian",
+            "position": 1361
+          },
+          "output": {
+            "summary": "节点分数经最近邻映射得到可执行导航动作",
+            "evidence": "where 𝒩\\mathcal{N} denotes the mapping of node-level scores to",
+            "position": 3995
+          },
+          "limits": {
+            "summary": "扰动后验不可解析，需变分近似；地图规模需剪枝控制",
+            "evidence": "The posterior distribution p⁡(𝝌|𝒪)p(\\bm{\\chi}\\,|\\,\\mathcal{O}) over perturbations 𝝌={𝝌iμ,𝝌ie}i\\bm{\\chi}=\\{\\bm{\\chi}_{i}^{\\mu},\\bm{\\chi}_{i}^{e}\\}_{i} conditioned on",
+            "position": 2139
+          }
+        },
+        "review": "**草稿字段核查**\n\n- **method.summary**（语义高斯地图+三类不确定性+3D价值图融合）：证据直接支持（第3756行、概述段）。\n- **input.summary**（自然语言指令+多视角RGB-D）：多视角RGB-D有直接证据（第1361行）；“自然语言指令”在摘录的该处证据中未出现于同一句，需人工确认原始上下文。\n- **output.summary**（节点分数经最近邻映射得到动作）：证据直接支持（第3995行）。\n- **limits.summary**：两个子项均有证据——后验不可解析需变分近似（第2139行）、剪枝控制地图规模（Analysis on SGM 段）。但“地图规模需剪枝控制”是对 Table 5 结果的概括，属于归纳而非原文明确结论，且剪枝密度上限取决于精度-速度权衡，表述宜弱化为“需权衡剪枝程度”。另外，后验不可解析的论述原文针对空间扰动参数，语义不确定性和外观不确定性的处理方式不同，混为一句可能不够严谨。\n\n**不受证据支持的推论**\n1. input 中“自然语言指令”作为每步输入的并列项，在给出的证据片段中未见直接支撑。\n2. output 表述为“节点分数→动作”是单一映射链，但原文说明 3D 价值图只是 DUET 之上的附加决策分支，暗示存在多分支融合，草稿简化了决策结构。\n3. limits 中“需剪枝控制规模”若理解为必要性结论，超出证据（原文是性能-效率经验权衡）。\n4. 未提及的潜在限制（如变分近似的额外开销 0.11s、对特定基准的依赖）被遗漏，但这是遗漏而非无据推论。\n\n**必须人工检查的问题**\n1. 核对原文中 agent 输入是否明确包含自然语言指令与 RGB-D 的逐步输入方式及其引用位置。\n2. 核对“节点分数→最近邻→动作”是否与 2D 动作分数分支并行/融合，确认输出链条的完整描述。\n3. 核对变分后验不可解析仅适用于几何/空间扰动，语义与外观扰动的近似方式是否一致。\n4. 核对剪枝结论的定量条件（τ_e、τ_α 阈值）及“aggressive removal markedly degrades”是否被适当反映。\n5. 证据行号（3756、1361、3995、2139）对应摘录文本的准确性需人工复核。"
+      }
+    },
+    {
+      "title": "HiRO: Hybrid ReasOning Enables Efficient Embodied Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://arxiv.org/abs/2604.08232",
+      "brief": {
+        "headline": "HiRO自适应推理具身导航",
+        "gist": "长程导航中简单场景可反射行动、复杂处才需深思；观察到仅少数动作熵高，据动作熵自适应决定是否逐步调用推理。",
+        "basis": "正文抽样",
+        "method": "基于动作熵自适应决定是否思考的混合推理导航智能体HiRO，含H-SFT与两阶段RL",
+        "focus": "核对动作熵阈值与触发时机，高熵步是否集中于关键决策点，以及推理开销与收益权衡。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "基于动作熵自适应决定是否思考的混合推理导航智能体HiRO，含H-SFT与两阶段RL",
+            "evidence": "We introduce HiRO, an end-to-end navigation agent with hybrid",
+            "position": 1342
+          },
+          "input": {
+            "summary": "多模态环境观测，及由物体位置与深度传感器构建的场景记忆ASM",
+            "evidence": "To implement the ASM, we use ground truth object",
+            "position": 1689
+          },
+          "output": {
+            "summary": "每步导航动作及是否推理的决策，兼顾成功率与token效率",
+            "evidence": "First, according to our statistics, 64.1% of the actions",
+            "position": 3103
+          },
+          "limits": {
+            "summary": "依赖ASM质量，改用模型估计的ASM性能略降；熵阈值需按分布调参",
+            "evidence": "As shown in Table 4, our agent experiences only",
+            "position": 4732
+          }
+        },
+        "review": "依据所给材料核查草稿字段：\n\n- **method**：有证据支持。“HiRO…混合推理…基于动作熵决定是否思考”及“H-SFT + 两阶段在线强化学习”均见材料；“end-to-end”也见“We introduce HiRO, an end-to-end navigation agent”。可保留，但“含 H-SFT与两阶段RL”是合并多段证据，草稿仅给一条截断证据。\n- **input**：基本有证据支持。“多模态环境观测”见首段对 LRM 导航的描述；“物体位置与深度传感器构建场景记忆ASM”见“ground truth object locations and the depth sensor”。但“场景记忆”是 ASM 的展开含义，材料只给缩写 ASM，需确认其全称。\n- **output**：部分有证据支持。“每步是否推理的决策”见“adaptively determining whether to perform thinking at every step”；“导航动作”由“predicted actions”支持。“兼顾成功率与token效率”见 Table 2 的“trade-off between…success rate and token efficiency”。但“每步输出导航动作”在思考模式下是“thinking before acting”，草稿未区分，建议改为“每步预测动作并决定是否先推理”。\n- **limits**：有证据支持但需精确化。“依赖ASM质量，改用模型估计的ASM性能略降”见 Table 4 段落；“熵阈值需按分布调参”见“setting τ between the 60th and 70th percentile…of action-entropy distribution”及 GUI 迁移示例。材料未明确说“必须调参”，而是提出选择策略，措辞应弱化。\n\n**不受证据支持的推论/需人工检查：**\n1. method 中“两阶段RL”证据未见完整定义；材料确有“two-stage RL”“two-stage online reinforcement learning”，但草稿引用片段未覆盖。\n2. input 中 ASM 全称未直接给出；“多模态环境观测”的细节、ASM 的更新方式未在草稿证据中体现。\n3. output 中“每步导航动作”与“是否推理”的时序关系需核对；材料显示先无思考预测动作，再按熵决定是否激活思考并重新行动，不能简单并列。\n4. limits 中“熵阈值需按分布调参”是建议性策略，不是硬性限制；“性能略降”的幅度、Table 4 具体数值需人工核对。\n5. 草稿证据多为截断片段或 position 标记，无法确认完整语境；尤其 Table 2/Table 4 的具体结论需回原文核验。"
+      }
+    },
+    {
+      "title": "Evoverse-Lab/Narua-0",
+      "kind": "GitHub",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://github.com/Evoverse-Lab/Narua-0",
+      "brief": {
+        "headline": "Narua-0具身导航智能体模型",
+        "gist": "仅有标题 面向具身导航的 智能体原生 模型项目，强调模型按智能体范式构建；无摘要，任务与设定未说明。",
+        "basis": "项目简介",
+        "method": "标题未披露输入、机制与输出；仅可知用途为具身导航的智能体原生模型，训练与接口细节需查项目说明。",
+        "focus": "需查仓库确认支持任务与基准、模型接口与权重开放情况，勿据标题推断方法。"
+      }
+    },
+    {
+      "title": "ZhanboShiAI/ReliableNav",
+      "kind": "GitHub",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://github.com/ZhanboShiAI/ReliableNav",
+      "brief": {
+        "headline": "ReliableNav零样本连续VLN",
+        "gist": "仅有标题 连续环境中的零样本视觉语言导航，主打不确定性感知以提升导航可靠性；无摘要，具体机制未给出。",
+        "basis": "项目简介",
+        "method": "标题未提供输入与核心机制；用途为零样本连续环境视觉语言导航，不确定性建模方式需查论文或仓库确认。",
+        "focus": "核对零样本设定与连续环境评测基准、不确定性度量方式及 可靠性 指标定义。"
+      }
+    }
+  ]
+}
