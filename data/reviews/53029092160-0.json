@@ -1,0 +1,14 @@
+{
+  "id": "arXiv-2612.32457",
+  "source": "https://arxiv.org/abs/2612.32457",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "output": [
+      "利用路侧基础设施节点作为全局参考纠正车辆地图误差",
+      "VI-SLAM utilizes scene measurements from infrastructure nodes as global references"
+    ]
+  },
+  "run": "53029092160"
+}

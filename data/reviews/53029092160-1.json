@@ -1,0 +1,38 @@
+{
+  "id": "arXiv-2612.47997",
+  "source": "https://arxiv.org/abs/2612.47997",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "研究请求中的意图、多实体和部分空间线索且导航信息不完整时的导航问题，需联合目标定位、空间推理和路径规划",
+      "Fulfilling such requests jointly requires target grounding, spatial reasoning, and"
+    ],
+    "architecture": [
+      "提出分层框架HiNav，通过闭环、场景接地文本引导连接请求推理与导航执行",
+      "Building on these findings, we further propose HiNav, a hierarchical"
+    ],
+    "input": [
+      "输入包括请求和在线观测，以及请求中的意图、多实体和部分空间线索",
+      "Fulfilling such requests jointly requires target grounding, spatial reasoning, and"
+    ],
+    "output": [
+      "使用闭环、场景接地文本引导进行导航执行",
+      "Building on these findings, we further propose HiNav, a hierarchical"
+    ],
+    "protocol": [
+      "RG-VLN包含MP3D和HM3D场景的6000多个回合，含VLM生成和人工编写的请求",
+      "To bridge this research gap, we introduce RG-VLN, a benchmark"
+    ],
+    "results": [
+      "用信息不足请求替换详细指令使代表性VLN方法成功率降低68.5%--74.3%，保路转述仅引起轻微变化",
+      "Replacing detailed instructions with underspecified requests reduces the success rates"
+    ],
+    "limits": [
+      "开源VLM作为高层推理器时成功率低于方法，且易出现子任务终止不确定导致过多冗余轨迹",
+      "Meanwhile, all VLM-based reasoners yield significantly higher OSR and STEP"
+    ]
+  },
+  "run": "53029092160"
+}
