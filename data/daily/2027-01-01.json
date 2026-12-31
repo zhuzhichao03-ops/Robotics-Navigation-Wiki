@@ -1,0 +1,322 @@
+{
+  "date": "2027-01-01",
+  "run": "53014507649",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 129 条",
+    "arXiv RSS cs.CV ✓ · 273 条",
+    "arXiv RSS cs.AI ✓ · 333 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 2 条",
+    "Crossref ICRA ✓ · 40 条",
+    "Crossref IROS ✓ · 38 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 3 条",
+    "GitHub robot-navigation ✓ · 30 条",
+    "GitHub vision-language-navigation ✓ · 21 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2612.47997 正文 ✓",
+    "read · qwen4-max ✓ · 2285 tokens",
+    "MiniMax-M4 ⚠ Incomplete，本次任务跳过该服务",
+    "review · deepseek-flash ✓ · 1896 tokens",
+    "2612.47997 复核 ✓",
+    "草稿 2612.47997 ✓",
+    "2612.47951 正文 ✓",
+    "read · qwen4-max ✓ · 3059 tokens",
+    "review · deepseek-flash ✓ · 2840 tokens",
+    "2612.47951 复核 ✓",
+    "草稿 2612.47951 ✓",
+    "2612.48133 正文 ✓",
+    "read · qwen4-max ✓ · 2705 tokens",
+    "review · deepseek-flash ✓ · 3456 tokens",
+    "2612.48133 复核 ✓",
+    "草稿 2612.48133 ✓",
+    "2612.48846 正文 ✓",
+    "read · qwen4-max ✓ · 2387 tokens",
+    "review · deepseek-flash ✓ · 3315 tokens",
+    "2612.48846 复核 ✓",
+    "草稿 2612.48846 ✓",
+    "read · qwen4-max ✓ · 3189 tokens",
+    "候选速读 ✓",
+    "read · qwen4-max ✓ · 1889 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "RG-VLN: Benchmarking Underspecified Request Grounding in Vision-Language Navigation",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航",
+        "Agentic Navigation"
+      ],
+      "source": "https://arxiv.org/abs/2612.47997",
+      "brief": {
+        "headline": "RG-VLN 欠定请求视觉语言导航基准",
+        "gist": "用户只说意图、几个物体和部分空间线索，路线信息不全；建6000+回合基准，按路线信息递减分档做受控对比。",
+        "basis": "正文抽样",
+        "method": "HiNav：请求推理器生成场景落地子任务，引导底层执行器导航",
+        "focus": "核对保路改写是否真保留路线、各档信息量递减是否可控可量化。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "HiNav：请求推理器生成场景落地子任务，引导底层执行器导航",
+            "evidence": "HiNav addresses this gap by connecting high-level request reasoning",
+            "position": 2590
+          },
+          "input": {
+            "summary": "欠明确日常请求与每步单目RGB图像观测",
+            "evidence": "At step tt, the agent observes a monocular RGB",
+            "position": 547
+          },
+          "output": {
+            "summary": "子任务指令下的短导航动作序列",
+            "evidence": "A VLN Executor EϕE_{\\phi} receives gkg_{k} as its language",
+            "position": 1050
+          },
+          "limits": {
+            "summary": "欠明确请求与详细路径指令间仍存显著性能差距",
+            "evidence": "Its matched-trajectory analysis reveals a substantial performance gap between",
+            "position": 2455
+          }
+        },
+        "review": "结论：不支持（false）。草稿中“瓶颈=请求欠明确、单目观测、短动作序列”等表述与底部材料不能直接对应，且部分属于推论。以下问题需人工核查：\n\n- 材料限定：底部材料是 RG-VLN/HiNav 相关片段，不是 HiNav 原文，不能据此确认 HiNav 的全部设计。多个字段的判断可能超出证据范围。\n- 方法：可支持“连接高层请求推理与低层执行、以场景落地子任务指导导航”；不能据此断定“请求推理器生成子任务、引导执行器”的完整因果链，也不能确认“请求推理器”“子任务指令下的短动作序列”是原文术语。\n- 输入：可支持欠明确日常请求和单目 RGB 观测；不能据此断定任务或系统“瓶颈”是欠明确请求或单目观测。\n- 输出：可支持执行器接收子任务级指令并预测短动作序列；不能据此断定导航系统整体输出只是该序列，也不能说明其与请求推理器输出及优化目标的区别。\n- 局限：材料只支持“欠明确请求与详细路径指令间存在显著性能差距”；不能据此断定“请求欠明确”是瓶颈，也不能排除路径长度、端点匹配、场景差异等混杂因素。该材料来自 matched-trajectory analysis，需核查是否控制所有变量。\n- “瓶颈”推断须人工核查：是否存在指标、分场景或消融证据支持？材料中可能有 OSR 与 STEP 的相关发现，但“终止不确定性导致冗余轨迹”也可能是作者解释，不可直接视为瓶颈结论。\n- 措辞与指标核查：材料称“仅有严格成功”，并报告 SR、SPL、OSR、NE、STEP；草稿未涉及这些指标，需确认局限结论对应的指标。\n- 术语核查：RG-VLN 的“Request Grounding”与草稿“欠明确请求”不宜直接等同；MP3D-Val-VLM 的 VLM 生成请求与泛化日常请求需区分。"
+      }
+    },
+    {
+      "title": "VON-LIO: Uncertainty-Aware Viewpoint-Oriented Normals for Indoor LiDAR-Inertial Odometry Under Structural Occlusion",
+      "kind": "arXiv",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.47951",
+      "brief": {
+        "headline": "VON-LIO 室内薄墙遮挡里程计",
+        "gist": "墙与楼板两面贴得很近，扫描点误配到被遮挡背面，累积后两面在地图里合成一面，里程计漂移。",
+        "basis": "正文抽样",
+        "method": "量化视点法线轴向与符号不确定度，用于对应搜索与地图更新的LIO",
+        "focus": "核对噪声点与掠射视角下的法向可靠性判据与双面分离效果。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "量化视点法线轴向与符号不确定度，用于对应搜索与地图更新的LIO",
+            "evidence": "To account for this uncertainty, we propose VON-LIO, a",
+            "position": 671
+          },
+          "input": {
+            "summary": "LiDAR点云与IMU数据，邻域点及传感器视点位置",
+            "evidence": "To account for this uncertainty, we propose VON-LIO, a",
+            "position": 671
+          },
+          "output": {
+            "summary": "里程计位姿及每体素可含多表面、法线可靠的地图",
+            "evidence": "Unlike maps that fix the number of surfaces per",
+            "position": 5156
+          },
+          "limits": {
+            "summary": "假设邻域噪声独立同分布高斯；掠射视角下符号判定近乎随机",
+            "evidence": "It is assumed that the noise of the neighboring",
+            "position": 3968
+          }
+        },
+        "review": "按材料核查，草稿四个字段均直接受证据支持，未见明显越界：\n\n- **method**“量化视点法线轴向与符号不确定度，用于对应搜索与地图更新”：证据句和正文后续明确说明同时评估轴与符号，且用于 correspondence search 和 map update，属直接支持。\n- **input**“LiDAR点云与IMU数据，邻域点及传感器视点位置”：证据句仅说明提出 VON-LIO，未列出输入；正文可支持 LiDAR、IMU、邻域点及传感器视点位置，但“点云数据”是对 LiDAR 数据的合理展开，证据句本身不完整。\n- **output**“里程计位姿及每体素可含多表面、法线可靠的地图”：证据句支持“每体素可含多表面”及法线相关地图；里程计位姿由 LIO 框架和评估语境间接支持，但该证据句未直接写明输出位姿。\n- **limits**“假设邻域噪声独立同分布高斯；掠射视角下符号判定近乎随机”：证据句直接支持独立同分布高斯假设；正文“Ps ... coin flip as θg vanishes”支持掠射下符号概率趋于随机。需注意这是渐近表述，草稿写成“近乎随机”可接受。\n\n**不受证据支持的推论（需避免或人工确认）：**\n1. 不能由现有材料断言所有输入场景都提供可靠视点位置；正文提到符号依赖视点，但未在草稿中说明视点来源或失效条件。\n2. 不能把“法线可靠”推广为所有地图法线始终可靠；材料说明候选会被可靠性检查，且可能保留不可靠点/筛选，证明的是选择性使用与细化，不是全图无条件可靠。\n3. 不能据此断言地图更新一定避免薄结构合并；材料显示方法设计目标及相关实验，但结论范围需按实验设置限定。\n4. “每体素可含多表面”不应推成无限数量或任意精度；材料只说允许若干表面，并由可用方向和法线不确定性管理。\n\n**必须人工检查：**\n- 核对 input 的原始定义是否应列“视点位置”为独立输入，以及 LiDAR/IMU 数据的更精确名称。\n- 核对 output 是否需要区分“实时里程计位姿”和“全局/增量地图”，并确认“地圖更新”表述。\n- 核对 limits 中高斯假设是否仅适用于邻域点法向噪声、是否还假定其他噪声模型，以及掠射概率的适用阈值。\n- 核对 method 中“轴向与符号不确定度”是否确为“各视点法线”的量化对象，避免把轴与符号合并成单一不确定性。\n- 核对“法线可靠”的判定门限 τρ、γ 等是否需在限定条件中说明。"
+      }
+    },
+    {
+      "title": "Air-Ground Cooperative Perception of Off-Road Traversability for GNSS-Denied Environments without Prior Maps",
+      "kind": "arXiv",
+      "topics": [
+        "语义空间导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.48133",
+      "brief": {
+        "headline": "空地协同越野可通行性感知",
+        "gist": "无GNSS与先验地形图时地面车看不到隐蔽小径；空中点云共享带宽有限，时延和相对定位误差会让小径在图上错位。",
+        "basis": "正文抽样",
+        "method": "复用空中语义点云坐标作配准特征，匹配树干等共有面用GICP估旋转并分离残差位移",
+        "focus": "复现2MB/s受限链路下的配准与时延补偿，核对林地路线试验设置。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "复用空中语义点云坐标作配准特征，匹配树干等共有面用GICP估旋转并分离残差位移",
+            "evidence": "It matches tree trunks and other shared surfaces to",
+            "position": 516
+          },
+          "input": {
+            "summary": "空中语义点云与图像特征、UGV位姿；无先验地形图和可靠卫星定位",
+            "evidence": "We study air–ground cooperative perception without a prior terrain",
+            "position": 60
+          },
+          "output": {
+            "summary": "地图坐标下的配准点云、单一地形曲面与可通行栅格路径",
+            "evidence": "We fit a single terrain surface to the resulting",
+            "position": 3101
+          },
+          "limits": {
+            "summary": "相对位置误差可达数分米，时间偏移引起偏航误差与地面高度错位",
+            "evidence": "Errors in relative position can reach several decimeters [13].",
+            "position": 693
+          }
+        },
+        "review": "以下按“草稿各字段是否由所引证据支持”核查。判断只依据给定片段；片段中未出现的内容，不能当作已核实。\n\n**1. method.summary**\n- 草稿：“复用空中语义点云坐标作配准特征，匹配树干等共有面用GICP估旋转并分离残差位移”\n- 证据支持情况：\n  - “从同一语义点云坐标派生配准特征”有支持：“It matches tree trunks and other shared surfaces...”及“derive registration features from the same coordinates...”。\n  - “匹配树干等共有面”有支持。\n  - “用GICP估旋转”有支持：“let generalized iterative closest point (GICP) adjust yaw, pitch and roll”。\n  - “分离残差位移”有支持：“keep the fitted rotation ... and the residual displacement ... separately”。\n- **结论：基本受支持。**\n- **不受证据支持的推论：**\n  - 证据只说匹配“tree trunks and other shared surfaces”，不能推出这些一定是“共有面”中的全部类型，也不能推出在所有场景都可可靠匹配。\n  - 原文还说“A temporary translation lets the fit account for displacement error...”，草稿未区分“临时平移参与拟合”与“最终保留的残差位移”，但摘要未明确说二者相同，尚不构成错误。\n- **必须人工检查：**\n  - “配准特征”具体定义、是否与建图特征完全同一坐标口径。\n  - GICP调整的是旋转三自由度；是否实际估计完整旋转，以及残差位移的坐标定义和下游使用方法。\n\n**2. input.summary**\n- 草稿：“空中语义点云与图像特征、UGV位姿；无先验地形图和可靠卫星定位”\n- 证据支持情况：\n  - “无先验地形图和可靠卫星定位”有直接支持：“without a prior terrain map or reliable satellite positioning”。\n  - “空中语义点云”在片段中有支持：“aerial semantic point cloud”。\n  - “图像特征”有支持：“sample image features for LiDAR returns...”。\n  - “UGV位姿”在片段中有间接支持：“uses its pose at tg”，但未明确说明该位姿是输入还是在线估计结果。\n- **结论：总体方向受支持，但输入清单需谨慎。**\n- **不受证据支持的推论：**\n  - 不能据此断言输入集合恰好只有这些项；片段还提到LiDAR返回、类别概率、UAV旋转/位置测量、UGV传感器测量等。\n  - 不能推出“无可靠卫星定位”等于完全没有卫星定位，只能说明没有可靠卫星定位。\n- **必须人工检查：**\n  - UGV位姿是否是系统输入、来自里程计还是其他来源。\n  - “图像特征”是原始特征、投影采样特征，还是经过编码后的特征。\n  - 空中语义点云、LiDAR类别概率和原始坐标各自在输入中的角色。\n\n**3. output.summary**\n- 草稿：“地图坐标下的配准点云、单一地形曲面与可通行栅格路径”\n- 证据支持情况：\n  - “地图坐标下的配准点云”有支持：“place the point in map coordinates”，且有配准后点云。\n  - “单一地形曲面”有支持：“We fit a single terrain surface to the resulting point cloud”。\n  - “可通行栅格路径”只有部分支持：片段提到infinite cost、planning cell、clearance、路线和路径检查，但没有直接出现“可通行栅格路径”这一完整输出定义。\n- **结论：前两项受支持；“可通行栅格路径”是合理概括但证据不足。**\n- **不受证据支持的推论：**\n  - 不能推出系统输出的是单一“可通行栅格”，片段同时出现被赋予无限代价的格子和未明确分类的格子。\n  - 不能推出路径是唯一输出，也不能推出每个栅格都有完整可通行/不可通行标签。\n- **必须人工检查：**\n  - 地图表示究竟是代价栅格、占用栅格还是其他形式。\n  - 路径规划输出是否包含路径、停车点、捷径重规划结果等。\n  - “单一地形曲面”是否真的是全局曲面，还是最终用于每规划格的局部地形拟合流程的结果。\n\n**4. limits.summary**\n- 草稿：“相对位置误差可达数分米，时间偏移引起偏航误差与地面高度错位”\n- 证据支持情况：\n  - “相对位置误差可达数分米”有直接支持：“Errors in relative position can reach several decimeters [13]”。\n  - “时间偏移引起偏航误差”有支持：对共同时间偏移，偏航误差近似为两条偏航角速度之差乘以偏移量，并给出示例。\n  - “地面高度错位”有支持但表述过窄：原文说若UGV把航拍扫描放得过低，同一块土壤会出现在两个高度，可能把平地误判为台阶。这是放置/高度偏差导致的重复高度与台阶误判，不一定是实测“地面高度错位”。\n- **结论：基本受支持，但“地面高度错位”应改写得更精确。**\n- **不受证据支持的推论：**\n  - 不能推出所有时间偏移都会造成严重偏航误差；原文强调误差依赖两机器人偏航角速度差及曝光时间偏移。\n  - 不能推出“数分米”是本次实验中的实际误差上界或已观测统计量；原文引用的是相对位置误差可达到数分米。\n  - 不能推出时间偏移只会影响地面高度，不影响横向位置或其他地图特征。\n- **必须人工检查：**\n  - “数分米”的引用来源、适用条件及是否为本系统实测。\n  - 时间偏移是否同时包含通信延迟、传感器时间戳差和曝光时刻差。\n  - 高度错位的准确因果链：是外参、时间同步还是位姿放置误差导致。\n\n**总体结论**\n四个字段的主干都能在给定材料中找到支持，但以下说法应降级或改写：\n1. “共有面”范围不宜扩大为所有地面或所有场景可靠匹配。\n2. 输入清单不能写成封闭集合；UGV位姿的来源尤其需核实。\n3. “可通行栅格路径”证据不足，宜写成“路径规划结果/地图代价信息”，待确认具体表示。\n4. “地面高度错位”宜改为“扫描放置高度偏差可导致同一地表重复成两个高度，并误判为台阶”；“数分米”应保留引用条件，不能当作本实验保证。\n\n**必须人工检查的问题**\n- 配准特征与建图特征是否确实复用同一坐标，而非仅同源。\n- GICP旋转估计与残差位移分离后的具体坐标变换公式及符号。\n- 输入输出是否包含原始/压缩语义点云、类别概率、图像特征、局部地形拟合和代价栅格。\n- 输出地图的正式表示和路径规划接口。\n- 相对位置误差“数分米”的适用场景、统计量及是否已被实验中否证。\n- 时间偏移、导航位姿误差、模板/外参误差对偏航和高度误判的分别贡献。\n- 片段中的示例数值只是说明性示例还是已观测结果。"
+      }
+    },
+    {
+      "title": "When does a drive-off reveal a loss of traversability? A simulation study of wheeled robots",
+      "kind": "arXiv",
+      "topics": [
+        "语义空间导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.48846",
+      "brief": {
+        "headline": "起步加速探测轮式通行能力下降",
+        "gist": "电机变弱、轮胎失抓或加了载荷，铭牌参数不变但能过的地形变了；用一次静止起步把这种损失暴露出来。",
+        "basis": "正文抽样",
+        "method": "仿真中按数据表算临界加速度，以1.5倍硬起步并比对起步时间",
+        "focus": "核对临界加速度设计规则、抓地不足样本的处理与误报统计口径。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "仿真中按数据表算临界加速度，以1.5倍硬起步并比对起步时间",
+            "evidence": "Equation (4) turns the datasheet into a start command:",
+            "position": 2211
+          },
+          "input": {
+            "summary": "公开规格：尺寸、离地、质量、轴距轮距轮数，及堵转扭矩等",
+            "evidence": "Published specifications given to every model: log⁡s\\log s, log⁡r\\log",
+            "position": 4150
+          },
+          "output": {
+            "summary": "判定驱动力衰减，半力以上损失检出97%，并给出AUROC",
+            "evidence": "For losses of half the drive force or more,",
+            "position": 2406
+          },
+          "limits": {
+            "summary": "5–20%小故障难辨，不能纠正数据表错误，抓地不足会掩盖",
+            "evidence": "The article states that faults of 5–20% are below",
+            "position": 5491
+          }
+        },
+        "review": "以下为对草稿各字段的核查结论（仅依据所给材料）：\n\n**method（方法）— 证据支持，但有措辞需收紧**\n- 材料确实说明：用数据表推出临界加速度（Equation 4），以 1.5 倍临界加速度起步，并将起步时间与命令隐含时间比对。字段表述与材料一致。\n- 需注意：材料同处给出条件限定——“在有足够抓地的地面上”“针对驱动力损失达到一半或以上的情形”检出 97%。草稿输出字段应保留这些限定。\n\n**input（输入）— 表述不完整**\n- 材料列出的公开规格为：log s、log r、离地间隙、log m、轴距、轮距、轮数；另在扭矩—转速测试中加入空载轮缘转速与堵转扭矩。\n- 草稿“尺寸、离地、质量、轴距轮距轮数，及堵转扭矩等”把堵转扭矩与公开规格并列，易生歧义：堵转扭矩仅用于扭矩—转速测试，并非所有模型都获得的公开规格。建议分开表述。材料未给出“轮数”以外的更多输入细节，草稿的“等”缺少依据。\n\n**output（输出）— 部分过度概括**\n- “驱动力衰减”与“半力以上检出 97%”：材料为“驱动力损失达到一半或以上”（half the drive force or more），且限定于有足够抓地的地面。草稿漏掉“抓地足够”这一前提，属证据不足的推广。\n- “给出 AUROC”：材料确有多组 AUROC（起点规则 0.787、峰值力 0.777、合并 0.945 等），但数值因条件而异；草稿未指明是哪一个，容易误读为单一通用指标。\n\n**limits（限制）— 基本符合，但有一处需核实**\n- “5–20% 小故障难辨”：材料明确“5–20% 的故障低于一次起步所能分辨的范围”，支持。\n- “不能纠正数据表错误”：材料明确“起步不能纠正数据表错误”，支持。\n- “抓地不足会掩盖”：材料说抓地掩盖的损失在抓地不差于地面的坡道上“无害”，但在抓地更好的地面和台阶上可能重要。草稿简化为“会掩盖”偏绝对，建议改为“抓地不足会掩盖部分损失，在抓地更好的地面或台阶上可能仍然重要”。\n\n**不受证据支持的推论 / 必须人工检查的问题**\n1. **因果与普适性**：全部结论来自仿真与特定地面（共享平整土面、探地测试的 0.35/0.60/0.90 摩擦与 ±5° 坡），不能推及真实机器人或其他地形。草稿未标注“仿真”字样。\n2. **97% 的分母与条件**：材料称 240 台机器人中 166 台地面抓地足够，97% 应限定于该子集与“损失≥半力”。需核对草稿是否暗示了全部情形。\n3. **“AUROC”指代不明**：材料中 AUROC 有 0.787/0.777、0.908/0.901/0.895、0.931–0.945 等多组，需人工确认草稿指哪一组、对应何种任务。\n4. **输入字段的适用性**：空载轮缘转速与堵转扭矩只用于扭矩—转速测试，不应表述为所有模型的公开输入。\n5. **“检出”与“判定”的口径**：97% 是“发现”案例，非“判定驱动力衰减”的具体输出；草稿将方法简化为“判定驱动力衰减”，需核对是否弱化了“无先验记录、仅一次起步”的条件。\n6. **小故障与数据表错误的四决策未展示**：材料明说“四个决策均未展示，与我们的预测相反”，草稿 limits 只提“不能纠正”，未体现结果未披露这一不确定性，建议人工确认是否补充。\n7. **回顾性结果标注**：R8/R20/R21 结果为“回顾性”（retrospective），草稿未提，若对外发布需标注。\n8. **遥测互补性**：材料指出遥测对限制类故障好（0.891），但对抓地、载荷、增益无效；草稿 limits 未提及，若“limits”意在列全限制，需人工补充。"
+      }
+    },
+    {
+      "title": "DUViN: Diffusion-Based Underwater Visual Navigation via Knowledge-Transferred Depth Features",
+      "kind": "Crossref Journal",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://doi.org/10.1109/tro.2026.3758952",
+      "brief": {
+        "headline": "DUViN 扩散式水下视觉导航",
+        "gist": "标题指水下视觉导航任务，采用扩散式方法，并借助知识迁移得到的深度特征；摘要缺失，场景与问题不展开。",
+        "basis": "仅据标题",
+        "focus": "待补摘要，确认深度特征来源、迁移方式与评测水域设置。"
+      }
+    },
+    {
+      "title": "VLingNav: Embodied Navigation With Adaptive Reasoning and Visual-Assisted Linguistic Memory",
+      "kind": "Crossref Journal",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://doi.org/10.1109/tro.2026.3747248",
+      "brief": {
+        "headline": "VLingNav 自适应推理具身导航",
+        "gist": "标题指具身导航中按需自适应推理，并引入视觉辅助的语言记忆；无摘要，具体场景与问题不明。",
+        "basis": "仅据标题",
+        "focus": "需原文确认自适应推理触发条件与语言记忆的表示与更新方式。"
+      }
+    },
+    {
+      "title": "PriSM: Interactive Visual Navigation via Semantic-Geometric Priors and Dynamic Soft Masking",
+      "kind": "Crossref Journal",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://doi.org/10.1109/lra.2026.3761654",
+      "brief": {
+        "headline": "PriSM 语义几何先验交互导航",
+        "gist": "室内交互式视觉导航中无关区域易误导策略；标题称用语义-几何先验加动态软掩码抑制干扰，摘要缺失。",
+        "basis": "仅据标题",
+        "focus": "核对软掩码作用对象（特征/注意力/动作）、先验来源与交互指令形式。"
+      }
+    },
+    {
+      "title": "Real-Time Perception-Based Terrain-Aware Navigation With Dynamic Replanning for a Reconfigurable Robot",
+      "kind": "Crossref Journal",
+      "topics": [
+        "语义空间导航"
+      ],
+      "source": "https://doi.org/10.1109/lra.2026.3754356",
+      "brief": {
+        "headline": "可重构机器人地形感知实时导航",
+        "gist": "可变形机器人在崎岖地形通行，需实时感知地形并动态重规划路径；仅有标题，无具体方案。",
+        "basis": "仅据标题",
+        "focus": "核实地形表征方式、构型切换与重规划触发条件、实时性指标。"
+      }
+    },
+    {
+      "title": "Visual Navigation and Obstacle Avoidance Technology for Embodied Intelligent Robots in Dynamic Environments",
+      "kind": "Crossref Journal",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://doi.org/10.38007/nn.2026.050117",
+      "brief": {
+        "headline": "动态环境具身机器人视觉避障",
+        "gist": "具身移动机器人在行人等动态障碍场景中用视觉导航并避障；仅标题，未给实验与方案信息。",
+        "basis": "仅据标题",
+        "focus": "核对动态障碍检测或预测方式、避障策略与评测场景设置。"
+      }
+    },
+    {
+      "title": "A Low-Cost Integrated Mobile Robot Navigation Pipeline for a Small-Scale Warehouse-Like Indoor Testbed",
+      "kind": "Crossref Journal",
+      "topics": [
+        "传统几何导航"
+      ],
+      "source": "https://doi.org/10.32604/cmc.2026.092045",
+      "brief": {
+        "headline": "低成本小型仓储室内导航管线",
+        "gist": "在小规模类仓储室内试验台上搭建低成本移动机器人整套导航流程；摘要缺失，硬件与模块未知。",
+        "basis": "仅据标题",
+        "focus": "核对硬件清单与成本、建图定位与规划模块的集成与接口方式。"
+      }
+    },
+    {
+      "title": "An artificial intelligence framework for agricultural visual navigation enhanced by a state space vision backbone",
+      "kind": "Crossref Journal",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://doi.org/10.1016/j.engappai.2026.116750",
+      "brief": {
+        "headline": "状态空间视觉骨干农业导航",
+        "gist": "农田作物行等场景需高效视觉感知；标题称以状态空间视觉骨干增强农业导航AI框架，细节缺失。",
+        "basis": "仅据标题",
+        "focus": "核对骨干替换位置、农业数据集与导航线提取及评测指标。"
+      }
+    },
+    {
+      "title": "<b>InFeR</b>\n                    :\n                    <u>In</u>\n                    formed\n                    <u>F</u>\n                    ailur\n                    <u>e</u>\n                    <u>R</u>\n                    esilience in Learned Visual Navigation Control",
+      "kind": "Crossref Journal",
+      "topics": [
+        "学习式视觉导航"
+      ],
+      "source": "https://doi.org/10.1109/lra.2026.3759909",
+      "brief": {
+        "headline": "InFeR 视觉导航失败韧性",
+        "gist": "学习式视觉导航策略执行中会失败，标题强调 知情 的失败韧性以提升恢复能力；无摘要细节。",
+        "basis": "仅据标题",
+        "focus": "核对失败的定义与检测信号、恢复策略及韧性评测方式。"
+      }
+    }
+  ]
+}
