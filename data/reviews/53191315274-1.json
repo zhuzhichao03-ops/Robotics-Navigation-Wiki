@@ -1,0 +1,34 @@
+{
+  "id": "arXiv-2612.50262",
+  "source": "https://arxiv.org/abs/2612.50262",
+  "scope": "摘要与正文抽样",
+  "reader": "deepseek-flash",
+  "reviewer": "qwen4-max",
+  "fields": {
+    "problem": [
+      "专用导航模型仍难以理解复杂请求、规划长时程任务并泛化到新环境",
+      "However, specialized navigation models still struggle to interpret complex requests,"
+    ],
+    "architecture": [
+      "MoBoT Agent System中移动智能体结合空间推理与实时运动控制，通用智能体可借助外部工具检索任务信息",
+      "We introduce the MoBoT Agent System, in which a mobility"
+    ],
+    "input": [
+      "导航数据将指令和观测历史与后续运动配对",
+      "When neede For navigation data, we pair instructions and observation"
+    ],
+    "training": [
+      "利用约1万个室内外场景的仿真库生成不同机器人本体的导航轨迹，并联合训练导航、空间推理和驾驶数据",
+      "To train these models, we build a simulation library of"
+    ],
+    "protocol": [
+      "按训练目标分组示例，导航和动作示例配对观测、指令与下一动作，VQA和推理示例覆盖视觉问答、空间关系和驾驶决策",
+      "We group the examples by training objective."
+    ],
+    "results": [
+      "MoBoT 0.5在多个导航基准上取得领先结果，兼具高成功率、低推理成本，并对真实世界分布外任务表现强泛化",
+      "MoBoT 0.5 achieves leading results on several navigation benchmarks, combining"
+    ]
+  },
+  "run": "53191315274"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "arXiv-2612.49811",
+  "source": "https://arxiv.org/abs/2612.49811",
+  "scope": "摘要",
+  "reader": "deepseek-flash",
+  "reviewer": "MiniMax-M4",
+  "fields": {
+    "problem": [
+      "未见环境中的目标物体导航需要智能体从不完整视觉观察中将语义先验转化为可执行的搜索决策",
+      "Abstract: Object goal navigation in unseen environments requires an agent"
+    ],
+    "architecture": [
+      "闭环视觉导航框架协调感知与动作，利用语义证据、几何约束和主动复查反馈",
+      "We formulate this conversion as a closed-loop grounding problem and"
+    ],
+    "input": [
+      "不完整的视觉观察",
+      "Abstract: Object goal navigation in unseen environments requires an agent"
+    ],
+    "output": [
+      "探索目标和搜索决策",
+      "Abstract: Object goal navigation in unseen environments requires an agent"
+    ],
+    "protocol": [
+      "目标条件证据首先调度常规目标检测，再基于方位、可见性和路径约束落到前沿，通过分层语义优先级和同层几何选择确定探索目标；检测到候选后，使用实例锁定的主动复查评估类别、实例一致性和接近程度，复查失败则恢复有效探索任务",
+      "Goal-conditioned evidence first schedules routine object detection and is then"
+    ],
+    "results": [
+      "在HM3D-v2上达到78.50%/40.10%的SR/SPL，在MP3D上达到47.56%/22.29%",
+      "The system achieves SR/SPL of 78.50%/40.10% on HM3D-v2 and 47.56%/22.29%"
+    ]
+  },
+  "run": "53191315274"
+}
