@@ -1,0 +1,152 @@
+{
+  "date": "2027-01-02",
+  "run": "53181028840",
+  "logs": [
+    "arXiv RSS cs.RO ✓ · 134 条",
+    "arXiv RSS cs.CV ✓ · 237 条",
+    "arXiv RSS cs.AI ✓ · 334 条",
+    "Crossref 期刊 ✓ · 50 条",
+    "Europe PMC ✓ · 2 条",
+    "Crossref ICRA ✓ · 40 条",
+    "Crossref IROS ✓ · 38 条",
+    "Crossref CoRL ✓ · 0 条",
+    "Crossref RSS ✓ · 2 条",
+    "GitHub robot-navigation ✓ · 30 条",
+    "GitHub vision-language-navigation ✓ · 21 条",
+    "GitHub quadruped-navigation ✓ · 0 条",
+    "2612.49811 正文 ⚠ 404",
+    "read · qwen4-max ✓ · 770 tokens",
+    "MiniMax-M4 ⚠ Incomplete，本次任务跳过该服务",
+    "review · deepseek-flash ✓ · 1105 tokens",
+    "2612.49811 复核 ✓",
+    "草稿 2612.49811 ✓",
+    "2612.50262 正文 ✓",
+    "read · qwen4-max ✓ · 2064 tokens",
+    "review · deepseek-flash ✓ · 2131 tokens",
+    "2612.50262 复核 ✓",
+    "草稿 2612.50262 ✓",
+    "2612.50583 正文 ✓",
+    "read · qwen4-max ✓ · 2442 tokens",
+    "review · deepseek-flash ✓ · 2668 tokens",
+    "2612.50583 复核 ✓",
+    "草稿 2612.50583 ✓",
+    "read · qwen4-max ✓ · 2378 tokens",
+    "候选速读 ✓"
+  ],
+  "items": [
+    {
+      "title": "SCGNav: Spatial Cognition-Guided Object Goal Navigation with Vision-Language Models",
+      "kind": "arXiv",
+      "topics": [
+        "Agentic Navigation",
+        "学习式视觉导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.49811",
+      "brief": {
+        "headline": "SCGNav VLM物体目标导航",
+        "gist": "陌生环境观测不全，语义先验难变成搜索决策；用证据调度检测、前沿几何接地与主动复核构成闭环，选错可回退继续探索。",
+        "basis": "仅摘要",
+        "method": "闭环语义接地框架：分层语义优先与几何约束选前沿，候选实例锁定主动复检，复用固定预训练VLM无需策略训练",
+        "focus": "复核失败后能否恢复有效探索；全用固定预训练模型时分层与几何选择的实际增益。"
+      },
+      "ai": {
+        "scope": "仅摘要",
+        "fields": {
+          "method": {
+            "summary": "闭环语义接地框架：分层语义优先与几何约束选前沿，候选实例锁定主动复检，复用固定预训练VLM无需策略训练",
+            "evidence": "We formulate this conversion as a closed-loop grounding problem",
+            "position": 159
+          },
+          "input": {
+            "summary": "目标物体类别与不完整的第一视角视觉观测",
+            "evidence": "Object goal navigation in unseen environments requires an agent",
+            "position": 1
+          },
+          "output": {
+            "summary": "可执行的搜索决策与探索目标点，及可追溯证据的导航动作",
+            "evidence": "Hierarchical semantic prioritization and within-tier geometric selection determine exploration",
+            "position": 531
+          }
+        },
+        "review": "**核查结论**\n- 三个字段的方向大体有材料支持，但“method”与“output”都加入了超出摘要原文的具体化表述，需降格或补证据。\n- “input”基本准确，但“不完整的第一视角视觉观测”中的“第一视角”未被给定证据直接支持，应人工确认。\n- 最需核查的是：分层语义优先、几何约束、候选锁定主动复检的具体定义；“无策略训练”的边界；以及单篇摘要无法核验的结果数字与实验条件。\n\n**不受证据支持的推论**\n1. **method：“无需策略训练”**  \n   原文支持“复用固定预训练模型”和“without additional ObjectNav policy training”；但草稿写成“无需策略训练”，范围更宽，易被理解为不存在任何训练或适配。应限定为“无需额外 ObjectNav 策略训练”。\n\n2. **method：“复用固定预训练VLM”中的单数“VLM”**  \n   原文明确使用本地 Qwen3-VL-8B-Instruct 做语义推理、候选验证和主动复检；“固定预训练模型”是复数表述。草稿将全部能力归给“固定预训练VLM”略有收窄，需确认是否还存在其他固定预训练模型。\n\n3. **output：“可执行的搜索决策与探索目标点，及可追溯证据的导航动作”**  \n   原文支持探索目标由分层语义和几何选择决定，也支持决策可追溯到证据；但“导航动作”的输出形式、动作空间及“探索目标点”的表示方式未在证据中出现。这是具体系统输出的外推。\n\n4. **output：“可追溯证据的导航动作”**  \n   原文说的是“each decision remains traceable”，不是“每个导航动作”都可追溯。范围和对象不一致。\n\n5. **input：“第一视角视觉观测”**  \n   原文仅称“incomplete visual observations”。ObjectNav通常具有第一视角传感器，但给定证据不足以把“第一视角”作为已证实字段内容。\n\n**必须人工检查的问题**\n1. 核对“分层语义优先”和“层内几何选择”的具体层级、排序规则及几何代价，确认 summary 是否精确。\n2. 核对“候选实例锁定主动复检”的触发条件、锁定对象、失败恢复机制；摘要仅说明其评估类别、实例一致性和邻近性。\n3. 检查“闭环语义接地问题”与“证据—前沿—复检”之间的正式定义，确认草稿没有把概念口号当成可执行机制。\n4. 核查“固定预训练模型”的完整清单，以及 Qwen3-VL-8B-Instruct 在三个环节中的输入输出和是否共享同一实例。\n5. 核验“without additional ObjectNav policy training”的准确边界：是否包含提示工程、阈值调参、监督信号或其他适配。\n6. 逐项复核结果数字 **HM3D-v2 78.50%/40.10%、MP3D 47.56%/22.29%** 所指的 SR/SPL，以及数据集划分、评测协议、基线和可复现性。\n7. 确认“决策可追溯”是否有明确日志、证据引用或可视化机制支持，而非仅作系统性质描述。"
+      }
+    },
+    {
+      "title": "ZYT-MoBoT-0.5: A Generalist Robot Mobility System",
+      "kind": "arXiv",
+      "topics": [
+        "Agentic Navigation"
+      ],
+      "source": "https://arxiv.org/abs/2612.50262",
+      "brief": {
+        "headline": "MoBoT 0.5 通用移动导航系统",
+        "gist": "专用导航模型难解复杂请求、长程规划与跨环境泛化；移动智能体做空间推理加实时控制，通用智能体按需调工具补信息。",
+        "basis": "正文抽样",
+        "method": "MoBoT智能体系统：空间推理结合实时运动控制，打包监督训练加GSPO强化学习",
+        "focus": "Flash与Lite的分工协作方式、仿真训练数据构成与长程任务评测口径。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "MoBoT智能体系统：空间推理结合实时运动控制，打包监督训练加GSPO强化学习",
+            "evidence": "We introduce the MoBoT Agent System, in which a",
+            "position": 495
+          },
+          "input": {
+            "summary": "指令与视觉观测历史（多视图帧），目标搜索任务仅给物体类别",
+            "evidence": "Each training example pairs the instruction and visual history",
+            "position": 2377
+          },
+          "output": {
+            "summary": "连续局部轨迹，含32个航路点，末点为局部目标，交底层控制器跟踪",
+            "evidence": "We represent each trajectory segment with 32 waypoints, with",
+            "position": 1321
+          }
+        },
+        "review": "**草稿核查与需人工检查点**\n\n- **method**：“空间推理结合实时运动控制”有证据；“MoBoT智能体系统”有证据。\n  - **不受支持**：“打包监督训练加GSPO强化学习”被压缩进方法总结。材料虽有 pack examples、监督微调和 GSPO，但未说明二者是同一训练流程的先后阶段，也未说明 GSPO 是强化学习（仅称 Group Sequence Policy Optimization）。建议改为“监督微调与 GSPO 训练”，并删去“强化学习”。\n\n- **input**：“指令与视觉观测历史（多视图帧）”基本有证据；“目标搜索任务仅给物体类别”有证据（HM3D-OVON）。\n  - **需人工检查**：多视图帧来自全景记录（每帧4个同步视图），并非所有输入都明确为多视图；“视觉观测历史”是通用表述，需确认是否覆盖所有任务。\n  - **不受支持/过度概括**：“目标搜索任务仅给物体类别”只适用于 HM3D-OVON 的 open-vocabulary object search，不能代表所有目标搜索输入。\n\n- **output**：“连续局部轨迹，含32个航路点，末点为局部目标，交底层控制器跟踪”有证据。\n  - **需人工检查**：材料称“each trajectory segment with 32 waypoints”，需确认“32”是每段固定值还是示例值；材料还提到碰撞检查后才由底层控制器跟踪，草稿省略了“碰撞检查/验证”环节。\n  - **不受支持**：草稿暗示所有输出都是轨迹；材料还包含 VQA、推理、驾驶决策等输出类型，不能一概而论。\n\n**必须人工检查的问题**\n1. “打包监督训练加GSPO强化学习”是否为同一流程、GSPO 是否属强化学习。\n2. “32个航路点”是否适用于所有轨迹段。\n3. 输出字段是否仅指导航任务，还是涵盖 VQA/推理等其他输出。\n4. “多视图帧”是否适用于全部输入，还是仅全景数据。\n5. 碰撞检查与验证是否为输出流程的必要步骤。"
+      }
+    },
+    {
+      "title": "SnakeVLA: A Vision-Language-Action Model for Snake Robots",
+      "kind": "arXiv",
+      "topics": [
+        "视觉语言导航"
+      ],
+      "source": "https://arxiv.org/abs/2612.50583",
+      "brief": {
+        "headline": "SnakeVLA 蛇形机器人视觉语言动作",
+        "gist": "蛇形机器人没有承载相机的底座，爬行时头部相机摆动，速度指令式VLA失效；改用全身轴表达目标并驱动全部关节。",
+        "basis": "正文抽样",
+        "method": "SnakeVLA：微调VLM定位目标，按虚拟底盘表方向，全身策略与GNG路径规划驱动蛇形机器人",
+        "focus": "留出房屋到达目标人64.8 、未微调VLM 35.1 ；核对低视角微调与全身轴表示的贡献。"
+      },
+      "ai": {
+        "scope": "正文抽样",
+        "fields": {
+          "method": {
+            "summary": "SnakeVLA：微调VLM定位目标，按虚拟底盘表方向，全身策略与GNG路径规划驱动蛇形机器人",
+            "evidence": "SnakeVLA identifies the goal from the instruction and the",
+            "position": 3067
+          },
+          "input": {
+            "summary": "语言指令中的目标短语与头部相机图像，另输入各关节角、速度、力矩",
+            "evidence": "The target phrase in the instruction and the current",
+            "position": 3878
+          },
+          "output": {
+            "summary": "目标像素点（无目标则不输出），并生成全身运动指令",
+            "evidence": "The target phrase in the instruction and the current",
+            "position": 3878
+          },
+          "limits": {
+            "summary": "头部相机看不到身后身体，需关节反馈补偿；仅在仿真训练与评测",
+            "evidence": "The body behind the head cannot be seen from",
+            "position": 5624
+          }
+        },
+        "review": "1. 不受证据支持的推论\n- 草稿中“按虚拟底盘表方向”若理解成“由虚拟底盘直接给出方向/导航指令”，原文只说明目标相对虚拟底盘表达，方向还受步态、SnakeMap/GNG路径规划影响；不能推出虚拟底盘本身就是方向或控制来源。\n- “全身策略与GNG路径规划驱动”把两者关系说得过强。原文说障碍物在机器人与目标之间时，SnakeMap才也可规划路径；不能推出所有情形都由GNG路径规划驱动。\n- “微调VLM定位目标”基本有证据，但“使用VLM”不等于整套SnakeVLA都由VLM生成定位或动作；原文区分SnakeVL定位像素、SnakeAct全身策略和SnakeMap路径规划。\n- “目标像素点（无目标则不输出）”原文是无目标时不输出像素，不应扩写成“无检测、无动作或无路径输出”。\n- “并生成全身运动指令”原文支持学习策略产生运动相关输出，但草稿没交代像素如何进入规划/策略，不能据此推出直接由像素端到端生成全身指令。\n- “另输入各关节角、速度、力矩”有证据；但不能进一步推出这些反馈在所有任务/阶段都作为唯一或完整输入。\n- “仅在仿真训练与评测”不被支持：原文明确训练全部在仿真，但还在真实蛇形机器人上做零样本部署。应改为“训练/主要评测在仿真，另做真实机器人零样本迁移”。\n- “评测仅在仿真”与“zero-shot sim-to-real”部分冲突；若草稿“评测”包含迁移实验，应删除“仅”。\n\n2. 必须人工检查的问题\n- output字段“并生成全身运动指令”是否准确区分了SnakeVL输出像素与SnakeAct输出全身动作；请核对完整方法图/正文。\n- input字段是否应把“当前头部相机图像”和“语言指令中的目标短语”明确为SnakeVL输入，把关节目录角/速度/力矩明确为全身策略输入，避免混合成单一输入清单。\n- limits字段是否遗漏限制：仅用头部相机、身后身体不可见、低视角、目标不在图像时无像素、真实机器人为10关节且未在真实数据微调。\n- “无目标则不输出”需核对是指SnakeVL不输出像素，而不是系统不输出其他内容。\n- GNG/SnakeMap的触发条件是否应写入method或limits，避免把“有路径规划”误写成始终启用。\n- 真实机器人zero-shot结论必须保留为“无真实数据微调”，不要改成“完全未经真实评测”或“仅在仿真验证”。"
+      }
+    }
+  ]
+}
